@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inch / Feet to Pixel Converter</title>
+  <link rel="icon" type="image/png" href="Pixel_Print_FavIcon.png">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f1eb;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    .settings {
+      background: #f7f5f1;
+padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+    }
+
+    .settings label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      background: white;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #888;
+    }
+
+    .dpi-row {
+      display: flex;
+      align-items: end;
+      gap: 15px;
+    }
+
+    .dpi-row .field {
+      flex: 1;
+    }
+
+    .converter {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .arrow {
+      text-align: center;
+      font-size: 28px;
+      color: #888;
+      padding-top: 25px;
+    }
+
+    .result {
+      background: #222;
+color: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-top: 10px;
+    }
+
+    .result-title {
+      font-size: 14px;
+      color: #bbb;
+      margin-bottom: 8px;
+    }
+
+    .result-value {
+      font-size: 32px;
+      font-weight: bold;
+      word-break: break-word;
+    }
+
+    .result-unit {
+      color: #aaa;
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    .copy-btn {
+      margin-top: 15px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #222;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .copy-btn:hover {
+      background: #eee;
+    }
+
+    .quick-values {
+      margin-top: 30px;
+    }
+
+    .quick-values h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+}
+
+    th {
+      background: #f5f3ef;
+    }
+
+    .formula {
+      margin-top: 25px;
+      padding: 15px;
+      background: #faf9f7;
+      border-radius: 10px;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Ratio Calculator */
+    .ratio-section {
+      margin-top: 35px;
+      padding-top: 30px;
+      border-top: 1px solid #eee;
+    }
+
+    .ratio-section h2 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .ratio-subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .ratio-calculator {
+      display: grid;
+      grid-template-columns: 1fr 45px 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .ratio-symbol {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      padding-bottom: 12px;
+      color: #888;
+    }
+
+    .ratio-result {
+      margin-top: 20px;
+      background: #f7f5f1;
+      border-radius: 12px;
+      padding: 20px;
+text-align: center;
+    }
+
+    .ratio-result-title {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .ratio-value {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .ratio-info {
+      margin-top: 8px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    .closest-ratio {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #e5e2dc;
+    }
+
+    .closest-ratio-label {
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .closest-ratio-value {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .closest-ratio-detail {
+      margin-top: 4px;
+      color: #888;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 15px;
+      }
+
+      .container {
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .converter {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow {
+        transform: rotate(90deg);
+        padding: 0;
+      }
+
+      .dpi-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .ratio-calculator {
+        grid-template-columns: 1fr;
+      }
+
+      .ratio-symbol {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Inch / Feet → Pixel</h1>
+
+    <p class="subtitle">
+      Convert physical dimensions into pixels using DPI / PPI
+</p>
+
+    <!-- DPI -->
+    <div class="settings">
+
+      <div class="dpi-row">
+
+        <div class="field">
+          <label for="dpi">DPI / PPI</label>
+
+          <input
+            type="number"
+            id="dpi"
+            value="96"
+            min="1"
+            step="1"
+            oninput="convert()"
+          />
+        </div>
+
+        <div class="field">
+          <label for="unit">Input Unit</label>
+
+          <select id="unit" onchange="changeUnit()">
+            <option value="inch">Inches</option>
+            <option value="feet">Feet</option>
+            <option value="pixel">Pixels</option>
+          </select>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Width -->
+    <div class="converter">
+
+      <div class="field">
+
+        <label for="width">Width</label>
+
+        <input
+          type="number"
+          id="width"
+          placeholder="Enter width"
+          value="10"
+          step="any"
+          oninput="convert()"
+        />
+
+      </div>
+
+      <div class="arrow">→</div>
+<div class="field">
+
+        <label>Width in Pixels</label>
+
+        <input
+          type="text"
+          id="widthResult"
+          readonly
+        />
+
+      </div>
+
+    </div>
+
+
+    <!-- Height -->
+    <div class="converter">
+
+      <div class="field">
+
+        <label for="height">Height</label>
+
+        <input
+          type="number"
+          id="height"
+          placeholder="Enter height"
+          value="10"
+          step="any"
+          oninput="convert()"
+        />
+
+      </div>
+
+      <div class="arrow">→</div>
+
+      <div class="field">
+
+        <label>Height in Pixels</label>
+
+        <input
+          type="text"
+          id="heightResult"
+          readonly
+        />
+
+      </div>
+
+    </div>
+
+
+    <!-- Result -->
+    <div class="result">
+
+      <div class="result-title">
+        Converted Canvas Size
+      </div>
+
+      <div class="result-value" id="finalResult">
+        960 × 960
+      </div>
+
+      <div class="result-unit">
+        pixels
+      </div>
+
+      <button class="copy-btn" onclick="copyResult()">
+Copy Result
+      </button>
+
+    </div>
+
+     <!-- ========================= -->
+    <!-- RATIO CALCULATOR -->
+    <!-- ========================= -->
+
+    <div class="ratio-section">
+
+      <h2>Ratio Calculator</h2>
+
+      <p class="ratio-subtitle">
+        Enter two values to calculate the simplest ratio
+      </p>
+
+      <div class="ratio-calculator">
+
+        <div class="field">
+
+          <label for="ratioValue1">Value 1</label>
+
+          <input
+            type="number"
+            id="ratioValue1"
+            placeholder="Enter first value"
+            value="1920"
+            step="any"
+            oninput="calculateRatio()"
+          />
+
+        </div>
+
+        <div class="ratio-symbol">
+          :
+        </div>
+
+        <div class="field">
+
+          <label for="ratioValue2">Value 2</label>
+
+          <input
+            type="number"
+            id="ratioValue2"
+            placeholder="Enter second value"
+value="1080"
+            step="any"
+            oninput="calculateRatio()"
+          />
+
+        </div>
+
+      </div>
+
+
+      <div class="ratio-result">
+
+        <div class="ratio-result-title">
+          Simplified Ratio
+        </div>
+
+        <div class="ratio-value" id="ratioResult">
+          16 : 9
+        </div>
+
+        <div class="ratio-info" id="ratioInfo">
+          1920 : 1080
+        </div>
+
+        <div class="closest-ratio">
+          <div class="closest-ratio-label">Closest Standard Ratio</div>
+          <div class="closest-ratio-value" id="closestRatioResult">
+            16 : 9
+          </div>
+          <div class="closest-ratio-detail" id="closestRatioDetail">
+            Closest match from 16:9, 9:16, 1:1 and 4:5
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Quick Reference -->
+    <div class="quick-values">
+
+      <h3>Quick Reference at 96 DPI</h3>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Physical Size</th>
+            <th>Pixels</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>1 inch</td>
+            <td>96 px</td>
+          </tr>
+
+          <tr>
+            <td>2 inches</td>
+            <td>192 px</td>
+          </tr>
+
+          <tr>
+            <td>5 inches</td>
+            <td>480 px</td>
+          </tr>
+
+          <tr>
+            <td>10 inches</td>
+            <td>960 px</td>
+          </tr>
+
+          <tr>
+            <td>1 foot</td>
+            <td>1152 px</td>
+          </tr>
+
+          <tr>
+            <td>2 feet</td>
+            <td>2304 px</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- Formula -->
+    <div class="formula">
+
+      <strong>Formula:</strong><br>
+
+      Inches → Pixels = Inches × DPI<br>
+Feet → Pixels = Feet × 12 × DPI<br>
+      Pixels → Inches = Pixels ÷ DPI<br>
+      Pixels → Feet = Pixels ÷ DPI ÷ 12
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* =========================
+       PIXEL CONVERTER
+       ========================= */
+
+    // Change the selected unit while keeping the same actual dimensions.
+    // Example: 24 inches → 2 feet, or 2 feet → 24 inches.
+    function changeUnit() {
+      const widthInput = document.getElementById("width");
+      const heightInput = document.getElementById("height");
+      const dpi = parseFloat(document.getElementById("dpi").value) || 96;
+      const newUnit = document.getElementById("unit").value;
+
+      const oldUnit = widthInput.dataset.unit || "inch";
+
+      let width = parseFloat(widthInput.value) || 0;
+      let height = parseFloat(heightInput.value) || 0;
+
+      // Convert current values to inches first.
+      if (oldUnit === "feet") {
+        width *= 12;
+        height *= 12;
+      } else if (oldUnit === "pixel") {
+        width /= dpi;
+        height /= dpi;
+      }
+
+      // Convert inches into the newly selected unit.
+      if (newUnit === "feet") {
+        width /= 12;
+        height /= 12;
+      } else if (newUnit === "pixel") {
+        width *= dpi;
+        height *= dpi;
+      }
+
+      widthInput.value = formatInputValue(width);
+      heightInput.value = formatInputValue(height);
+
+      widthInput.dataset.unit = newUnit;
+      heightInput.dataset.unit = newUnit;
+
+      convert();
+    }
+
+    function formatInputValue(value) {
+      if (!isFinite(value)) return "";
+      return parseFloat(value.toFixed(6)).toString();
+    }
+
+    function convert() {
+
+      const width =
+        parseFloat(document.getElementById("width").value) || 0;
+
+      const height =
+        parseFloat(document.getElementById("height").value) || 0;
+
+      const dpi =
+        parseFloat(document.getElementById("dpi").value) || 96;
+
+      const unit =
+        document.getElementById("unit").value;
+
+      let widthPx = 0;
+      let heightPx = 0;
+
+      // Convert to pixels
+      if (unit === "inch") {
+        widthPx = width * dpi;
+        heightPx = height * dpi;
+      }
+
+      else if (unit === "feet") {
+        widthPx = width * 12 * dpi;
+        heightPx = height * 12 * dpi;
+      }
+
+      else if (unit === "pixel") {
+        widthPx = width;
+        heightPx = height;
+      }
+
+      // Round values
+      widthPx = Math.round(widthPx);
+      heightPx = Math.round(heightPx);
+
+      // Individual results
+      document.getElementById("widthResult").value =
+        widthPx.toLocaleString() + " px";
+
+      document.getElementById("heightResult").value =
+        heightPx.toLocaleString() + " px";
+
+      // Final canvas size
+      document.getElementById("finalResult").textContent =
+        widthPx.toLocaleString() +
+        " × " +
+        heightPx.toLocaleString();
+
+      // Sync Width / Height with Ratio Calculator
+      document.getElementById("ratioValue1").value =
+        width > 0 ? width : "";
+      document.getElementById("ratioValue2").value =
+        height > 0 ? height : "";
+
+      calculateRatio();
+
+    }
+
+
+    /* =========================
+       COPY RESULT
+       ========================= */
+
+    function copyResult() {
+
+      const result =
+        document.getElementById("finalResult").textContent + " px";
+navigator.clipboard.writeText(result);
+
+      const button =
+        document.querySelector(".copy-btn");
+
+      button.textContent = "Copied!";
+
+      setTimeout(() => {
+
+        button.textContent = "Copy Result";
+
+      }, 1500);
+
+    }
+
+
+    /* =========================
+       RATIO CALCULATOR
+       ========================= */
+
+    function calculateRatio() {
+
+      const value1 =
+        parseFloat(document.getElementById("ratioValue1").value);
+
+      const value2 =
+        parseFloat(document.getElementById("ratioValue2").value);
+
+      const result =
+        document.getElementById("ratioResult");
+
+      const info =
+        document.getElementById("ratioInfo");
+
+      const closestRatioResult =
+        document.getElementById("closestRatioResult");
+
+      const closestRatioDetail =
+        document.getElementById("closestRatioDetail");
+
+
+      // Check for invalid values
+      if (
+        isNaN(value1) ||
+        isNaN(value2) ||
+        value1 <= 0 ||
+        value2 <= 0
+      ) {
+
+        result.textContent = "—";
+        info.textContent = "Enter two positive values";
+        closestRatioResult.textContent = "—";
+        closestRatioDetail.textContent = "Enter two positive values";
+
+        return;
+
+      }
+
+
+      // Find Greatest Common Divisor
+      function gcd(a, b) {
+// For decimal values, increase precision
+        const precision = 1000000;
+
+        a = Math.round(a * precision);
+        b = Math.round(b * precision);
+
+        while (b !== 0) {
+
+          const temp = b;
+
+          b = a % b;
+          a = temp;
+
+        }
+
+        return a;
+
+      }
+
+
+      // Convert decimal values into integers
+      const precision = 1000000;
+
+      const a = Math.round(value1 * precision);
+      const b = Math.round(value2 * precision);
+
+      const divisor = gcd(value1, value2);
+
+
+      const ratio1 = a / divisor;
+      const ratio2 = b / divisor;
+
+
+      result.textContent =
+        formatNumber(ratio1) +
+        " : " +
+        formatNumber(ratio2);
+
+      info.textContent =
+        formatNumber(value1) +
+        " : " +
+        formatNumber(value2);
+
+
+      // Find the closest standard aspect ratio.
+      // Comparison is based on the actual decimal ratio (value1 / value2).
+      const customRatio = value1 / value2;
+
+      const standardRatios = [
+        { name: "16 : 9", value: 16 / 9 },
+        { name: "9 : 16", value: 9 / 16 },
+        { name: "1 : 1", value: 1 },
+        { name: "4 : 5", value: 4 / 5 }
+      ];
+
+      let closest = standardRatios[0];
+      let smallestDifference =
+        Math.abs(customRatio - closest.value);
+
+      standardRatios.forEach((standard) => {
+        const difference =
+          Math.abs(customRatio - standard.value);
+
+        if (difference < smallestDifference) {
+          smallestDifference = difference;
+          closest = standard;
+        }
+      });
+
+      closestRatioResult.textContent = closest.name;
+
+      closestRatioDetail.textContent =
+        "Your ratio: " +
+        customRatio.toFixed(4) +
+        " — Closest match from 16:9, 9:16, 1:1 and 4:5";
+
+    }
+
+
+    /* =========================
+       RATIO NUMBER FORMAT
+       ========================= */
+
+    function formatNumber(number) {
+
+      if (Number.isInteger(number)) {
+
+        return number.toLocaleString();
+
+      }
+
+      return parseFloat(number.toFixed(4)).toString();
+
+    }
+
+
+    // Initial calculations
+    document.getElementById("width").dataset.unit =
+      document.getElementById("unit").value;
+    document.getElementById("height").dataset.unit =
+      document.getElementById("unit").value;
+
+    convert();
+    calculateRatio();
+
+  </script>
+
+</body>
+</html>
