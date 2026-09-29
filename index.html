@@ -184,6 +184,47 @@ color: white;
       line-height: 1.6;
     }
 
+
+    /* Preset Sizes */
+    .preset-section {
+      margin-bottom: 25px;
+    }
+
+    .preset-title {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .preset-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .preset-btn {
+      padding: 12px 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fff;
+      color: #222;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn:hover {
+      background: #f5f3ef;
+      border-color: #bbb;
+    }
+
+    .preset-btn.active {
+      background: #222;
+      color: #fff;
+      border-color: #222;
+    }
+
     /* Ratio Calculator */
     .ratio-section {
       margin-top: 35px;
@@ -294,6 +335,10 @@ text-align: center;
         align-items: stretch;
       }
 
+      .preset-buttons {
+        grid-template-columns: 1fr;
+      }
+
       .ratio-calculator {
         grid-template-columns: 1fr;
       }
@@ -347,6 +392,46 @@ text-align: center;
 
     </div>
 
+
+    <!-- PRESET SIZES -->
+    <div class="preset-section">
+      <label class="preset-title">Preset Sizes</label>
+
+      <div class="preset-buttons">
+        <button
+          type="button"
+          class="preset-btn"
+          data-width="3"
+          data-height="6"
+          data-unit="feet"
+          onclick="selectPreset(this)"
+        >
+          3 × 6 ft
+        </button>
+
+        <button
+          type="button"
+          class="preset-btn"
+          data-width="8.27"
+          data-height="11.69"
+          data-unit="inch"
+          onclick="selectPreset(this)"
+        >
+          A4
+        </button>
+
+        <button
+          type="button"
+          class="preset-btn"
+          data-width="5.83"
+          data-height="8.27"
+          data-unit="inch"
+          onclick="selectPreset(this)"
+        >
+          A5
+        </button>
+      </div>
+    </div>
 
     <!-- Width -->
     <div class="converter">
@@ -637,6 +722,33 @@ Feet → Pixels = Feet × 12 × DPI<br>
       return parseFloat(value.toFixed(6)).toString();
     }
 
+    // Select a preset physical size.
+    function selectPreset(button) {
+      const widthInput = document.getElementById("width");
+      const heightInput = document.getElementById("height");
+      const unitSelect = document.getElementById("unit");
+
+      const width = parseFloat(button.dataset.width);
+      const height = parseFloat(button.dataset.height);
+      const unit = button.dataset.unit;
+
+      // Set the input unit first, then populate the preset dimensions.
+      unitSelect.value = unit;
+      widthInput.value = formatInputValue(width);
+      heightInput.value = formatInputValue(height);
+
+      widthInput.dataset.unit = unit;
+      heightInput.dataset.unit = unit;
+
+      // Highlight selected preset.
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.classList.remove("active");
+      });
+      button.classList.add("active");
+
+      convert();
+    }
+
     function convert() {
 
       const width =
@@ -862,6 +974,16 @@ navigator.clipboard.writeText(result);
 
     }
 
+
+
+    // Clear preset selection when the user manually changes dimensions.
+    document.getElementById("width").addEventListener("input", () => {
+      document.querySelectorAll(".preset-btn").forEach((btn) => btn.classList.remove("active"));
+    });
+
+    document.getElementById("height").addEventListener("input", () => {
+      document.querySelectorAll(".preset-btn").forEach((btn) => btn.classList.remove("active"));
+    });
 
     // Initial calculations
     document.getElementById("width").dataset.unit =
