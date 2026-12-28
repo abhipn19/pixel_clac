@@ -308,6 +308,25 @@ text-align: center;
       font-size: 12px;
     }
 
+
+    /* Logo + Bounding Box Calculator */
+    .logo-section { margin-top:35px; padding-top:30px; border-top:1px solid #eee; }
+    .logo-section h2 { text-align:center; font-size:24px; margin-bottom:8px; }
+    .logo-subtitle { text-align:center; color:#777; margin-bottom:20px; font-size:14px; }
+    .logo-input-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; align-items:end; }
+    .logo-input-grid .field:first-child, .logo-input-grid .scale-field { grid-column:1 / -1; }
+    .logo-dimensions { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .logo-result { margin-top:20px; background:#222; color:white; border-radius:15px; padding:22px; }
+    .logo-result-title { color:#bbb; font-size:14px; margin-bottom:12px; }
+    .logo-result-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+    .logo-result-item small { display:block; color:#bbb; font-size:12px; margin-bottom:4px; }
+    .logo-result-item strong { display:block; font-size:23px; overflow-wrap:anywhere; }
+    .logo-result-item span { color:#aaa; font-size:13px; font-weight:normal; }
+    .logo-formula { margin-top:14px; color:#777; font-size:13px; line-height:1.6; }
+    @media (max-width:650px) {
+      .logo-input-grid, .logo-dimensions, .logo-result-grid { grid-template-columns:1fr; }
+    }
+
     @media (max-width: 650px) {
       body {
         padding: 15px;
@@ -347,6 +366,124 @@ text-align: center;
         padding: 0;
       }
     }
+
+    /* COSMIC / UNIVERSE VISUAL THEME */
+    body {
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(88, 58, 190, .28), transparent 34%),
+        radial-gradient(ellipse at 82% 78%, rgba(20, 139, 190, .20), transparent 36%),
+        radial-gradient(ellipse at 52% 45%, rgba(45, 35, 100, .20), transparent 48%),
+        #070916;
+      color: #eef1ff;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .48;
+      background-image:
+        radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 21% 72%, #b9d9ff 98%, transparent),
+        radial-gradient(2px 2px at 36% 31%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 49% 83%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 67% 16%, #d8d2ff 98%, transparent),
+        radial-gradient(2px 2px at 79% 54%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 91% 27%, #b9d9ff 98%, transparent),
+        radial-gradient(1px 1px at 13% 91%, #fff 98%, transparent);
+      background-size: 360px 300px;
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      background: linear-gradient(145deg, rgba(22, 25, 52, .91), rgba(10, 14, 32, .94));
+      border: 1px solid rgba(159, 151, 255, .22);
+      border-radius: 24px;
+      padding: 38px;
+      box-shadow: 0 24px 90px rgba(0,0,0,.48), 0 0 55px rgba(110, 83, 255, .10), inset 0 1px 0 rgba(255,255,255,.07);
+      backdrop-filter: blur(18px);
+    }
+    h1 {
+      color: #fff;
+      letter-spacing: -.04em;
+      text-shadow: 0 0 28px rgba(154, 132, 255, .42);
+    }
+    .subtitle, .ratio-subtitle, .logo-subtitle { color: #aab3d1; }
+    .settings, .ratio-result {
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(170,180,255,.12);
+      border-radius: 16px;
+    }
+    label, .preset-title { color: #e6e9ff; }
+    input, select {
+      color: #f5f6ff;
+      background: rgba(6, 10, 27, .82);
+      border: 1px solid rgba(157, 166, 226, .25);
+      border-radius: 11px;
+    }
+    input::placeholder { color: #737d9f; }
+    input:focus, select:focus {
+      border-color: #9b8cff;
+      box-shadow: 0 0 0 3px rgba(139, 117, 255, .15);
+    }
+    .arrow, .ratio-symbol { color: #9c91ff; }
+    .result, .logo-result {
+      background: linear-gradient(130deg, rgba(68, 53, 133, .88), rgba(21, 72, 111, .88));
+      border: 1px solid rgba(170, 158, 255, .30);
+      box-shadow: 0 12px 35px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .result-title, .logo-result-title { color: #d2d4f3; }
+    .result-value { color: #fff; text-shadow: 0 0 22px rgba(139, 208, 255, .25); }
+    .result-unit, .logo-result-item span { color: #c0c9e9; }
+    .copy-btn {
+      background: #f1efff;
+      color: #211b4d;
+      border: 0;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .copy-btn:hover {
+      background: #fff;
+      box-shadow: 0 0 22px rgba(180, 164, 255, .35);
+      transform: translateY(-1px);
+    }
+    .preset-btn {
+      color: #dce2ff;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(165,174,230,.20);
+    }
+    .preset-btn:hover {
+      background: rgba(145,128,255,.14);
+      border-color: rgba(172,157,255,.55);
+    }
+    .preset-btn.active {
+      background: linear-gradient(120deg, #6555cb, #287da9);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 0 22px rgba(117, 103, 255, .25);
+    }
+    .ratio-section, .logo-section { border-color: rgba(173,181,255,.16); }
+    .quick-values h3 { color: #f0f1ff; }
+    table { color: #dce2f8; }
+    th { background: rgba(255,255,255,.08); color: #f0efff; }
+    td { border-bottom-color: rgba(255,255,255,.09); }
+    .formula, .logo-formula {
+      color: #aab3d1;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(170,180,255,.10);
+      border-radius: 12px;
+    }
+    .ratio-result-title, .closest-ratio-label, .ratio-info, .closest-ratio-detail { color: #aab3d1; }
+    .ratio-value, .closest-ratio-value { color: #f2f0ff; }
+    .closest-ratio { border-top-color: rgba(255,255,255,.12); }
+    .hint { color: #9da8ca; }
+    @media (max-width: 650px) {
+      .container { padding: 22px; }
+    }
+
   </style>
 </head>
 
@@ -602,6 +739,40 @@ value="1080"
 
     </div>
 
+
+
+    <!-- LOGO + BOUNDING BOX CALCULATOR -->
+    <div class="logo-section">
+      <h2>Logo + Bounding Box Calculator</h2>
+      <p class="logo-subtitle">Enter the artboard width, each side bounding-box width and the desired artboard percentage. The calculator finds the percentage to apply to the logo after excluding the bounding boxes.</p>
+
+      <div class="logo-input-grid">
+        <div class="field">
+          <label for="logoArtboardWidth">Artboard Width (px)</label>
+          <input type="number" id="logoArtboardWidth" min="0" step="any" value="1080" oninput="calculateLogoSize()" />
+        </div>
+        <div class="field">
+          <label for="logoBoxWidth">Bounding Box Width (px, each side)</label>
+          <input type="number" id="logoBoxWidth" min="0" step="any"
+                 aria-label="Width of each side bounding box in pixels"
+                 placeholder="Enter bounding box width" value="91"
+                 oninput="calculateLogoSize()" />
+          <div class="hint">Enter the width of one side box. Both left and right boxes are included in the calculation.</div>
+        </div>
+        <div class="field scale-field">
+          <label for="logoRequiredScale">Desired Logo Width as % of Artboard</label>
+          <input type="number" id="logoRequiredScale" min="0" step="any" value="40" oninput="calculateLogoSize()" />
+        </div>
+      </div>
+
+      <div class="logo-result">
+        <div class="logo-result-title">Required Logo Scale</div>
+        <div class="logo-result-item">
+          <strong id="logoAdjustedScale" style="font-size:42px;">48.11 <span>%</span></strong>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyLogoResult()">Copy Percentage</button>
+      </div>
+    </div>
 
     <!-- Quick Reference -->
     <div class="quick-values">
@@ -985,6 +1156,46 @@ navigator.clipboard.writeText(result);
       document.querySelectorAll(".preset-btn").forEach((btn) => btn.classList.remove("active"));
     });
 
+
+    /* LOGO + BOUNDING BOX CALCULATOR */
+    function calculateLogoSize() {
+      const artboardWidth = parseFloat(document.getElementById("logoArtboardWidth").value);
+      const boxWidth = parseFloat(document.getElementById("logoBoxWidth").value);
+      const desiredPercent = parseFloat(document.getElementById("logoRequiredScale").value);
+      const output = document.getElementById("logoAdjustedScale");
+
+      if (![artboardWidth, boxWidth, desiredPercent].every(Number.isFinite) ||
+          artboardWidth <= 0 || boxWidth < 0 || desiredPercent < 0) {
+        output.textContent = "—";
+        return;
+      }
+
+      // Available logo width excludes the left and right bounding boxes.
+      const availableLogoWidth = artboardWidth - (2 * boxWidth);
+      if (availableLogoWidth <= 0) {
+        output.textContent = "Invalid";
+        return;
+      }
+
+      // Required percentage = (target logo width × 100) / available logo width.
+      const targetLogoWidth = artboardWidth * desiredPercent / 100;
+      const adjustedLogoScale = (targetLogoWidth * 100) / availableLogoWidth;
+
+      output.innerHTML = adjustedLogoScale.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + ' <span>%</span>';
+    }
+
+    function copyLogoResult() {
+      const percentage = document.getElementById("logoAdjustedScale").textContent;
+      navigator.clipboard.writeText(percentage).then(() => {
+        const btn = document.querySelector(".logo-result .copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = "Copy Percentage", 1500);
+      }).catch(() => alert(percentage));
+    }
+
     // Initial calculations
     document.getElementById("width").dataset.unit =
       document.getElementById("unit").value;
@@ -993,6 +1204,7 @@ navigator.clipboard.writeText(result);
 
     convert();
     calculateRatio();
+    calculateLogoSize();
 
   </script>
 
