@@ -484,12 +484,139 @@ text-align: center;
       .container { padding: 22px; }
     }
 
+
+    /* ADVANCED PIXELVERSE INTERFACE */
+    html { scroll-behavior: smooth; }
+    body { display:block; padding:34px 18px 60px; }
+    #cosmosCanvas {
+      position:fixed; inset:0; width:100%; height:100%;
+      z-index:0; pointer-events:none; opacity:.85;
+    }
+    .container { margin:0 auto; overflow:hidden; }
+    .app-header {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:18px; margin-bottom:25px; padding-bottom:20px;
+      border-bottom:1px solid rgba(173,181,255,.15);
+    }
+    .brand-lockup { display:flex; align-items:center; gap:13px; }
+    .brand-name { font-size:18px; font-weight:850; letter-spacing:.16em; color:#fff; }
+    .brand-name span { color:#a99aff; }
+    .brand-caption { margin-top:3px; color:#8792b8; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    .brand-orbit {
+      width:38px; height:38px; border:1px solid #8e83ff; border-radius:50%;
+      display:grid; place-items:center; position:relative;
+      box-shadow:0 0 22px rgba(135,117,255,.28), inset 0 0 14px rgba(135,117,255,.12);
+    }
+    .brand-orbit::before { content:""; width:49px; height:17px; border:1px solid #64caff;
+      border-radius:50%; position:absolute; transform:rotate(-34deg); opacity:.85; }
+    .brand-orbit span { width:10px; height:10px; border-radius:50%; background:#c5baff;
+      box-shadow:0 0 13px #a99aff; }
+    .header-status {
+      color:#9ee7d3; font-size:10px; font-weight:700; letter-spacing:.13em;
+      border:1px solid rgba(107,229,192,.22); border-radius:30px;
+      padding:8px 11px; background:rgba(65,196,158,.07); white-space:nowrap;
+    }
+    .header-status i { display:inline-block; width:6px; height:6px; margin-right:7px;
+      border-radius:50%; background:#64e4b7; box-shadow:0 0 9px #64e4b7; }
+    .quick-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; }
+    .nav-chip {
+      border:1px solid rgba(165,174,230,.18); background:rgba(255,255,255,.035);
+      color:#aeb8d8; border-radius:30px; padding:9px 14px; font-size:12px;
+      cursor:pointer; transition:.2s ease;
+    }
+    .nav-chip:hover, .nav-chip.active {
+      color:#fff; border-color:rgba(164,146,255,.55);
+      background:linear-gradient(110deg,rgba(117,94,220,.30),rgba(44,133,174,.20));
+      box-shadow:0 0 18px rgba(124,103,255,.12);
+    }
+    .container > h1 { font-size:clamp(28px,4vw,39px); }
+    .settings, .result, .ratio-result, .logo-result, .formula {
+      transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+    .settings:hover, .ratio-result:hover, .logo-result:hover {
+      border-color:rgba(165,151,255,.38);
+      box-shadow:0 12px 36px rgba(0,0,0,.18),0 0 25px rgba(121,102,255,.07);
+    }
+    input, select { transition:border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    input:hover, select:hover { border-color:rgba(165,151,255,.42); }
+    button { transition:transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+    button:active { transform:scale(.97); }
+    .logo-visualizer {
+      margin-top:16px; padding:17px; border-radius:14px;
+      border:1px solid rgba(157,166,226,.17);
+      background:linear-gradient(135deg,rgba(7,13,34,.8),rgba(35,29,78,.42));
+    }
+    .visualizer-heading {
+      display:flex; justify-content:space-between; gap:10px; margin-bottom:14px;
+      color:#8995bb; font-size:10px; font-weight:750; letter-spacing:.13em;
+    }
+    #logoPreviewPercent { color:#c4baff; font-variant-numeric:tabular-nums; }
+    .artboard-track {
+      display:flex; height:56px; width:100%; overflow:hidden; border-radius:8px;
+      background:rgba(255,255,255,.035); border:1px solid rgba(173,181,255,.16);
+    }
+    .artboard-side {
+      width:8.4%; flex:0 0 8.4%; background:linear-gradient(180deg,#4e91d4,#6653b8);
+      opacity:.82; transition:width .25s ease,flex-basis .25s ease;
+    }
+    .artboard-logo {
+      flex:1; display:grid; place-items:center; min-width:0;
+      background:linear-gradient(120deg,rgba(160,139,255,.22),rgba(74,190,224,.13));
+      color:#e9e4ff; font-size:12px; font-weight:800; letter-spacing:.22em;
+      transition:flex .25s ease;
+    }
+    .visualizer-legend { display:flex; flex-wrap:wrap; gap:16px; margin-top:11px; color:#8792b8; font-size:11px; }
+    .visualizer-legend span { display:flex; align-items:center; gap:6px; }
+    .visualizer-legend i { width:8px; height:8px; display:inline-block; border-radius:2px; }
+    .legend-box { background:#6595dc; } .legend-logo { background:#a99aff; }
+    .app-footer {
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin-top:30px; padding-top:17px; border-top:1px solid rgba(173,181,255,.13);
+      color:#687394; font-size:9px; letter-spacing:.11em;
+    }
+    .field label { letter-spacing:.01em; }
+    .result-value, .ratio-value, .closest-ratio-value, .logo-result-item strong {
+      font-variant-numeric:tabular-nums;
+    }
+    .copy-btn:focus-visible, .nav-chip:focus-visible, .preset-btn:focus-visible {
+      outline:2px solid #a99aff; outline-offset:3px;
+    }
+    @media(max-width:650px) {
+      body { padding:16px 10px 35px; }
+      .app-header { align-items:flex-start; }
+      .header-status { font-size:8px; }
+      .brand-name { font-size:15px; }
+      .quick-nav { gap:6px; }
+      .nav-chip { padding:8px 10px; font-size:11px; }
+      .app-footer { line-height:1.6; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+    }
+
   </style>
 </head>
 
 <body>
+  <canvas id="cosmosCanvas" aria-hidden="true"></canvas>
 
   <div class="container">
+    <header class="app-header">
+      <div class="brand-lockup">
+        <div class="brand-orbit"><span></span></div>
+        <div>
+          <div class="brand-name">PIXEL<span>VERSE</span></div>
+          <div class="brand-caption">Creative dimension toolkit</div>
+        </div>
+      </div>
+      <div class="header-status"><i></i> LIVE CALCULATORS</div>
+    </header>
+    <nav class="quick-nav" aria-label="Calculator navigation">
+      <button type="button" class="nav-chip active" data-target="pixel-settings">Pixel Converter</button>
+      <button type="button" class="nav-chip" data-target="ratio-tool">Ratio Studio</button>
+      <button type="button" class="nav-chip" data-target="logo-tool">Logo Scale</button>
+      <button type="button" class="nav-chip" data-target="quick-reference">Reference</button>
+    </nav>
 
     <h1>Inch / Feet → Pixel</h1>
 
@@ -498,7 +625,7 @@ text-align: center;
 </p>
 
     <!-- DPI -->
-    <div class="settings">
+    <div class="settings" id="pixel-settings">
 
       <div class="dpi-row">
 
@@ -531,7 +658,7 @@ text-align: center;
 
 
     <!-- PRESET SIZES -->
-    <div class="preset-section">
+    <div class="preset-section" id="pixel-presets">
       <label class="preset-title">Preset Sizes</label>
 
       <div class="preset-buttons">
@@ -664,7 +791,7 @@ Copy Result
     <!-- RATIO CALCULATOR -->
     <!-- ========================= -->
 
-    <div class="ratio-section">
+    <div class="ratio-section" id="ratio-tool">
 
       <h2>Ratio Calculator</h2>
 
@@ -742,7 +869,7 @@ value="1080"
 
 
     <!-- LOGO + BOUNDING BOX CALCULATOR -->
-    <div class="logo-section">
+    <div class="logo-section" id="logo-tool">
       <h2>Logo + Bounding Box Calculator</h2>
       <p class="logo-subtitle">Enter the artboard width, each side bounding-box width and the desired artboard percentage. The calculator finds the percentage to apply to the logo after excluding the bounding boxes.</p>
 
@@ -772,10 +899,25 @@ value="1080"
         </div>
         <button type="button" class="copy-btn" onclick="copyLogoResult()">Copy Percentage</button>
       </div>
+      <div class="logo-visualizer">
+        <div class="visualizer-heading">
+          <span>LIVE SCALE PREVIEW</span>
+          <span id="logoPreviewPercent">48.11%</span>
+        </div>
+        <div class="artboard-track">
+          <div class="artboard-side" id="previewLeft"></div>
+          <div class="artboard-logo" id="previewLogo"><span>LOGO</span></div>
+          <div class="artboard-side" id="previewRight"></div>
+        </div>
+        <div class="visualizer-legend">
+          <span><i class="legend-box"></i> Bounding box</span>
+          <span><i class="legend-logo"></i> Logo area</span>
+        </div>
+      </div>
     </div>
 
     <!-- Quick Reference -->
-    <div class="quick-values">
+    <div class="quick-values" id="quick-reference">
 
       <h3>Quick Reference at 96 DPI</h3>
 
@@ -839,6 +981,10 @@ Feet → Pixels = Feet × 12 × DPI<br>
 
     </div>
 
+    <footer class="app-footer">
+      <span>PIXELVERSE · BUILT FOR DESIGN WORKFLOWS</span>
+      <span>All calculations update in real time</span>
+    </footer>
   </div>
 
 
@@ -1185,6 +1331,15 @@ navigator.clipboard.writeText(result);
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       }) + ' <span>%</span>';
+
+      const previewPercent = document.getElementById("logoPreviewPercent");
+      if (previewPercent) previewPercent.textContent = adjustedLogoScale.toFixed(2) + "%";
+      const total = artboardWidth;
+      const sideShare = Math.max(0, Math.min(49, (boxWidth / total) * 100));
+      ["previewLeft", "previewRight"].forEach(id => {
+        const side = document.getElementById(id);
+        if (side) { side.style.width = sideShare + "%"; side.style.flexBasis = sideShare + "%"; }
+      });
     }
 
     function copyLogoResult() {
@@ -1195,6 +1350,51 @@ navigator.clipboard.writeText(result);
         setTimeout(() => btn.textContent = "Copy Percentage", 1500);
       }).catch(() => alert(percentage));
     }
+
+
+    /* COSMIC BACKGROUND + QUICK NAV */
+    (function initCosmos() {
+      const canvas = document.getElementById("cosmosCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let stars = [], width = 0, height = 0, frame = 0;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = width * dpr; canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars = Array.from({length: Math.min(150, Math.floor(width * height / 9000))}, () => ({
+          x: Math.random() * width, y: Math.random() * height,
+          r: Math.random() * 1.35 + .25, phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * .018 + .004
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        stars.forEach(s => {
+          const twinkle = reducedMotion ? .65 : .35 + (Math.sin(frame * s.speed + s.phase) + 1) * .32;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(205,218,255,${twinkle})`; ctx.fill();
+        });
+        if (!reducedMotion) { frame++; requestAnimationFrame(draw); }
+      }
+      resize(); draw();
+      window.addEventListener("resize", resize, {passive:true});
+      if (reducedMotion) return;
+      window.addEventListener("pointermove", e => {
+        canvas.style.transform = `translate(${(e.clientX / width - .5) * -5}px, ${(e.clientY / height - .5) * -5}px)`;
+      }, {passive:true});
+    })();
+
+    document.querySelectorAll(".nav-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const target = document.getElementById(chip.dataset.target);
+        if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
+        document.querySelectorAll(".nav-chip").forEach(item => item.classList.toggle("active", item === chip));
+      });
+    });
 
     // Initial calculations
     document.getElementById("width").dataset.unit =
