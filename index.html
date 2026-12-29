@@ -1,1412 +1,2150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inch / Feet to Pixel Converter</title>
-  <link rel="icon" type="image/png" href="Pixel_Print_FavIcon.png">
+  <title>Inch / Feet → Pixel Studio</title>
+  <link rel="icon" type="image/png" href="Pixel_Print_FavIcon.png" />
 
   <style>
+    /* ============================================
+       RESET & DESIGN TOKENS
+       ============================================ */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* COSMIC DARK THEME (Default) */
+    [data-theme="dark"] {
+      --bg-base: #070916;
+      --bg-nebula-1: rgba(88, 58, 190, 0.28);
+      --bg-nebula-2: rgba(20, 139, 190, 0.22);
+      --bg-nebula-3: rgba(45, 35, 100, 0.22);
+      --surface-panel: linear-gradient(145deg, rgba(22, 25, 52, 0.88), rgba(10, 14, 32, 0.92));
+      --surface-subtle: rgba(255, 255, 255, 0.045);
+      --surface-input: rgba(6, 10, 27, 0.85);
+      --surface-hero: linear-gradient(130deg, rgba(68, 53, 133, 0.9), rgba(21, 72, 111, 0.9));
+      --surface-stage: rgba(4, 7, 20, 0.72);
+      --border-panel: rgba(159, 151, 255, 0.22);
+      --border-subtle: rgba(170, 180, 255, 0.14);
+      --border-focus: #9b8cff;
+      --text-primary: #f4f6ff;
+      --text-secondary: #aab3d1;
+      --text-muted: #7883a6;
+      --accent-primary: #8b75ff;
+      --accent-secondary: #38bdf8;
+      --accent-gradient: linear-gradient(120deg, #6b5be0, #2386b8);
+      --accent-glow: 0 0 24px rgba(139, 117, 255, 0.28);
+      --btn-copy-bg: #f1efff;
+      --btn-copy-fg: #1d1745;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --danger-border: rgba(248, 113, 113, 0.5);
+      --danger-text: #fca5a5;
+      --shadow-panel: 0 20px 65px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --hatch-color: rgba(167, 139, 250, 0.35);
+      --grid-color: rgba(170, 180, 255, 0.12);
+    }
+
+    /* CLEAN LIGHT STUDIO THEME */
+    [data-theme="light"] {
+      --bg-base: #f3f1ec;
+      --bg-nebula-1: rgba(107, 91, 224, 0.07);
+      --bg-nebula-2: rgba(14, 165, 233, 0.06);
+      --bg-nebula-3: rgba(124, 58, 237, 0.04);
+      --surface-panel: rgba(255, 255, 255, 0.94);
+      --surface-subtle: #f7f5f1;
+      --surface-input: #ffffff;
+      --surface-hero: linear-gradient(130deg, #252242, #1b4d6e);
+      --surface-stage: #ebe8e1;
+      --border-panel: rgba(34, 34, 50, 0.10);
+      --border-subtle: rgba(34, 34, 50, 0.09);
+      --border-focus: #5b4bc4;
+      --text-primary: #1a1b26;
+      --text-secondary: #55596e;
+      --text-muted: #7a7e94;
+      --accent-primary: #5b4bc4;
+      --accent-secondary: #0284c7;
+      --accent-gradient: linear-gradient(120deg, #5b4bc4, #0284c7);
+      --accent-glow: 0 6px 20px rgba(91, 75, 196, 0.18);
+      --btn-copy-bg: #ffffff;
+      --btn-copy-fg: #1d1745;
+      --danger-bg: rgba(220, 38, 38, 0.08);
+      --danger-border: rgba(220, 38, 38, 0.4);
+      --danger-text: #b91c1c;
+      --shadow-panel: 0 12px 35px rgba(20, 22, 40, 0.07);
+      --hatch-color: rgba(91, 75, 196, 0.25);
+      --grid-color: rgba(20, 22, 40, 0.09);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f1eb;
-      color: #222;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(ellipse at 16% 10%, var(--bg-nebula-1), transparent 36%),
+        radial-gradient(ellipse at 84% 80%, var(--bg-nebula-2), transparent 38%),
+        radial-gradient(ellipse at 50% 45%, var(--bg-nebula-3), transparent 50%),
+        var(--bg-base);
+      color: var(--text-primary);
       min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Twinkling Starfield Canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+    [data-theme="light"] #starfield {
+      opacity: 0;
+    }
+
+    /* Main Layout Wrapper */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* ============================================
+       HEADER & NAVIGATION
+       ============================================ */
+    .top-header {
+      background: var(--surface-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-xl);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 18px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-gradient);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      box-shadow: var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      box-shadow: 0 0 8px var(--accent-secondary);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .icon-btn:hover {
+      border-color: var(--border-focus);
+      background: rgba(139, 117, 255, 0.14);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mode-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+    }
+    .tab-btn.active {
+      color: #fff;
+      background: var(--accent-gradient);
+      box-shadow: var(--accent-glow);
+    }
+
+    /* Recent History Bar */
+    .history-bar {
+      background: var(--surface-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(14px);
+    }
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .history-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .history-toggle:hover { color: var(--text-primary); }
+    .history-count {
+      font-family: var(--font-mono);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .history-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .history-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .history-list.collapsed {
+      display: none;
+    }
+    .history-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .history-chip:hover {
+      border-color: var(--border-focus);
+      background: rgba(139, 117, 255, 0.14);
+    }
+    .history-empty {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    /* ============================================
+       TOOL SECTIONS & GRID
+       ============================================ */
+    .tool-section {
+      background: var(--surface-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: fadeUp 0.25s ease;
+    }
+    .tool-section.hidden {
+      display: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      margin-top: 3px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .tool-section {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Form Controls */
+    .panel-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    label.field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: var(--transition);
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(139, 117, 255, 0.18);
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(159, 151, 255, 0.25);
+      outline: none;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--accent-primary);
+      box-shadow: 0 0 10px rgba(139, 117, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Chip Rows */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .chip-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .chip-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-focus);
+    }
+    .chip-btn.active {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: var(--accent-glow);
+    }
+
+    /* Segmented Unit Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+    .seg-btn {
+      padding: 8px 4px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active {
+      background: var(--accent-gradient);
+      color: #fff;
+    }
+
+    /* Preset Grid */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .preset-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .preset-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .preset-btn strong {
+      display: block;
+      font-size: 12.5px;
+    }
+    .preset-btn span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+    .preset-btn:hover {
+      border-color: var(--border-focus);
+      background: rgba(139, 117, 255, 0.12);
+    }
+    .preset-btn.active {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: var(--accent-glow);
+    }
+    .preset-btn.active span { color: rgba(255, 255, 255, 0.85); }
+
+    /* Dimension Input Row with Stepper */
+    .dim-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 520px) {
+      .dim-grid {
+        grid-template-columns: 1fr;
+      }
+      .dim-actions-mid {
+        justify-content: center;
+      }
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--surface-input);
+      overflow: hidden;
+    }
+    .stepper input {
+      border: none;
+      background: transparent;
+      text-align: center;
+      border-radius: 0;
+      padding: 10px 6px;
+    }
+    .stepper input:focus {
+      box-shadow: none;
+    }
+    .step-btn {
+      width: 34px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .step-btn:hover {
+      background: rgba(139, 117, 255, 0.16);
+      color: var(--text-primary);
+    }
+    .dim-actions-mid {
+      display: flex;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+    .mini-tool-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+    .mini-tool-btn:hover {
+      border-color: var(--border-focus);
+      color: var(--text-primary);
+    }
+    .mini-tool-btn.active {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Multi-unit live chips */
+    .multi-unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .unit-readout {
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .unit-readout small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .unit-readout strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      margin-top: 2px;
+      color: var(--text-primary);
+    }
+
+    /* Hero Result Card */
+    .hero-result {
+      background: var(--surface-hero);
+      border: 1px solid rgba(170, 158, 255, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      color: #fff;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    }
+    .hero-result-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .hero-result-value {
+      font-family: var(--font-mono);
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 800;
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+    .hero-result-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.76);
+      margin-top: 4px;
+      font-family: var(--font-mono);
+    }
+    .hero-btns {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn-light {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: none;
+      background: var(--btn-copy-bg);
+      color: var(--btn-copy-fg);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-light:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+    .btn-ghost-light {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Interactive Stage / Visualizers */
+    .stage-box {
+      background: var(--surface-stage);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .canvas-stage {
+      position: relative;
+      height: 260px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 30px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 850px;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 35px;
-      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
-    }
-
-    h1 {
-      text-align: center;
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #777;
-      margin-bottom: 30px;
-    }
-
-    .settings {
-      background: #f7f5f1;
-padding: 20px;
-      border-radius: 14px;
-      margin-bottom: 25px;
-    }
-
-    .settings label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 13px 14px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 16px;
-      outline: none;
-      background: white;
-    }
-
-    input:focus,
-    select:focus {
-      border-color: #888;
-    }
-
-    .dpi-row {
-      display: flex;
-      align-items: end;
-      gap: 15px;
-    }
-
-    .dpi-row .field {
-      flex: 1;
-    }
-
-    .converter {
-      display: grid;
-      grid-template-columns: 1fr 80px 1fr;
-      gap: 15px;
-      align-items: center;
-      margin-bottom: 25px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .arrow {
-      text-align: center;
-      font-size: 28px;
-      color: #888;
-      padding-top: 25px;
-    }
-
-    .result {
-      background: #222;
-color: white;
-      border-radius: 15px;
-      padding: 25px;
-      margin-top: 10px;
-    }
-
-    .result-title {
-      font-size: 14px;
-      color: #bbb;
-      margin-bottom: 8px;
-    }
-
-    .result-value {
-      font-size: 32px;
-      font-weight: bold;
-      word-break: break-word;
-    }
-
-    .result-unit {
-      color: #aaa;
-      font-size: 16px;
-      margin-top: 5px;
-    }
-
-    .copy-btn {
-      margin-top: 15px;
-      padding: 11px 18px;
-      border: none;
-      border-radius: 8px;
-      background: white;
-      color: #222;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .copy-btn:hover {
-      background: #eee;
-    }
-
-    .quick-values {
-      margin-top: 30px;
-    }
-
-    .quick-values h3 {
-      margin-bottom: 15px;
-      font-size: 18px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
+      padding: 28px;
       overflow: hidden;
-      border-radius: 10px;
+    }
+    .canvas-stage.show-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .preview-frame {
+      position: relative;
+      background: linear-gradient(135deg, rgba(139, 117, 255, 0.25), rgba(56, 189, 248, 0.2));
+      border: 2px solid var(--accent-primary);
+      border-radius: 4px;
+      transition: width 0.25s ease, height 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(139, 117, 255, 0.22);
+    }
+    /* Crop marks */
+    .preview-frame::before,
+    .preview-frame::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px solid var(--accent-secondary);
+      border-radius: 2px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .frame-label-center {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+      padding: 4px 8px;
+      background: var(--surface-input);
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      opacity: 0.92;
+    }
+    .ruler-top {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .ruler-left {
+      position: absolute;
+      left: -26px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
     }
 
-    th,
-    td {
-      padding: 12px;
-      text-align: left;
-      border-bottom: 1px solid #eee;
-}
-
-    th {
-      background: #f5f3ef;
-    }
-
-    .formula {
-      margin-top: 25px;
-      padding: 15px;
-      background: #faf9f7;
-      border-radius: 10px;
-      color: #666;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-
-    /* Preset Sizes */
-    .preset-section {
-      margin-bottom: 25px;
-    }
-
-    .preset-title {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .preset-buttons {
+    /* Ratio Overlay Box */
+    .ratio-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .ratio-stats { grid-template-columns: 1fr; }
+    }
+    .stat-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-card small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-card strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 19px;
+      color: var(--text-primary);
     }
 
-    .preset-btn {
-      padding: 12px 10px;
-      border: 1px solid #ddd;
+    /* Logo SVG Preview */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-stage);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .logo-warning {
+      margin-top: 10px;
+      padding: 10px 14px;
       border-radius: 10px;
-      background: #fff;
-      color: #222;
-      cursor: pointer;
-      font-size: 14px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      font-size: 13px;
       font-weight: 600;
-      transition: all 0.2s ease;
+      display: none;
+    }
+    .logo-warning.visible {
+      display: block;
     }
 
-    .preset-btn:hover {
-      background: #f5f3ef;
-      border-color: #bbb;
-    }
-
-    .preset-btn.active {
-      background: #222;
-      color: #fff;
-      border-color: #222;
-    }
-
-    /* Ratio Calculator */
-    .ratio-section {
-      margin-top: 35px;
-      padding-top: 30px;
-      border-top: 1px solid #eee;
-    }
-
-    .ratio-section h2 {
-      text-align: center;
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-
-    .ratio-subtitle {
-      text-align: center;
-      color: #777;
-      margin-bottom: 20px;
-      font-size: 14px;
-    }
-
-    .ratio-calculator {
+    /* Breakdown stats */
+    .stats-grid-4 {
       display: grid;
-      grid-template-columns: 1fr 45px 1fr;
-      gap: 12px;
-      align-items: end;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 480px) {
+      .stats-grid-4 { grid-template-columns: 1fr; }
     }
 
-    .ratio-symbol {
-      text-align: center;
-      font-size: 24px;
-      font-weight: bold;
-      padding-bottom: 12px;
-      color: #888;
-    }
-
-    .ratio-result {
-      margin-top: 20px;
-      background: #f7f5f1;
+    /* Quick Reference Table */
+    .ref-table-wrap {
+      overflow-x: auto;
       border-radius: 12px;
-      padding: 20px;
-text-align: center;
+      border: 1px solid var(--border-subtle);
     }
-
-    .ratio-result-title {
-      color: #777;
-      font-size: 14px;
-      margin-bottom: 8px;
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
     }
-
-    .ratio-value {
-      font-size: 30px;
-      font-weight: bold;
+    table.ref-table th,
+    table.ref-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13.5px;
     }
-
-    .ratio-info {
-      margin-top: 8px;
-      color: #888;
-      font-size: 13px;
-    }
-
-    .closest-ratio {
-      margin-top: 15px;
-      padding-top: 15px;
-      border-top: 1px solid #e5e2dc;
-    }
-
-    .closest-ratio-label {
-      color: #777;
-      font-size: 13px;
-      margin-bottom: 5px;
-    }
-
-    .closest-ratio-value {
-      font-size: 20px;
-      font-weight: bold;
-    }
-
-    .closest-ratio-detail {
-      margin-top: 4px;
-      color: #888;
+    table.ref-table th {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
       font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.ref-table tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    table.ref-table tbody tr:hover {
+      background: rgba(139, 117, 255, 0.11);
+    }
+    table.ref-table td.mono {
+      font-family: var(--font-mono);
+      font-weight: 700;
     }
 
-
-    /* Logo + Bounding Box Calculator */
-    .logo-section { margin-top:35px; padding-top:30px; border-top:1px solid #eee; }
-    .logo-section h2 { text-align:center; font-size:24px; margin-bottom:8px; }
-    .logo-subtitle { text-align:center; color:#777; margin-bottom:20px; font-size:14px; }
-    .logo-input-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; align-items:end; }
-    .logo-input-grid .field:first-child, .logo-input-grid .scale-field { grid-column:1 / -1; }
-    .logo-dimensions { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .logo-result { margin-top:20px; background:#222; color:white; border-radius:15px; padding:22px; }
-    .logo-result-title { color:#bbb; font-size:14px; margin-bottom:12px; }
-    .logo-result-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
-    .logo-result-item small { display:block; color:#bbb; font-size:12px; margin-bottom:4px; }
-    .logo-result-item strong { display:block; font-size:23px; overflow-wrap:anywhere; }
-    .logo-result-item span { color:#aaa; font-size:13px; font-weight:normal; }
-    .logo-formula { margin-top:14px; color:#777; font-size:13px; line-height:1.6; }
-    @media (max-width:650px) {
-      .logo-input-grid, .logo-dimensions, .logo-result-grid { grid-template-columns:1fr; }
-    }
-
-    @media (max-width: 650px) {
-      body {
-        padding: 15px;
-      }
-
-      .container {
-        padding: 22px;
-      }
-
-      h1 {
-        font-size: 26px;
-      }
-
-      .converter {
-        grid-template-columns: 1fr;
-      }
-
-      .arrow {
-        transform: rotate(90deg);
-        padding: 0;
-      }
-
-      .dpi-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .preset-buttons {
-        grid-template-columns: 1fr;
-      }
-
-      .ratio-calculator {
-        grid-template-columns: 1fr;
-      }
-
-      .ratio-symbol {
-        padding: 0;
-      }
-    }
-
-    /* COSMIC / UNIVERSE VISUAL THEME */
-    body {
-      background:
-        radial-gradient(ellipse at 18% 12%, rgba(88, 58, 190, .28), transparent 34%),
-        radial-gradient(ellipse at 82% 78%, rgba(20, 139, 190, .20), transparent 36%),
-        radial-gradient(ellipse at 52% 45%, rgba(45, 35, 100, .20), transparent 48%),
-        #070916;
-      color: #eef1ff;
-      position: relative;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .48;
-      background-image:
-        radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 21% 72%, #b9d9ff 98%, transparent),
-        radial-gradient(2px 2px at 36% 31%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 49% 83%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 67% 16%, #d8d2ff 98%, transparent),
-        radial-gradient(2px 2px at 79% 54%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 91% 27%, #b9d9ff 98%, transparent),
-        radial-gradient(1px 1px at 13% 91%, #fff 98%, transparent);
-      background-size: 360px 300px;
-      z-index: 0;
-    }
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 900px;
-      background: linear-gradient(145deg, rgba(22, 25, 52, .91), rgba(10, 14, 32, .94));
-      border: 1px solid rgba(159, 151, 255, .22);
-      border-radius: 24px;
-      padding: 38px;
-      box-shadow: 0 24px 90px rgba(0,0,0,.48), 0 0 55px rgba(110, 83, 255, .10), inset 0 1px 0 rgba(255,255,255,.07);
-      backdrop-filter: blur(18px);
-    }
-    h1 {
-      color: #fff;
-      letter-spacing: -.04em;
-      text-shadow: 0 0 28px rgba(154, 132, 255, .42);
-    }
-    .subtitle, .ratio-subtitle, .logo-subtitle { color: #aab3d1; }
-    .settings, .ratio-result {
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(170,180,255,.12);
-      border-radius: 16px;
-    }
-    label, .preset-title { color: #e6e9ff; }
-    input, select {
-      color: #f5f6ff;
-      background: rgba(6, 10, 27, .82);
-      border: 1px solid rgba(157, 166, 226, .25);
-      border-radius: 11px;
-    }
-    input::placeholder { color: #737d9f; }
-    input:focus, select:focus {
-      border-color: #9b8cff;
-      box-shadow: 0 0 0 3px rgba(139, 117, 255, .15);
-    }
-    .arrow, .ratio-symbol { color: #9c91ff; }
-    .result, .logo-result {
-      background: linear-gradient(130deg, rgba(68, 53, 133, .88), rgba(21, 72, 111, .88));
-      border: 1px solid rgba(170, 158, 255, .30);
-      box-shadow: 0 12px 35px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.10);
-    }
-    .result-title, .logo-result-title { color: #d2d4f3; }
-    .result-value { color: #fff; text-shadow: 0 0 22px rgba(139, 208, 255, .25); }
-    .result-unit, .logo-result-item span { color: #c0c9e9; }
-    .copy-btn {
-      background: #f1efff;
-      color: #211b4d;
-      border: 0;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .copy-btn:hover {
-      background: #fff;
-      box-shadow: 0 0 22px rgba(180, 164, 255, .35);
-      transform: translateY(-1px);
-    }
-    .preset-btn {
-      color: #dce2ff;
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(165,174,230,.20);
-    }
-    .preset-btn:hover {
-      background: rgba(145,128,255,.14);
-      border-color: rgba(172,157,255,.55);
-    }
-    .preset-btn.active {
-      background: linear-gradient(120deg, #6555cb, #287da9);
-      color: white;
-      border-color: transparent;
-      box-shadow: 0 0 22px rgba(117, 103, 255, .25);
-    }
-    .ratio-section, .logo-section { border-color: rgba(173,181,255,.16); }
-    .quick-values h3 { color: #f0f1ff; }
-    table { color: #dce2f8; }
-    th { background: rgba(255,255,255,.08); color: #f0efff; }
-    td { border-bottom-color: rgba(255,255,255,.09); }
-    .formula, .logo-formula {
-      color: #aab3d1;
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(170,180,255,.10);
+    .formula-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--text-secondary);
     }
-    .ratio-result-title, .closest-ratio-label, .ratio-info, .closest-ratio-detail { color: #aab3d1; }
-    .ratio-value, .closest-ratio-value { color: #f2f0ff; }
-    .closest-ratio { border-top-color: rgba(255,255,255,.12); }
-    .hint { color: #9da8ca; }
-    @media (max-width: 650px) {
-      .container { padding: 22px; }
-    }
-
-
-    /* ADVANCED PIXELVERSE INTERFACE */
-    html { scroll-behavior: smooth; }
-    body { display:block; padding:34px 18px 60px; }
-    #cosmosCanvas {
-      position:fixed; inset:0; width:100%; height:100%;
-      z-index:0; pointer-events:none; opacity:.85;
-    }
-    .container { margin:0 auto; overflow:hidden; }
-    .app-header {
-      display:flex; align-items:center; justify-content:space-between;
-      gap:18px; margin-bottom:25px; padding-bottom:20px;
-      border-bottom:1px solid rgba(173,181,255,.15);
-    }
-    .brand-lockup { display:flex; align-items:center; gap:13px; }
-    .brand-name { font-size:18px; font-weight:850; letter-spacing:.16em; color:#fff; }
-    .brand-name span { color:#a99aff; }
-    .brand-caption { margin-top:3px; color:#8792b8; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
-    .brand-orbit {
-      width:38px; height:38px; border:1px solid #8e83ff; border-radius:50%;
-      display:grid; place-items:center; position:relative;
-      box-shadow:0 0 22px rgba(135,117,255,.28), inset 0 0 14px rgba(135,117,255,.12);
-    }
-    .brand-orbit::before { content:""; width:49px; height:17px; border:1px solid #64caff;
-      border-radius:50%; position:absolute; transform:rotate(-34deg); opacity:.85; }
-    .brand-orbit span { width:10px; height:10px; border-radius:50%; background:#c5baff;
-      box-shadow:0 0 13px #a99aff; }
-    .header-status {
-      color:#9ee7d3; font-size:10px; font-weight:700; letter-spacing:.13em;
-      border:1px solid rgba(107,229,192,.22); border-radius:30px;
-      padding:8px 11px; background:rgba(65,196,158,.07); white-space:nowrap;
-    }
-    .header-status i { display:inline-block; width:6px; height:6px; margin-right:7px;
-      border-radius:50%; background:#64e4b7; box-shadow:0 0 9px #64e4b7; }
-    .quick-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; }
-    .nav-chip {
-      border:1px solid rgba(165,174,230,.18); background:rgba(255,255,255,.035);
-      color:#aeb8d8; border-radius:30px; padding:9px 14px; font-size:12px;
-      cursor:pointer; transition:.2s ease;
-    }
-    .nav-chip:hover, .nav-chip.active {
-      color:#fff; border-color:rgba(164,146,255,.55);
-      background:linear-gradient(110deg,rgba(117,94,220,.30),rgba(44,133,174,.20));
-      box-shadow:0 0 18px rgba(124,103,255,.12);
-    }
-    .container > h1 { font-size:clamp(28px,4vw,39px); }
-    .settings, .result, .ratio-result, .logo-result, .formula {
-      transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
-    }
-    .settings:hover, .ratio-result:hover, .logo-result:hover {
-      border-color:rgba(165,151,255,.38);
-      box-shadow:0 12px 36px rgba(0,0,0,.18),0 0 25px rgba(121,102,255,.07);
-    }
-    input, select { transition:border-color .2s ease, box-shadow .2s ease, background .2s ease; }
-    input:hover, select:hover { border-color:rgba(165,151,255,.42); }
-    button { transition:transform .18s ease, filter .18s ease, box-shadow .18s ease; }
-    button:active { transform:scale(.97); }
-    .logo-visualizer {
-      margin-top:16px; padding:17px; border-radius:14px;
-      border:1px solid rgba(157,166,226,.17);
-      background:linear-gradient(135deg,rgba(7,13,34,.8),rgba(35,29,78,.42));
-    }
-    .visualizer-heading {
-      display:flex; justify-content:space-between; gap:10px; margin-bottom:14px;
-      color:#8995bb; font-size:10px; font-weight:750; letter-spacing:.13em;
-    }
-    #logoPreviewPercent { color:#c4baff; font-variant-numeric:tabular-nums; }
-    .artboard-track {
-      display:flex; height:56px; width:100%; overflow:hidden; border-radius:8px;
-      background:rgba(255,255,255,.035); border:1px solid rgba(173,181,255,.16);
-    }
-    .artboard-side {
-      width:8.4%; flex:0 0 8.4%; background:linear-gradient(180deg,#4e91d4,#6653b8);
-      opacity:.82; transition:width .25s ease,flex-basis .25s ease;
-    }
-    .artboard-logo {
-      flex:1; display:grid; place-items:center; min-width:0;
-      background:linear-gradient(120deg,rgba(160,139,255,.22),rgba(74,190,224,.13));
-      color:#e9e4ff; font-size:12px; font-weight:800; letter-spacing:.22em;
-      transition:flex .25s ease;
-    }
-    .visualizer-legend { display:flex; flex-wrap:wrap; gap:16px; margin-top:11px; color:#8792b8; font-size:11px; }
-    .visualizer-legend span { display:flex; align-items:center; gap:6px; }
-    .visualizer-legend i { width:8px; height:8px; display:inline-block; border-radius:2px; }
-    .legend-box { background:#6595dc; } .legend-logo { background:#a99aff; }
-    .app-footer {
-      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
-      margin-top:30px; padding-top:17px; border-top:1px solid rgba(173,181,255,.13);
-      color:#687394; font-size:9px; letter-spacing:.11em;
-    }
-    .field label { letter-spacing:.01em; }
-    .result-value, .ratio-value, .closest-ratio-value, .logo-result-item strong {
-      font-variant-numeric:tabular-nums;
-    }
-    .copy-btn:focus-visible, .nav-chip:focus-visible, .preset-btn:focus-visible {
-      outline:2px solid #a99aff; outline-offset:3px;
-    }
-    @media(max-width:650px) {
-      body { padding:16px 10px 35px; }
-      .app-header { align-items:flex-start; }
-      .header-status { font-size:8px; }
-      .brand-name { font-size:15px; }
-      .quick-nav { gap:6px; }
-      .nav-chip { padding:8px 10px; font-size:11px; }
-      .app-footer { line-height:1.6; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+    .formula-box strong {
+      color: var(--text-primary);
     }
 
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--surface-hero);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(170, 158, 255, 0.35);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      animation: toastIn 0.25s ease;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      #starfield { display: none; }
+    }
   </style>
 </head>
-
 <body>
-  <canvas id="cosmosCanvas" aria-hidden="true"></canvas>
+  <canvas id="starfield" aria-hidden="true"></canvas>
 
-  <div class="container">
-    <header class="app-header">
-      <div class="brand-lockup">
-        <div class="brand-orbit"><span></span></div>
-        <div>
-          <div class="brand-name">PIXEL<span>VERSE</span></div>
-          <div class="brand-caption">Creative dimension toolkit</div>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">PX</div>
+          <div>
+            <h1>Inch / Feet → Pixel Studio</h1>
+            <p>Convert physical dimensions into pixels using DPI / PPI</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="status-pill" id="liveDpiPill" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="liveDpiText">96 DPI</span>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="themeIcon">☀️</span>
+            <span id="themeLabel">Light</span>
+          </button>
+          <button type="button" class="icon-btn" onclick="resetDefaults()" aria-label="Reset all values to defaults">
+            ↺ Reset
+          </button>
         </div>
       </div>
-      <div class="header-status"><i></i> LIVE CALCULATORS</div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Studio tools">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="all" onclick="switchTab('all', this)">All Tools</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="converter" onclick="switchTab('converter', this)">Converter</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ratio" onclick="switchTab('ratio', this)">Aspect Ratio</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="logo" onclick="switchTab('logo', this)">Logo &amp; Box</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reference" onclick="switchTab('reference', this)">Reference</button>
+      </nav>
     </header>
-    <nav class="quick-nav" aria-label="Calculator navigation">
-      <button type="button" class="nav-chip active" data-target="pixel-settings">Pixel Converter</button>
-      <button type="button" class="nav-chip" data-target="ratio-tool">Ratio Studio</button>
-      <button type="button" class="nav-chip" data-target="logo-tool">Logo Scale</button>
-      <button type="button" class="nav-chip" data-target="quick-reference">Reference</button>
-    </nav>
 
-    <h1>Inch / Feet → Pixel</h1>
-
-    <p class="subtitle">
-      Convert physical dimensions into pixels using DPI / PPI
-</p>
-
-    <!-- DPI -->
-    <div class="settings" id="pixel-settings">
-
-      <div class="dpi-row">
-
-        <div class="field">
-          <label for="dpi">DPI / PPI</label>
-
-          <input
-            type="number"
-            id="dpi"
-            value="96"
-            min="1"
-            step="1"
-            oninput="convert()"
-          />
-        </div>
-
-        <div class="field">
-          <label for="unit">Input Unit</label>
-
-          <select id="unit" onchange="changeUnit()">
-            <option value="inch">Inches</option>
-            <option value="feet">Feet</option>
-            <option value="pixel">Pixels</option>
-          </select>
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <!-- PRESET SIZES -->
-    <div class="preset-section" id="pixel-presets">
-      <label class="preset-title">Preset Sizes</label>
-
-      <div class="preset-buttons">
-        <button
-          type="button"
-          class="preset-btn"
-          data-width="3"
-          data-height="6"
-          data-unit="feet"
-          onclick="selectPreset(this)"
-        >
-          3 × 6 ft
+    <!-- RECENT HISTORY BAR -->
+    <aside class="history-bar" aria-label="Recent canvas history">
+      <div class="history-header">
+        <button type="button" class="history-toggle" onclick="toggleHistory()">
+          <span>🕘 Recent History</span>
+          <span class="history-count" id="historyCount">0</span>
+          <span id="historyChevron">▾</span>
         </button>
-
-        <button
-          type="button"
-          class="preset-btn"
-          data-width="8.27"
-          data-height="11.69"
-          data-unit="inch"
-          onclick="selectPreset(this)"
-        >
-          A4
-        </button>
-
-        <button
-          type="button"
-          class="preset-btn"
-          data-width="5.83"
-          data-height="8.27"
-          data-unit="inch"
-          onclick="selectPreset(this)"
-        >
-          A5
-        </button>
-      </div>
-    </div>
-
-    <!-- Width -->
-    <div class="converter">
-
-      <div class="field">
-
-        <label for="width">Width</label>
-
-        <input
-          type="number"
-          id="width"
-          placeholder="Enter width"
-          value="10"
-          step="any"
-          oninput="convert()"
-        />
-
-      </div>
-
-      <div class="arrow">→</div>
-<div class="field">
-
-        <label>Width in Pixels</label>
-
-        <input
-          type="text"
-          id="widthResult"
-          readonly
-        />
-
-      </div>
-
-    </div>
-
-
-    <!-- Height -->
-    <div class="converter">
-
-      <div class="field">
-
-        <label for="height">Height</label>
-
-        <input
-          type="number"
-          id="height"
-          placeholder="Enter height"
-          value="10"
-          step="any"
-          oninput="convert()"
-        />
-
-      </div>
-
-      <div class="arrow">→</div>
-
-      <div class="field">
-
-        <label>Height in Pixels</label>
-
-        <input
-          type="text"
-          id="heightResult"
-          readonly
-        />
-
-      </div>
-
-    </div>
-
-
-    <!-- Result -->
-    <div class="result">
-
-      <div class="result-title">
-        Converted Canvas Size
-      </div>
-
-      <div class="result-value" id="finalResult">
-        960 × 960
-      </div>
-
-      <div class="result-unit">
-        pixels
-      </div>
-
-      <button class="copy-btn" onclick="copyResult()">
-Copy Result
-      </button>
-
-    </div>
-
-     <!-- ========================= -->
-    <!-- RATIO CALCULATOR -->
-    <!-- ========================= -->
-
-    <div class="ratio-section" id="ratio-tool">
-
-      <h2>Ratio Calculator</h2>
-
-      <p class="ratio-subtitle">
-        Enter two values to calculate the simplest ratio
-      </p>
-
-      <div class="ratio-calculator">
-
-        <div class="field">
-
-          <label for="ratioValue1">Value 1</label>
-
-          <input
-            type="number"
-            id="ratioValue1"
-            placeholder="Enter first value"
-            value="1920"
-            step="any"
-            oninput="calculateRatio()"
-          />
-
+        <div class="history-actions">
+          <button type="button" class="chip-btn" onclick="saveCurrentToHistory()">+ Save Current</button>
+          <button type="button" class="chip-btn" onclick="clearHistory()">Clear</button>
         </div>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">Click "+ Save Current" to bookmark a canvas size for quick recall.</div>
+      </div>
+    </aside>
 
-        <div class="ratio-symbol">
-          :
+    <!-- ==========================================
+         TOOL 1: INCH / FEET / PIXEL CONVERTER
+         ========================================== -->
+    <section class="tool-section" id="sec-converter" data-tool="converter">
+      <div class="section-head">
+        <div>
+          <h2>Inch / Feet / Pixel Converter</h2>
+          <p>Real-time physical-to-pixel conversion with multi-unit sync and live scaled preview</p>
         </div>
-
-        <div class="field">
-
-          <label for="ratioValue2">Value 2</label>
-
-          <input
-            type="number"
-            id="ratioValue2"
-            placeholder="Enter second value"
-value="1080"
-            step="any"
-            oninput="calculateRatio()"
-          />
-
-        </div>
-
       </div>
 
-
-      <div class="ratio-result">
-
-        <div class="ratio-result-title">
-          Simplified Ratio
-        </div>
-
-        <div class="ratio-value" id="ratioResult">
-          16 : 9
-        </div>
-
-        <div class="ratio-info" id="ratioInfo">
-          1920 : 1080
-        </div>
-
-        <div class="closest-ratio">
-          <div class="closest-ratio-label">Closest Standard Ratio</div>
-          <div class="closest-ratio-value" id="closestRatioResult">
-            16 : 9
+      <div class="workspace-grid">
+        <!-- Controls Column -->
+        <div>
+          <!-- DPI + Unit -->
+          <div class="panel-box">
+            <label class="field-label" for="dpi">
+              <span>DPI / PPI Resolution</span>
+              <span style="font-family:var(--font-mono); color:var(--accent-secondary);" id="dpiHint">CSS Standard</span>
+            </label>
+            <input type="number" id="dpi" value="96" min="1" step="1" oninput="syncDpiInput(this.value)" />
+            <input type="range" id="dpiSlider" min="72" max="600" step="1" value="96" aria-label="DPI slider" oninput="syncDpiInput(this.value)" />
+            <div class="chip-row" aria-label="DPI presets">
+              <button type="button" class="chip-btn" data-dpi="72" onclick="setDpi(72)">72 Web</button>
+              <button type="button" class="chip-btn active" data-dpi="96" onclick="setDpi(96)">96 CSS</button>
+              <button type="button" class="chip-btn" data-dpi="150" onclick="setDpi(150)">150 Draft</button>
+              <button type="button" class="chip-btn" data-dpi="300" onclick="setDpi(300)">300 Print</button>
+            </div>
           </div>
-          <div class="closest-ratio-detail" id="closestRatioDetail">
-            Closest match from 16:9, 9:16, 1:1 and 4:5
+
+          <!-- Input Unit Segmented Control -->
+          <div class="panel-box">
+            <label class="field-label">Input Unit (preserves exact physical dimension)</label>
+            <div class="segmented" role="group" aria-label="Select input unit">
+              <button type="button" class="seg-btn active" data-unit="inch" onclick="changeUnit('inch')">Inches</button>
+              <button type="button" class="seg-btn" data-unit="feet" onclick="changeUnit('feet')">Feet</button>
+              <button type="button" class="seg-btn" data-unit="pixel" onclick="changeUnit('pixel')">Pixels</button>
+              <button type="button" class="seg-btn" data-unit="cm" onclick="changeUnit('cm')">cm</button>
+              <button type="button" class="seg-btn" data-unit="mm" onclick="changeUnit('mm')">mm</button>
+            </div>
+          </div>
+
+          <!-- Preset Sizes -->
+          <div class="panel-box">
+            <label class="field-label">Preset Sizes</label>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-width="3" data-height="6" data-unit="feet" onclick="selectPreset(this)">
+                <strong>3 × 6 ft</strong><span>36 × 72 in</span>
+              </button>
+              <button type="button" class="preset-btn" data-width="8.27" data-height="11.69" data-unit="inch" onclick="selectPreset(this)">
+                <strong>A4</strong><span>8.27 × 11.69 in</span>
+              </button>
+              <button type="button" class="preset-btn" data-width="5.83" data-height="8.27" data-unit="inch" onclick="selectPreset(this)">
+                <strong>A5</strong><span>5.83 × 8.27 in</span>
+              </button>
+              <button type="button" class="preset-btn" data-width="11.69" data-height="16.54" data-unit="inch" onclick="selectPreset(this)">
+                <strong>A3</strong><span>11.69 × 16.54 in</span>
+              </button>
+              <button type="button" class="preset-btn" data-width="8.5" data-height="11" data-unit="inch" onclick="selectPreset(this)">
+                <strong>US Letter</strong><span>8.5 × 11 in</span>
+              </button>
+              <button type="button" class="preset-btn" data-width="1920" data-height="1080" data-unit="pixel" onclick="selectPreset(this)">
+                <strong>Full HD</strong><span>1920 × 1080 px</span>
+              </button>
+              <button type="button" class="preset-btn" data-width="1080" data-height="1920" data-unit="pixel" onclick="selectPreset(this)">
+                <strong>IG Story</strong><span>1080 × 1920 px</span>
+              </button>
+              <button type="button" class="preset-btn" data-width="1080" data-height="1080" data-unit="pixel" onclick="selectPreset(this)">
+                <strong>Square</strong><span>1080 × 1080 px</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Width & Height Inputs -->
+          <div class="panel-box">
+            <div class="dim-grid">
+              <div>
+                <label class="field-label" for="width">Width (<span id="unitLabelW">in</span>)</label>
+                <div class="stepper">
+                  <button type="button" class="step-btn" aria-label="Decrease width" onclick="stepDimension('width', -1)">−</button>
+                  <input type="number" id="width" value="10" step="any" oninput="onDimensionInput('width')" />
+                  <button type="button" class="step-btn" aria-label="Increase width" onclick="stepDimension('width', 1)">+</button>
+                </div>
+              </div>
+
+              <div class="dim-actions-mid">
+                <button type="button" class="mini-tool-btn" id="lockRatioBtn" title="Lock aspect ratio" aria-label="Lock aspect ratio" aria-pressed="false" onclick="toggleLockRatio()">🔓</button>
+                <button type="button" class="mini-tool-btn" title="Swap width and height" aria-label="Swap width and height" onclick="swapDimensions()">⇄</button>
+              </div>
+
+              <div>
+                <label class="field-label" for="height">Height (<span id="unitLabelH">in</span>)</label>
+                <div class="stepper">
+                  <button type="button" class="step-btn" aria-label="Decrease height" onclick="stepDimension('height', -1)">−</button>
+                  <input type="number" id="height" value="10" step="any" oninput="onDimensionInput('height')" />
+                  <button type="button" class="step-btn" aria-label="Increase height" onclick="stepDimension('height', 1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simultaneous Multi-Unit Readout -->
+            <div class="multi-unit-grid" aria-label="Simultaneous multi-unit dimensions">
+              <div class="unit-readout"><small>Pixels</small><strong id="readPx">960 × 960</strong></div>
+              <div class="unit-readout"><small>Inches</small><strong id="readIn">10 × 10</strong></div>
+              <div class="unit-readout"><small>Feet</small><strong id="readFt">0.83 × 0.83</strong></div>
+              <div class="unit-readout"><small>Centimeters</small><strong id="readCm">25.4 × 25.4</strong></div>
+              <div class="unit-readout"><small>Millimeters</small><strong id="readMm">254 × 254</strong></div>
+            </div>
           </div>
         </div>
 
-      </div>
+        <!-- Visualizer & Hero Result Column -->
+        <div>
+          <div class="stage-box">
+            <div class="stage-toolbar">
+              <div class="stage-badges">
+                <span class="badge" id="orientationBadge">Square</span>
+                <span class="badge" id="fileSizeBadge">~2.64 MB RGB</span>
+              </div>
+              <button type="button" class="chip-btn active" id="gridToggleBtn" onclick="toggleGrid()">Grid On</button>
+            </div>
 
-    </div>
+            <div class="canvas-stage show-grid" id="canvasStage">
+              <div class="preview-frame" id="previewFrame" style="width: 150px; height: 150px;">
+                <span class="ruler-top" id="rulerTop">960 px</span>
+                <span class="ruler-left" id="rulerLeft">960 px</span>
+                <span class="frame-label-center" id="frameCenterLabel">1 : 1</span>
+              </div>
+            </div>
+          </div>
 
-
-
-    <!-- LOGO + BOUNDING BOX CALCULATOR -->
-    <div class="logo-section" id="logo-tool">
-      <h2>Logo + Bounding Box Calculator</h2>
-      <p class="logo-subtitle">Enter the artboard width, each side bounding-box width and the desired artboard percentage. The calculator finds the percentage to apply to the logo after excluding the bounding boxes.</p>
-
-      <div class="logo-input-grid">
-        <div class="field">
-          <label for="logoArtboardWidth">Artboard Width (px)</label>
-          <input type="number" id="logoArtboardWidth" min="0" step="any" value="1080" oninput="calculateLogoSize()" />
-        </div>
-        <div class="field">
-          <label for="logoBoxWidth">Bounding Box Width (px, each side)</label>
-          <input type="number" id="logoBoxWidth" min="0" step="any"
-                 aria-label="Width of each side bounding box in pixels"
-                 placeholder="Enter bounding box width" value="91"
-                 oninput="calculateLogoSize()" />
-          <div class="hint">Enter the width of one side box. Both left and right boxes are included in the calculation.</div>
-        </div>
-        <div class="field scale-field">
-          <label for="logoRequiredScale">Desired Logo Width as % of Artboard</label>
-          <input type="number" id="logoRequiredScale" min="0" step="any" value="40" oninput="calculateLogoSize()" />
-        </div>
-      </div>
-
-      <div class="logo-result">
-        <div class="logo-result-title">Required Logo Scale</div>
-        <div class="logo-result-item">
-          <strong id="logoAdjustedScale" style="font-size:42px;">48.11 <span>%</span></strong>
-        </div>
-        <button type="button" class="copy-btn" onclick="copyLogoResult()">Copy Percentage</button>
-      </div>
-      <div class="logo-visualizer">
-        <div class="visualizer-heading">
-          <span>LIVE SCALE PREVIEW</span>
-          <span id="logoPreviewPercent">48.11%</span>
-        </div>
-        <div class="artboard-track">
-          <div class="artboard-side" id="previewLeft"></div>
-          <div class="artboard-logo" id="previewLogo"><span>LOGO</span></div>
-          <div class="artboard-side" id="previewRight"></div>
-        </div>
-        <div class="visualizer-legend">
-          <span><i class="legend-box"></i> Bounding box</span>
-          <span><i class="legend-logo"></i> Logo area</span>
+          <div class="hero-result">
+            <div class="hero-result-label">Converted Canvas Size</div>
+            <div class="hero-result-value" id="finalResult">960 × 960</div>
+            <div class="hero-result-sub" id="finalResultSub">pixels @ 96 DPI</div>
+            <div class="hero-btns">
+              <button type="button" class="btn-light" onclick="copyText(document.getElementById('finalResult').textContent + ' px', 'Canvas size copied!')">Copy Size</button>
+              <button type="button" class="btn-ghost-light" onclick="copyCssSize()">Copy CSS</button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Quick Reference -->
-    <div class="quick-values" id="quick-reference">
+    <!-- ==========================================
+         TOOL 2: ASPECT RATIO CALCULATOR
+         ========================================== -->
+    <section class="tool-section" id="sec-ratio" data-tool="ratio">
+      <div class="section-head">
+        <div>
+          <h2>Aspect Ratio Calculator</h2>
+          <p>Exact GCD simplification, standard ratio overlay preview, and one-click dimension snapping</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="chip-btn active" id="syncRatioBtn" onclick="toggleRatioSync()">🔗 Synced with Converter</button>
+          <button type="button" class="chip-btn" id="extraRatiosBtn" onclick="toggleExtraRatios()">+ Include 4:3, 3:2, 21:9</button>
+        </div>
+      </div>
 
-      <h3>Quick Reference at 96 DPI</h3>
+      <div class="workspace-grid">
+        <div>
+          <div class="panel-box">
+            <div class="dim-grid" style="grid-template-columns: 1fr auto 1fr;">
+              <div>
+                <label class="field-label" for="ratioValue1">Value 1</label>
+                <input type="number" id="ratioValue1" value="1920" step="any" oninput="onManualRatioInput()" />
+              </div>
+              <div style="font-size:22px; font-weight:800; color:var(--accent-primary); padding-bottom:8px; text-align:center;">:</div>
+              <div>
+                <label class="field-label" for="ratioValue2">Value 2</label>
+                <input type="number" id="ratioValue2" value="1080" step="any" oninput="onManualRatioInput()" />
+              </div>
+            </div>
+          </div>
 
-      <table>
+          <div class="ratio-stats">
+            <div class="stat-card">
+              <small>Simplified Ratio</small>
+              <strong id="ratioResult">1 : 1</strong>
+            </div>
+            <div class="stat-card">
+              <small>Decimal Ratio</small>
+              <strong id="ratioDecimal">1.0000</strong>
+            </div>
+            <div class="stat-card">
+              <small>Closest Standard</small>
+              <strong id="closestRatioResult">1 : 1</strong>
+            </div>
+          </div>
 
-        <thead>
-          <tr>
-            <th>Physical Size</th>
-            <th>Pixels</th>
-          </tr>
-        </thead>
+          <div class="panel-box">
+            <label class="field-label">Standard Ratios (Click to Snap Dimensions)</label>
+            <div class="chip-row" id="standardRatioChips"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button type="button" class="chip-btn" onclick="snapToRatio('width')">Snap Width to Closest</button>
+              <button type="button" class="chip-btn" onclick="snapToRatio('height')">Snap Height to Closest</button>
+              <button type="button" class="chip-btn" onclick="copyText(document.getElementById('ratioResult').textContent, 'Ratio copied!')">Copy Ratio</button>
+            </div>
+          </div>
+        </div>
 
-        <tbody>
+        <div>
+          <div class="stage-box">
+            <div class="stage-toolbar">
+              <div class="stage-badges">
+                <span class="badge" id="ratioOverlayLegend">Purple: Yours • Dashed Cyan: Closest</span>
+              </div>
+              <span class="badge" id="ratioOrientationBadge">Square</span>
+            </div>
+            <div class="canvas-stage" style="height: 220px;">
+              <svg id="ratioOverlaySvg" viewBox="0 0 320 180" width="100%" height="180" aria-label="Aspect ratio overlay comparison"></svg>
+            </div>
+            <div style="font-size:12px; color:var(--text-secondary); font-family:var(--font-mono);" id="closestRatioDetail">
+              Closest match from 16:9, 9:16, 1:1 and 4:5
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <tr>
-            <td>1 inch</td>
-            <td>96 px</td>
-          </tr>
+    <!-- ==========================================
+         TOOL 3: LOGO + BOUNDING BOX CALCULATOR
+         ========================================== -->
+    <section class="tool-section" id="sec-logo" data-tool="logo">
+      <div class="section-head">
+        <div>
+          <h2>Logo + Bounding Box Calculator</h2>
+          <p>Compute the exact logo scale percentage after excluding left and right bounding boxes</p>
+        </div>
+      </div>
 
-          <tr>
-            <td>2 inches</td>
-            <td>192 px</td>
-          </tr>
+      <div class="workspace-grid">
+        <div>
+          <div class="panel-box">
+            <label class="field-label" for="logoArtboardWidth">
+              <span>Artboard Width (px)</span>
+              <span id="logoArtboardReadout" style="font-family:var(--font-mono); color:var(--accent-secondary);">1080 px</span>
+            </label>
+            <input type="number" id="logoArtboardWidth" min="1" step="any" value="1080" oninput="syncLogoInput('artboard', this.value)" />
+            <input type="range" id="logoArtboardSlider" min="320" max="4000" step="10" value="1080" aria-label="Artboard width slider" oninput="syncLogoInput('artboard', this.value)" />
+          </div>
 
-          <tr>
-            <td>5 inches</td>
-            <td>480 px</td>
-          </tr>
+          <div class="panel-box">
+            <label class="field-label" for="logoBoxWidth">
+              <span>Bounding Box Width (px, each side)</span>
+              <span id="logoBoxReadout" style="font-family:var(--font-mono); color:var(--accent-secondary);">91 px</span>
+            </label>
+            <input type="number" id="logoBoxWidth" min="0" step="any" value="91" oninput="syncLogoInput('box', this.value)" />
+            <input type="range" id="logoBoxSlider" min="0" max="800" step="1" value="91" aria-label="Bounding box width slider" oninput="syncLogoInput('box', this.value)" />
+          </div>
 
-          <tr>
-            <td>10 inches</td>
-            <td>960 px</td>
-          </tr>
+          <div class="panel-box">
+            <label class="field-label" for="logoRequiredScale">
+              <span>Desired Logo Width (% of Artboard)</span>
+              <span id="logoScaleReadout" style="font-family:var(--font-mono); color:var(--accent-secondary);">40 %</span>
+            </label>
+            <input type="number" id="logoRequiredScale" min="0" step="any" value="40" oninput="syncLogoInput('scale', this.value)" />
+            <input type="range" id="logoScaleSlider" min="5" max="100" step="1" value="40" aria-label="Desired logo width percentage slider" oninput="syncLogoInput('scale', this.value)" />
+          </div>
+        </div>
 
-          <tr>
-            <td>1 foot</td>
-            <td>1152 px</td>
-          </tr>
+        <div>
+          <div class="svg-stage">
+            <svg id="logoArtboardSvg" viewBox="0 0 600 180" aria-label="Interactive artboard logo and bounding box preview"></svg>
+            <div class="logo-warning" id="logoWarning">Invalid — bounding boxes exceed artboard width (2 × Box ≥ Artboard).</div>
+          </div>
 
-          <tr>
-            <td>2 feet</td>
-            <td>2304 px</td>
-          </tr>
+          <div class="hero-result" style="margin-top: 14px;">
+            <div class="hero-result-label">Required Logo Scale</div>
+            <div class="hero-result-value" id="logoAdjustedScale">48.11 %</div>
+            <div class="hero-btns">
+              <button type="button" class="btn-light" onclick="copyText(document.getElementById('logoAdjustedScale').textContent, 'Logo percentage copied!')">Copy Percentage</button>
+              <button type="button" class="btn-ghost-light" onclick="copyLogoSpecs()">Copy Specs</button>
+            </div>
+          </div>
 
-        </tbody>
+          <div class="stats-grid-4">
+            <div class="stat-card"><small>Target Logo Width</small><strong id="statTargetWidth">432.0 px</strong></div>
+            <div class="stat-card"><small>Available Safe Width</small><strong id="statSafeWidth">898.0 px</strong></div>
+            <div class="stat-card"><small>Total Side Margins</small><strong id="statTotalMargins">182.0 px</strong></div>
+            <div class="stat-card"><small>Remaining Per Side</small><strong id="statRemainingSide">233.0 px</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      </table>
+    <!-- ==========================================
+         TOOL 4: DYNAMIC QUICK REFERENCE & FORMULAS
+         ========================================== -->
+    <section class="tool-section" id="sec-reference" data-tool="reference">
+      <div class="section-head">
+        <div>
+          <h2 id="refTableTitle">Quick Reference at 96 DPI</h2>
+          <p>Click any row to load that physical dimension directly into the converter</p>
+        </div>
+      </div>
 
-    </div>
+      <div class="workspace-grid">
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Physical Size</th>
+                <th>Pixels</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="refTableBody"></tbody>
+          </table>
+        </div>
 
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="formula-box">
+            <strong>Standard Reference Formulas</strong><br />
+            Inches → Pixels = Inches × DPI<br />
+            Feet → Pixels = Feet × 12 × DPI<br />
+            Pixels → Inches = Pixels ÷ DPI<br />
+            Pixels → Feet = Pixels ÷ DPI ÷ 12
+          </div>
 
-    <!-- Formula -->
-    <div class="formula">
-
-      <strong>Formula:</strong><br>
-
-      Inches → Pixels = Inches × DPI<br>
-Feet → Pixels = Feet × 12 × DPI<br>
-      Pixels → Inches = Pixels ÷ DPI<br>
-      Pixels → Feet = Pixels ÷ DPI ÷ 12
-
-    </div>
-
-    <footer class="app-footer">
-      <span>PIXELVERSE · BUILT FOR DESIGN WORKFLOWS</span>
-      <span>All calculations update in real time</span>
-    </footer>
+          <div class="formula-box" id="liveFormulaBreakdown">
+            <strong>Live Calculation Breakdown</strong><br />
+            Loading current dimensions...
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script>
+    /* ============================================
+       GLOBAL STATE
+       ============================================ */
+    const state = {
+      dpi: 96,
+      unit: "inch",
+      width: 10,
+      height: 10,
+      lockRatio: false,
+      lockedAspect: 1,
+      showGrid: true,
+      syncRatio: true,
+      includeExtraRatios: false,
+      currentStandardClosest: { name: "1 : 1", w: 1, h: 1, value: 1 }
+    };
 
-    /* =========================
-       PIXEL CONVERTER
-       ========================= */
+    const HISTORY_KEY = "pixel_studio_history_v1";
 
-    // Change the selected unit while keeping the same actual dimensions.
-    // Example: 24 inches → 2 feet, or 2 feet → 24 inches.
-    function changeUnit() {
-      const widthInput = document.getElementById("width");
-      const heightInput = document.getElementById("height");
-      const dpi = parseFloat(document.getElementById("dpi").value) || 96;
-      const newUnit = document.getElementById("unit").value;
+    /* ============================================
+       STARFIELD BACKGROUND
+       ============================================ */
+    function initStarfield() {
+      const canvas = document.getElementById("starfield");
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const oldUnit = widthInput.dataset.unit || "inch";
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+      let w = 0;
+      let h = 0;
 
-      let width = parseFloat(widthInput.value) || 0;
-      let height = parseFloat(heightInput.value) || 0;
-
-      // Convert current values to inches first.
-      if (oldUnit === "feet") {
-        width *= 12;
-        height *= 12;
-      } else if (oldUnit === "pixel") {
-        width /= dpi;
-        height /= dpi;
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(130, Math.floor((w * h) / 11000)) }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random(),
+          da: (Math.random() * 0.01 + 0.003) * (Math.random() > 0.5 ? 1 : -1)
+        }));
       }
 
-      // Convert inches into the newly selected unit.
-      if (newUnit === "feet") {
-        width /= 12;
-        height /= 12;
-      } else if (newUnit === "pixel") {
-        width *= dpi;
-        height *= dpi;
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.a += s.da;
+          if (s.a <= 0.1 || s.a >= 0.95) s.da *= -1;
+          ctx.fillStyle = `rgba(218, 224, 255, ${s.a.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
       }
 
-      widthInput.value = formatInputValue(width);
-      heightInput.value = formatInputValue(height);
-
-      widthInput.dataset.unit = newUnit;
-      heightInput.dataset.unit = newUnit;
-
-      convert();
+      resize();
+      window.addEventListener("resize", resize);
+      draw();
     }
 
-    function formatInputValue(value) {
-      if (!isFinite(value)) return "";
-      return parseFloat(value.toFixed(6)).toString();
+    /* ============================================
+       UTILITIES: TOAST & CLIPBOARD
+       ============================================ */
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        el.style.transition = "all 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 1900);
     }
 
-    // Select a preset physical size.
-    function selectPreset(button) {
-      const widthInput = document.getElementById("width");
-      const heightInput = document.getElementById("height");
-      const unitSelect = document.getElementById("unit");
+    function copyText(text, msg = "Copied!") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
 
-      const width = parseFloat(button.dataset.width);
-      const height = parseFloat(button.dataset.height);
-      const unit = button.dataset.unit;
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch (e) {
+        showToast("Copy failed");
+      }
+      ta.remove();
+    }
 
-      // Set the input unit first, then populate the preset dimensions.
-      unitSelect.value = unit;
-      widthInput.value = formatInputValue(width);
-      heightInput.value = formatInputValue(height);
+    function formatInput(val) {
+      if (!isFinite(val)) return "0";
+      return parseFloat(val.toFixed(4)).toString();
+    }
 
-      widthInput.dataset.unit = unit;
-      heightInput.dataset.unit = unit;
+    function formatCompact(val) {
+      if (!isFinite(val)) return "0";
+      return parseFloat(val.toFixed(2)).toLocaleString("en-US");
+    }
 
-      // Highlight selected preset.
-      document.querySelectorAll(".preset-btn").forEach((btn) => {
-        btn.classList.remove("active");
+    /* ============================================
+       THEME, TABS & RESET
+       ============================================ */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeIcon").textContent = isDark ? "🌙" : "☀️";
+      document.getElementById("themeLabel").textContent = isDark ? "Cosmic" : "Light";
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
       });
-      button.classList.add("active");
+      if (btn) {
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+      }
+
+      document.querySelectorAll(".tool-section").forEach((sec) => {
+        if (tab === "all" || sec.dataset.tool === tab) {
+          sec.classList.remove("hidden");
+        } else {
+          sec.classList.add("hidden");
+        }
+      });
+    }
+
+    function resetDefaults() {
+      state.dpi = 96;
+      state.unit = "inch";
+      state.width = 10;
+      state.height = 10;
+      state.lockRatio = false;
+      state.lockedAspect = 1;
+      state.syncRatio = true;
+
+      document.getElementById("dpi").value = 96;
+      document.getElementById("dpiSlider").value = 96;
+      document.getElementById("width").value = 10;
+      document.getElementById("height").value = 10;
+      document.getElementById("logoArtboardWidth").value = 1080;
+      document.getElementById("logoArtboardSlider").value = 1080;
+      document.getElementById("logoBoxWidth").value = 91;
+      document.getElementById("logoBoxSlider").value = 91;
+      document.getElementById("logoRequiredScale").value = 40;
+      document.getElementById("logoScaleSlider").value = 40;
+
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === "inch"));
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      updateLockButton();
+      updateRatioSyncButton();
+      convert();
+      calculateLogoSize();
+      showToast("All tools reset to defaults");
+    }
+
+    /* ============================================
+       HISTORY (localStorage)
+       ============================================ */
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function renderHistory() {
+      const list = loadHistory();
+      const container = document.getElementById("historyList");
+      document.getElementById("historyCount").textContent = list.length;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="history-empty">Click "+ Save Current" to bookmark a canvas size for quick recall.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "history-chip";
+        btn.textContent = `${item.w}×${item.h} ${item.unit} @ ${item.dpi} DPI (${item.wPx}×${item.hPx} px)`;
+        btn.onclick = () => {
+          state.dpi = item.dpi;
+          state.unit = item.unit;
+          state.width = item.w;
+          state.height = item.h;
+          document.getElementById("dpi").value = item.dpi;
+          document.getElementById("dpiSlider").value = Math.min(600, Math.max(72, item.dpi));
+          document.getElementById("width").value = item.w;
+          document.getElementById("height").value = item.h;
+          document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === item.unit));
+          convert();
+          showToast("Restored from history");
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function saveCurrentToHistory() {
+      const list = loadHistory();
+      const { widthPx, heightPx } = getPixels();
+      const entry = {
+        w: formatInput(state.width),
+        h: formatInput(state.height),
+        unit: state.unit,
+        dpi: state.dpi,
+        wPx: widthPx.toLocaleString(),
+        hPx: heightPx.toLocaleString()
+      };
+      list.unshift(entry);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 8)));
+      renderHistory();
+      showToast("Saved to Recent History");
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+      showToast("History cleared");
+    }
+
+    function toggleHistory() {
+      const list = document.getElementById("historyList");
+      const isCollapsed = list.classList.toggle("collapsed");
+      document.getElementById("historyChevron").textContent = isCollapsed ? "▸" : "▾";
+    }
+
+    /* ============================================
+       TOOL 1: CONVERTER
+       ============================================ */
+    function toInches(val, unit, dpi) {
+      if (unit === "feet") return val * 12;
+      if (unit === "pixel") return val / dpi;
+      if (unit === "cm") return val / 2.54;
+      if (unit === "mm") return val / 25.4;
+      return val;
+    }
+
+    function fromInches(inches, unit, dpi) {
+      if (unit === "feet") return inches / 12;
+      if (unit === "pixel") return inches * dpi;
+      if (unit === "cm") return inches * 2.54;
+      if (unit === "mm") return inches * 25.4;
+      return inches;
+    }
+
+    function getPixels() {
+      const wIn = toInches(state.width, state.unit, state.dpi);
+      const hIn = toInches(state.height, state.unit, state.dpi);
+      return {
+        wIn,
+        hIn,
+        widthPx: Math.round(wIn * state.dpi),
+        heightPx: Math.round(hIn * state.dpi)
+      };
+    }
+
+    function syncDpiInput(val) {
+      const num = Math.max(1, parseFloat(val) || 96);
+      state.dpi = num;
+      document.getElementById("dpi").value = num;
+      document.getElementById("dpiSlider").value = Math.min(600, Math.max(72, num));
+      updateDpiUI();
+      convert();
+    }
+
+    function setDpi(val) {
+      syncDpiInput(val);
+    }
+
+    function updateDpiUI() {
+      document.getElementById("liveDpiText").textContent = `${state.dpi} DPI`;
+      const hints = { 72: "Web / Legacy", 96: "CSS Standard", 150: "Draft Print", 300: "High-Res Print" };
+      document.getElementById("dpiHint").textContent = hints[state.dpi] || "Custom Resolution";
+      document.querySelectorAll("[data-dpi]").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.dpi) === state.dpi);
+      });
+    }
+
+    function changeUnit(newUnit) {
+      if (newUnit === state.unit) return;
+      const wIn = toInches(state.width, state.unit, state.dpi);
+      const hIn = toInches(state.height, state.unit, state.dpi);
+      state.unit = newUnit;
+      state.width = fromInches(wIn, newUnit, state.dpi);
+      state.height = fromInches(hIn, newUnit, state.dpi);
+
+      document.getElementById("width").value = formatInput(state.width);
+      document.getElementById("height").value = formatInput(state.height);
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === newUnit));
+
+      const labels = { inch: "in", feet: "ft", pixel: "px", cm: "cm", mm: "mm" };
+      document.getElementById("unitLabelW").textContent = labels[newUnit];
+      document.getElementById("unitLabelH").textContent = labels[newUnit];
 
       convert();
+    }
+
+    function selectPreset(btn) {
+      const w = parseFloat(btn.dataset.width);
+      const h = parseFloat(btn.dataset.height);
+      const unit = btn.dataset.unit;
+
+      state.unit = unit;
+      state.width = w;
+      state.height = h;
+      state.lockedAspect = h > 0 ? w / h : 1;
+
+      document.getElementById("width").value = formatInput(w);
+      document.getElementById("height").value = formatInput(h);
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === unit));
+      const labels = { inch: "in", feet: "ft", pixel: "px", cm: "cm", mm: "mm" };
+      document.getElementById("unitLabelW").textContent = labels[unit];
+      document.getElementById("unitLabelH").textContent = labels[unit];
+
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      convert();
+    }
+
+    function onDimensionInput(axis) {
+      const wInput = document.getElementById("width");
+      const hInput = document.getElementById("height");
+      const newW = parseFloat(wInput.value) || 0;
+      const newH = parseFloat(hInput.value) || 0;
+
+      if (state.lockRatio && state.lockedAspect > 0) {
+        if (axis === "width") {
+          state.width = newW;
+          state.height = newW / state.lockedAspect;
+          hInput.value = formatInput(state.height);
+        } else {
+          state.height = newH;
+          state.width = newH * state.lockedAspect;
+          wInput.value = formatInput(state.width);
+        }
+      } else {
+        state.width = newW;
+        state.height = newH;
+      }
+
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      convert();
+    }
+
+    function stepDimension(axis, dir) {
+      const step = state.unit === "pixel" ? 10 : state.unit === "mm" ? 10 : 1;
+      const input = document.getElementById(axis);
+      const next = Math.max(0, (parseFloat(input.value) || 0) + dir * step);
+      input.value = formatInput(next);
+      onDimensionInput(axis);
+    }
+
+    function toggleLockRatio() {
+      state.lockRatio = !state.lockRatio;
+      if (state.lockRatio && state.height > 0) {
+        state.lockedAspect = state.width / state.height;
+      }
+      updateLockButton();
+    }
+
+    function updateLockButton() {
+      const btn = document.getElementById("lockRatioBtn");
+      btn.classList.toggle("active", state.lockRatio);
+      btn.textContent = state.lockRatio ? "🔒" : "🔓";
+      btn.setAttribute("aria-pressed", String(state.lockRatio));
+    }
+
+    function swapDimensions() {
+      const tmp = state.width;
+      state.width = state.height;
+      state.height = tmp;
+      if (state.height > 0) state.lockedAspect = state.width / state.height;
+      document.getElementById("width").value = formatInput(state.width);
+      document.getElementById("height").value = formatInput(state.height);
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      convert();
+    }
+
+    function toggleGrid() {
+      state.showGrid = !state.showGrid;
+      document.getElementById("canvasStage").classList.toggle("show-grid", state.showGrid);
+      const btn = document.getElementById("gridToggleBtn");
+      btn.classList.toggle("active", state.showGrid);
+      btn.textContent = state.showGrid ? "Grid On" : "Grid Off";
+    }
+
+    function copyCssSize() {
+      const { widthPx, heightPx } = getPixels();
+      copyText(`width: ${widthPx}px; height: ${heightPx}px;`, "CSS dimensions copied!");
     }
 
     function convert() {
+      updateDpiUI();
+      const { wIn, hIn, widthPx, heightPx } = getPixels();
 
-      const width =
-        parseFloat(document.getElementById("width").value) || 0;
-
-      const height =
-        parseFloat(document.getElementById("height").value) || 0;
-
-      const dpi =
-        parseFloat(document.getElementById("dpi").value) || 96;
-
-      const unit =
-        document.getElementById("unit").value;
-
-      let widthPx = 0;
-      let heightPx = 0;
-
-      // Convert to pixels
-      if (unit === "inch") {
-        widthPx = width * dpi;
-        heightPx = height * dpi;
-      }
-
-      else if (unit === "feet") {
-        widthPx = width * 12 * dpi;
-        heightPx = height * 12 * dpi;
-      }
-
-      else if (unit === "pixel") {
-        widthPx = width;
-        heightPx = height;
-      }
-
-      // Round values
-      widthPx = Math.round(widthPx);
-      heightPx = Math.round(heightPx);
-
-      // Individual results
-      document.getElementById("widthResult").value =
-        widthPx.toLocaleString() + " px";
-
-      document.getElementById("heightResult").value =
-        heightPx.toLocaleString() + " px";
-
-      // Final canvas size
       document.getElementById("finalResult").textContent =
-        widthPx.toLocaleString() +
-        " × " +
-        heightPx.toLocaleString();
+        `${widthPx.toLocaleString()} × ${heightPx.toLocaleString()}`;
+      document.getElementById("finalResultSub").textContent = `pixels @ ${state.dpi} DPI`;
 
-      // Sync Width / Height with Ratio Calculator
-      document.getElementById("ratioValue1").value =
-        width > 0 ? width : "";
-      document.getElementById("ratioValue2").value =
-        height > 0 ? height : "";
+      // Multi-unit readouts
+      document.getElementById("readPx").textContent = `${widthPx.toLocaleString()} × ${heightPx.toLocaleString()}`;
+      document.getElementById("readIn").textContent = `${formatCompact(wIn)} × ${formatCompact(hIn)}`;
+      document.getElementById("readFt").textContent = `${formatCompact(wIn / 12)} × ${formatCompact(hIn / 12)}`;
+      document.getElementById("readCm").textContent = `${formatCompact(wIn * 2.54)} × ${formatCompact(hIn * 2.54)}`;
+      document.getElementById("readMm").textContent = `${formatCompact(wIn * 25.4)} × ${formatCompact(hIn * 25.4)}`;
+
+      // Orientation & Uncompressed RGB 8-bit file size (bytes = W * H * 3)
+      const orient = widthPx === heightPx ? "Square" : widthPx > heightPx ? "Landscape" : "Portrait";
+      const fileSizeMB = ((widthPx * heightPx * 3) / (1024 * 1024)).toFixed(2);
+      document.getElementById("orientationBadge").textContent = orient;
+      document.getElementById("fileSizeBadge").textContent = `~${fileSizeMB} MB RGB`;
+
+      // Scaled Visualizer Frame
+      const maxW = 240;
+      const maxH = 180;
+      const ratio = heightPx > 0 ? widthPx / heightPx : 1;
+      let fw = maxW;
+      let fh = maxW / ratio;
+      if (fh > maxH) {
+        fh = maxH;
+        fw = maxH * ratio;
+      }
+      fw = Math.max(44, Math.round(fw));
+      fh = Math.max(44, Math.round(fh));
+      const frame = document.getElementById("previewFrame");
+      frame.style.width = `${fw}px`;
+      frame.style.height = `${fh}px`;
+      document.getElementById("rulerTop").textContent = `${widthPx.toLocaleString()} px`;
+      document.getElementById("rulerLeft").textContent = `${heightPx.toLocaleString()} px`;
+
+      if (state.syncRatio) {
+        document.getElementById("ratioValue1").value = state.width > 0 ? formatInput(state.width) : "";
+        document.getElementById("ratioValue2").value = state.height > 0 ? formatInput(state.height) : "";
+      }
 
       calculateRatio();
-
+      renderReferenceTable();
     }
 
-
-    /* =========================
-       COPY RESULT
-       ========================= */
-
-    function copyResult() {
-
-      const result =
-        document.getElementById("finalResult").textContent + " px";
-navigator.clipboard.writeText(result);
-
-      const button =
-        document.querySelector(".copy-btn");
-
-      button.textContent = "Copied!";
-
-      setTimeout(() => {
-
-        button.textContent = "Copy Result";
-
-      }, 1500);
-
+    /* ============================================
+       TOOL 2: ASPECT RATIO
+       ============================================ */
+    function toggleRatioSync() {
+      state.syncRatio = !state.syncRatio;
+      updateRatioSyncButton();
+      if (state.syncRatio) {
+        document.getElementById("ratioValue1").value = formatInput(state.width);
+        document.getElementById("ratioValue2").value = formatInput(state.height);
+      } else {
+        document.getElementById("ratioValue1").value = 1920;
+        document.getElementById("ratioValue2").value = 1080;
+      }
+      calculateRatio();
     }
 
+    function updateRatioSyncButton() {
+      const btn = document.getElementById("syncRatioBtn");
+      btn.classList.toggle("active", state.syncRatio);
+      btn.textContent = state.syncRatio ? "🔗 Synced with Converter" : "🔓 Independent Ratio";
+    }
 
-    /* =========================
-       RATIO CALCULATOR
-       ========================= */
+    function toggleExtraRatios() {
+      state.includeExtraRatios = !state.includeExtraRatios;
+      const btn = document.getElementById("extraRatiosBtn");
+      btn.classList.toggle("active", state.includeExtraRatios);
+      btn.textContent = state.includeExtraRatios ? "✓ Including 4:3, 3:2, 21:9" : "+ Include 4:3, 3:2, 21:9";
+      calculateRatio();
+    }
+
+    function onManualRatioInput() {
+      if (state.syncRatio) {
+        state.syncRatio = false;
+        updateRatioSyncButton();
+      }
+      calculateRatio();
+    }
+
+    function gcd(a, b) {
+      const p = 1000000;
+      a = Math.round(a * p);
+      b = Math.round(b * p);
+      while (b !== 0) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a || 1;
+    }
 
     function calculateRatio() {
+      const v1 = parseFloat(document.getElementById("ratioValue1").value);
+      const v2 = parseFloat(document.getElementById("ratioValue2").value);
+      const ratioEl = document.getElementById("ratioResult");
+      const decEl = document.getElementById("ratioDecimal");
+      const closeEl = document.getElementById("closestRatioResult");
+      const detailEl = document.getElementById("closestRatioDetail");
 
-      const value1 =
-        parseFloat(document.getElementById("ratioValue1").value);
-
-      const value2 =
-        parseFloat(document.getElementById("ratioValue2").value);
-
-      const result =
-        document.getElementById("ratioResult");
-
-      const info =
-        document.getElementById("ratioInfo");
-
-      const closestRatioResult =
-        document.getElementById("closestRatioResult");
-
-      const closestRatioDetail =
-        document.getElementById("closestRatioDetail");
-
-
-      // Check for invalid values
-      if (
-        isNaN(value1) ||
-        isNaN(value2) ||
-        value1 <= 0 ||
-        value2 <= 0
-      ) {
-
-        result.textContent = "—";
-        info.textContent = "Enter two positive values";
-        closestRatioResult.textContent = "—";
-        closestRatioDetail.textContent = "Enter two positive values";
-
+      if (!isFinite(v1) || !isFinite(v2) || v1 <= 0 || v2 <= 0) {
+        ratioEl.textContent = "—";
+        decEl.textContent = "—";
+        closeEl.textContent = "—";
+        detailEl.textContent = "Enter two positive values";
         return;
-
       }
 
+      const p = 1000000;
+      const div = gcd(v1, v2);
+      const r1 = Math.round(v1 * p) / div;
+      const r2 = Math.round(v2 * p) / div;
+      const simpText = `${r1.toLocaleString()} : ${r2.toLocaleString()}`;
+      ratioEl.textContent = simpText;
+      document.getElementById("frameCenterLabel").textContent = simpText;
 
-      // Find Greatest Common Divisor
-      function gcd(a, b) {
-// For decimal values, increase precision
-        const precision = 1000000;
+      const dec = v1 / v2;
+      decEl.textContent = dec.toFixed(4);
+      document.getElementById("ratioOrientationBadge").textContent =
+        v1 === v2 ? "Square" : v1 > v2 ? "Landscape" : "Portrait";
 
-        a = Math.round(a * precision);
-        b = Math.round(b * precision);
+      const standards = [
+        { name: "16 : 9", w: 16, h: 9, value: 16 / 9 },
+        { name: "9 : 16", w: 9, h: 16, value: 9 / 16 },
+        { name: "1 : 1", w: 1, h: 1, value: 1 },
+        { name: "4 : 5", w: 4, h: 5, value: 4 / 5 }
+      ];
+      if (state.includeExtraRatios) {
+        standards.push(
+          { name: "4 : 3", w: 4, h: 3, value: 4 / 3 },
+          { name: "3 : 2", w: 3, h: 2, value: 3 / 2 },
+          { name: "21 : 9", w: 21, h: 9, value: 21 / 9 }
+        );
+      }
 
-        while (b !== 0) {
-
-          const temp = b;
-
-          b = a % b;
-          a = temp;
-
+      let closest = standards[0];
+      let minDiff = Math.abs(dec - closest.value);
+      for (const s of standards) {
+        const d = Math.abs(dec - s.value);
+        if (d < minDiff) {
+          minDiff = d;
+          closest = s;
         }
+      }
+      state.currentStandardClosest = closest;
+      closeEl.textContent = closest.name;
+      detailEl.textContent = `Your ratio: ${dec.toFixed(4)} — Closest match from ${standards.map((s) => s.name.replace(/ /g, "")).join(", ")}`;
 
-        return a;
+      // Render Standard Chips
+      const chipWrap = document.getElementById("standardRatioChips");
+      chipWrap.innerHTML = "";
+      standards.forEach((s) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-btn" + (s.name === closest.name ? " active" : "");
+        b.textContent = s.name;
+        b.onclick = () => {
+          state.currentStandardClosest = s;
+          snapToRatio("height");
+        };
+        chipWrap.appendChild(b);
+      });
 
+      // Draw Overlay SVG
+      const svg = document.getElementById("ratioOverlaySvg");
+      const fitBox = (r, maxW, maxH) => {
+        let bw = maxW;
+        let bh = maxW / r;
+        if (bh > maxH) {
+          bh = maxH;
+          bw = maxH * r;
+        }
+        return { x: (320 - bw) / 2, y: (180 - bh) / 2, w: bw, h: bh };
+      };
+      const userBox = fitBox(dec, 240, 140);
+      const stdBox = fitBox(closest.value, 240, 140);
+      svg.innerHTML = `
+        <rect x="${userBox.x}" y="${userBox.y}" width="${userBox.w}" height="${userBox.h}" rx="4"
+              fill="rgba(139,117,255,0.22)" stroke="#8b75ff" stroke-width="2.5"/>
+        <rect x="${stdBox.x}" y="${stdBox.y}" width="${stdBox.w}" height="${stdBox.h}" rx="4"
+              fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+      `;
+    }
+
+    function snapToRatio(target) {
+      const std = state.currentStandardClosest;
+      if (!std) return;
+      if (target === "width") {
+        state.width = state.height * std.value;
+        document.getElementById("width").value = formatInput(state.width);
+      } else {
+        state.height = state.width / std.value;
+        document.getElementById("height").value = formatInput(state.height);
+      }
+      convert();
+      showToast(`Snapped ${target} to ${std.name}`);
+    }
+
+    /* ============================================
+       TOOL 3: LOGO + BOUNDING BOX CALCULATOR
+       ============================================ */
+    function syncLogoInput(which, val) {
+      const n = parseFloat(val) || 0;
+      if (which === "artboard") {
+        document.getElementById("logoArtboardWidth").value = n;
+        document.getElementById("logoArtboardSlider").value = Math.min(4000, Math.max(320, n));
+      } else if (which === "box") {
+        document.getElementById("logoBoxWidth").value = n;
+        document.getElementById("logoBoxSlider").value = Math.min(800, Math.max(0, n));
+      } else if (which === "scale") {
+        document.getElementById("logoRequiredScale").value = n;
+        document.getElementById("logoScaleSlider").value = Math.min(100, Math.max(5, n));
+      }
+      calculateLogoSize();
+    }
+
+    function calculateLogoSize() {
+      const artboard = parseFloat(document.getElementById("logoArtboardWidth").value);
+      const box = parseFloat(document.getElementById("logoBoxWidth").value);
+      const desired = parseFloat(document.getElementById("logoRequiredScale").value);
+
+      document.getElementById("logoArtboardReadout").textContent = `${isFinite(artboard) ? artboard : 0} px`;
+      document.getElementById("logoBoxReadout").textContent = `${isFinite(box) ? box : 0} px`;
+      document.getElementById("logoScaleReadout").textContent = `${isFinite(desired) ? desired : 0} %`;
+
+      const out = document.getElementById("logoAdjustedScale");
+      const warn = document.getElementById("logoWarning");
+      const svg = document.getElementById("logoArtboardSvg");
+
+      if (![artboard, box, desired].every(Number.isFinite) || artboard <= 0 || box < 0 || desired < 0) {
+        out.textContent = "—";
+        warn.classList.remove("visible");
+        return;
       }
 
+      const available = artboard - 2 * box;
+      const totalMargins = 2 * box;
+      const targetLogoW = (artboard * desired) / 100;
+      const remainingPerSide = (available - targetLogoW) / 2;
 
-      // Convert decimal values into integers
-      const precision = 1000000;
+      document.getElementById("statTargetWidth").textContent = `${targetLogoW.toFixed(1)} px`;
+      document.getElementById("statSafeWidth").textContent = `${Math.max(0, available).toFixed(1)} px`;
+      document.getElementById("statTotalMargins").textContent = `${totalMargins.toFixed(1)} px`;
+      document.getElementById("statRemainingSide").textContent = available > 0 ? `${remainingPerSide.toFixed(1)} px` : "0.0 px";
 
-      const a = Math.round(value1 * precision);
-      const b = Math.round(value2 * precision);
+      if (available <= 0) {
+        out.textContent = "Invalid";
+        warn.classList.add("visible");
+        svg.innerHTML = `<rect x="20" y="45" width="560" height="90" rx="8" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-width="2"/>
+                         <text x="300" y="96" text-anchor="middle" fill="#fca5a5" font-size="15" font-weight="700" font-family="monospace">2 × Box (${totalMargins}px) ≥ Artboard (${artboard}px)</text>`;
+        return;
+      }
 
-      const divisor = gcd(value1, value2);
+      warn.classList.remove("visible");
+      const adjusted = (targetLogoW * 100) / available;
+      out.textContent = `${adjusted.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
 
+      // Draw Interactive SVG Artboard
+      const W = 560;
+      const X = 20;
+      const Y = 48;
+      const H = 82;
+      const boxPx = Math.min(W / 2, (box / artboard) * W);
+      const safeW = W - 2 * boxPx;
+      const logoDrawW = Math.min(W, (targetLogoW / artboard) * W);
+      const logoX = X + (W - logoDrawW) / 2;
 
-      const ratio1 = a / divisor;
-      const ratio2 = b / divisor;
+      svg.innerHTML = `
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(167,139,250,0.45)" stroke-width="2" />
+          </pattern>
+        </defs>
+        <text x="300" y="26" text-anchor="middle" fill="#aab3d1" font-size="12" font-family="monospace">Artboard: ${artboard} px</text>
+        <rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(159,151,255,0.45)" stroke-width="1.5"/>
+        <rect x="${X}" y="${Y}" width="${boxPx}" height="${H}" rx="6" fill="url(#hatch)" stroke="#8b75ff" stroke-width="1"/>
+        <rect x="${X + W - boxPx}" y="${Y}" width="${boxPx}" height="${H}" rx="6" fill="url(#hatch)" stroke="#8b75ff" stroke-width="1"/>
+        <rect x="${logoX}" y="${Y + 14}" width="${logoDrawW}" height="${H - 28}" rx="6" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
+        <text x="${logoX + logoDrawW / 2}" y="${Y + H / 2 + 4}" text-anchor="middle" fill="#f4f6ff" font-size="12" font-weight="700" font-family="monospace">LOGO (${targetLogoW.toFixed(0)}px)</text>
+        <text x="300" y="156" text-anchor="middle" fill="#aab3d1" font-size="11.5" font-family="monospace">Safe Width: ${available.toFixed(0)} px • Left/Right Boxes: ${box} px each</text>
+      `;
+    }
 
+    function copyLogoSpecs() {
+      const pct = document.getElementById("logoAdjustedScale").textContent;
+      const artboard = document.getElementById("logoArtboardWidth").value;
+      const box = document.getElementById("logoBoxWidth").value;
+      const desired = document.getElementById("logoRequiredScale").value;
+      copyText(`Artboard: ${artboard}px | Side Box: ${box}px | Target: ${desired}% | Apply Logo Scale: ${pct}`, "Logo specs copied!");
+    }
 
-      result.textContent =
-        formatNumber(ratio1) +
-        " : " +
-        formatNumber(ratio2);
-
-      info.textContent =
-        formatNumber(value1) +
-        " : " +
-        formatNumber(value2);
-
-
-      // Find the closest standard aspect ratio.
-      // Comparison is based on the actual decimal ratio (value1 / value2).
-      const customRatio = value1 / value2;
-
-      const standardRatios = [
-        { name: "16 : 9", value: 16 / 9 },
-        { name: "9 : 16", value: 9 / 16 },
-        { name: "1 : 1", value: 1 },
-        { name: "4 : 5", value: 4 / 5 }
+    /* ============================================
+       TOOL 4: QUICK REFERENCE & LIVE FORMULAS
+       ============================================ */
+    function renderReferenceTable() {
+      const dpi = state.dpi;
+      document.getElementById("refTableTitle").textContent = `Quick Reference at ${dpi} DPI`;
+      const rows = [
+        { label: "1 inch", val: 1, unit: "inch" },
+        { label: "2 inches", val: 2, unit: "inch" },
+        { label: "5 inches", val: 5, unit: "inch" },
+        { label: "10 inches", val: 10, unit: "inch" },
+        { label: "1 foot", val: 1, unit: "feet" },
+        { label: "2 feet", val: 2, unit: "feet" }
       ];
 
-      let closest = standardRatios[0];
-      let smallestDifference =
-        Math.abs(customRatio - closest.value);
-
-      standardRatios.forEach((standard) => {
-        const difference =
-          Math.abs(customRatio - standard.value);
-
-        if (difference < smallestDifference) {
-          smallestDifference = difference;
-          closest = standard;
-        }
+      const tbody = document.getElementById("refTableBody");
+      tbody.innerHTML = "";
+      rows.forEach((r) => {
+        const px = Math.round((r.unit === "feet" ? r.val * 12 : r.val) * dpi);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${r.label}</td><td class="mono">${px.toLocaleString()} px</td><td style="color:var(--accent-secondary); font-weight:600;">Load →</td>`;
+        tr.onclick = () => {
+          state.unit = r.unit;
+          state.width = r.val;
+          state.height = r.val;
+          document.getElementById("width").value = r.val;
+          document.getElementById("height").value = r.val;
+          document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === r.unit));
+          convert();
+          showToast(`Loaded ${r.label} × ${r.label}`);
+        };
+        tbody.appendChild(tr);
       });
 
-      closestRatioResult.textContent = closest.name;
-
-      closestRatioDetail.textContent =
-        "Your ratio: " +
-        customRatio.toFixed(4) +
-        " — Closest match from 16:9, 9:16, 1:1 and 4:5";
-
+      const { wIn, hIn, widthPx, heightPx } = getPixels();
+      document.getElementById("liveFormulaBreakdown").innerHTML = `
+        <strong>Live Calculation Breakdown</strong><br />
+        Width: ${formatCompact(wIn)} in × ${dpi} DPI = <strong>${widthPx.toLocaleString()} px</strong><br />
+        Height: ${formatCompact(hIn)} in × ${dpi} DPI = <strong>${heightPx.toLocaleString()} px</strong><br />
+        Aspect: ${widthPx.toLocaleString()} ÷ ${Math.max(1, heightPx).toLocaleString()} = <strong>${(widthPx / Math.max(1, heightPx)).toFixed(4)}</strong>
+      `;
     }
 
-
-    /* =========================
-       RATIO NUMBER FORMAT
-       ========================= */
-
-    function formatNumber(number) {
-
-      if (Number.isInteger(number)) {
-
-        return number.toLocaleString();
-
-      }
-
-      return parseFloat(number.toFixed(4)).toString();
-
-    }
-
-
-
-    // Clear preset selection when the user manually changes dimensions.
-    document.getElementById("width").addEventListener("input", () => {
-      document.querySelectorAll(".preset-btn").forEach((btn) => btn.classList.remove("active"));
-    });
-
-    document.getElementById("height").addEventListener("input", () => {
-      document.querySelectorAll(".preset-btn").forEach((btn) => btn.classList.remove("active"));
-    });
-
-
-    /* LOGO + BOUNDING BOX CALCULATOR */
-    function calculateLogoSize() {
-      const artboardWidth = parseFloat(document.getElementById("logoArtboardWidth").value);
-      const boxWidth = parseFloat(document.getElementById("logoBoxWidth").value);
-      const desiredPercent = parseFloat(document.getElementById("logoRequiredScale").value);
-      const output = document.getElementById("logoAdjustedScale");
-
-      if (![artboardWidth, boxWidth, desiredPercent].every(Number.isFinite) ||
-          artboardWidth <= 0 || boxWidth < 0 || desiredPercent < 0) {
-        output.textContent = "—";
-        return;
-      }
-
-      // Available logo width excludes the left and right bounding boxes.
-      const availableLogoWidth = artboardWidth - (2 * boxWidth);
-      if (availableLogoWidth <= 0) {
-        output.textContent = "Invalid";
-        return;
-      }
-
-      // Required percentage = (target logo width × 100) / available logo width.
-      const targetLogoWidth = artboardWidth * desiredPercent / 100;
-      const adjustedLogoScale = (targetLogoWidth * 100) / availableLogoWidth;
-
-      output.innerHTML = adjustedLogoScale.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      }) + ' <span>%</span>';
-
-      const previewPercent = document.getElementById("logoPreviewPercent");
-      if (previewPercent) previewPercent.textContent = adjustedLogoScale.toFixed(2) + "%";
-      const total = artboardWidth;
-      const sideShare = Math.max(0, Math.min(49, (boxWidth / total) * 100));
-      ["previewLeft", "previewRight"].forEach(id => {
-        const side = document.getElementById(id);
-        if (side) { side.style.width = sideShare + "%"; side.style.flexBasis = sideShare + "%"; }
-      });
-    }
-
-    function copyLogoResult() {
-      const percentage = document.getElementById("logoAdjustedScale").textContent;
-      navigator.clipboard.writeText(percentage).then(() => {
-        const btn = document.querySelector(".logo-result .copy-btn");
-        btn.textContent = "Copied!";
-        setTimeout(() => btn.textContent = "Copy Percentage", 1500);
-      }).catch(() => alert(percentage));
-    }
-
-
-    /* COSMIC BACKGROUND + QUICK NAV */
-    (function initCosmos() {
-      const canvas = document.getElementById("cosmosCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let stars = [], width = 0, height = 0, frame = 0;
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth; height = window.innerHeight;
-        canvas.width = width * dpr; canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        stars = Array.from({length: Math.min(150, Math.floor(width * height / 9000))}, () => ({
-          x: Math.random() * width, y: Math.random() * height,
-          r: Math.random() * 1.35 + .25, phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * .018 + .004
-        }));
-      }
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        stars.forEach(s => {
-          const twinkle = reducedMotion ? .65 : .35 + (Math.sin(frame * s.speed + s.phase) + 1) * .32;
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(205,218,255,${twinkle})`; ctx.fill();
-        });
-        if (!reducedMotion) { frame++; requestAnimationFrame(draw); }
-      }
-      resize(); draw();
-      window.addEventListener("resize", resize, {passive:true});
-      if (reducedMotion) return;
-      window.addEventListener("pointermove", e => {
-        canvas.style.transform = `translate(${(e.clientX / width - .5) * -5}px, ${(e.clientY / height - .5) * -5}px)`;
-      }, {passive:true});
-    })();
-
-    document.querySelectorAll(".nav-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        const target = document.getElementById(chip.dataset.target);
-        if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
-        document.querySelectorAll(".nav-chip").forEach(item => item.classList.toggle("active", item === chip));
-      });
-    });
-
-    // Initial calculations
-    document.getElementById("width").dataset.unit =
-      document.getElementById("unit").value;
-    document.getElementById("height").dataset.unit =
-      document.getElementById("unit").value;
-
+    /* ============================================
+       INITIALIZE
+       ============================================ */
+    initStarfield();
+    renderHistory();
     convert();
-    calculateRatio();
     calculateLogoSize();
-
   </script>
-
 </body>
 </html>
