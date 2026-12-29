@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="cosmic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inch / Feet → Pixel Studio</title>
+  <title>PixelPrint Studio Pro</title>
   <link rel="icon" type="image/png" href="Pixel_Print_FavIcon.png" />
 
   <style>
-    /* ============================================
-       RESET & DESIGN TOKENS
-       ============================================ */
-    * {
+    /* ==========================================================================
+       1. RESET & DESIGN TOKENS
+       ========================================================================== */
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -22,90 +22,115 @@
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 18px;
-      --radius-xl: 24px;
-      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-xl: 22px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --trans: 0.2s var(--ease);
     }
 
-    /* COSMIC DARK THEME (Default) */
-    [data-theme="dark"] {
-      --bg-base: #070916;
-      --bg-nebula-1: rgba(88, 58, 190, 0.28);
-      --bg-nebula-2: rgba(20, 139, 190, 0.22);
-      --bg-nebula-3: rgba(45, 35, 100, 0.22);
-      --surface-panel: linear-gradient(145deg, rgba(22, 25, 52, 0.88), rgba(10, 14, 32, 0.92));
+    /* THEME 1: COSMIC NEBULA (Default) */
+    [data-theme="cosmic"] {
+      --bg-base: #060814;
+      --bg-layer-1: radial-gradient(ellipse at 14% 12%, rgba(99, 68, 222, 0.28), transparent 38%);
+      --bg-layer-2: radial-gradient(ellipse at 86% 82%, rgba(14, 165, 233, 0.22), transparent 40%);
+      --bg-layer-3: radial-gradient(ellipse at 50% 45%, rgba(56, 36, 128, 0.20), transparent 52%);
+      --surface-panel: linear-gradient(150deg, rgba(20, 24, 52, 0.88), rgba(10, 13, 30, 0.93));
       --surface-subtle: rgba(255, 255, 255, 0.045);
-      --surface-input: rgba(6, 10, 27, 0.85);
-      --surface-hero: linear-gradient(130deg, rgba(68, 53, 133, 0.9), rgba(21, 72, 111, 0.9));
-      --surface-stage: rgba(4, 7, 20, 0.72);
-      --border-panel: rgba(159, 151, 255, 0.22);
+      --surface-input: rgba(6, 9, 24, 0.86);
+      --surface-stage: rgba(4, 7, 19, 0.78);
+      --surface-hero: linear-gradient(130deg, rgba(75, 58, 160, 0.92), rgba(17, 78, 122, 0.92));
+      --border-panel: rgba(162, 152, 255, 0.22);
       --border-subtle: rgba(170, 180, 255, 0.14);
       --border-focus: #9b8cff;
       --text-primary: #f4f6ff;
       --text-secondary: #aab3d1;
-      --text-muted: #7883a6;
-      --accent-primary: #8b75ff;
-      --accent-secondary: #38bdf8;
-      --accent-gradient: linear-gradient(120deg, #6b5be0, #2386b8);
-      --accent-glow: 0 0 24px rgba(139, 117, 255, 0.28);
-      --btn-copy-bg: #f1efff;
-      --btn-copy-fg: #1d1745;
+      --text-muted: #7681a6;
+      --accent-1: #8b75ff;
+      --accent-2: #38bdf8;
+      --accent-grad: linear-gradient(120deg, #6e5ce6, #1d8ec4);
+      --accent-glow: 0 0 24px rgba(139, 117, 255, 0.30);
+      --grid-line: rgba(162, 174, 255, 0.10);
+      --shadow-panel: 0 20px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
       --danger-bg: rgba(239, 68, 68, 0.15);
       --danger-border: rgba(248, 113, 113, 0.5);
       --danger-text: #fca5a5;
-      --shadow-panel: 0 20px 65px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      --hatch-color: rgba(167, 139, 250, 0.35);
-      --grid-color: rgba(170, 180, 255, 0.12);
+      --ok-text: #6ee7b7;
+      --warn-text: #fcd34d;
     }
 
-    /* CLEAN LIGHT STUDIO THEME */
-    [data-theme="light"] {
-      --bg-base: #f3f1ec;
-      --bg-nebula-1: rgba(107, 91, 224, 0.07);
-      --bg-nebula-2: rgba(14, 165, 233, 0.06);
-      --bg-nebula-3: rgba(124, 58, 237, 0.04);
+    /* THEME 2: BLUEPRINT CAD */
+    [data-theme="blueprint"] {
+      --bg-base: #061b33;
+      --bg-layer-1: linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      --bg-layer-2: linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      --bg-layer-3: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.22), transparent 60%);
+      --surface-panel: rgba(8, 32, 58, 0.90);
+      --surface-subtle: rgba(56, 189, 248, 0.06);
+      --surface-input: rgba(4, 20, 38, 0.92);
+      --surface-stage: rgba(3, 17, 34, 0.88);
+      --surface-hero: linear-gradient(130deg, #0b4a78, #063156);
+      --border-panel: rgba(56, 189, 248, 0.34);
+      --border-subtle: rgba(56, 189, 248, 0.20);
+      --border-focus: #38bdf8;
+      --text-primary: #e6f6ff;
+      --text-secondary: #93c5e8;
+      --text-muted: #5c97bf;
+      --accent-1: #38bdf8;
+      --accent-2: #2dd4bf;
+      --accent-grad: linear-gradient(120deg, #0284c7, #0d9488);
+      --accent-glow: 0 0 22px rgba(56, 189, 248, 0.30);
+      --grid-line: rgba(56, 189, 248, 0.16);
+      --shadow-panel: 0 18px 50px rgba(0, 12, 28, 0.55), inset 0 1px 0 rgba(125, 211, 252, 0.12);
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --danger-border: rgba(248, 113, 113, 0.55);
+      --danger-text: #fecaca;
+      --ok-text: #5eead4;
+      --warn-text: #fde047;
+    }
+
+    /* THEME 3: DAYLIGHT STUDIO */
+    [data-theme="daylight"] {
+      --bg-base: #f4f1ea;
+      --bg-layer-1: radial-gradient(ellipse at 15% 10%, rgba(107, 91, 224, 0.07), transparent 40%);
+      --bg-layer-2: radial-gradient(ellipse at 85% 85%, rgba(14, 165, 233, 0.06), transparent 40%);
+      --bg-layer-3: none;
       --surface-panel: rgba(255, 255, 255, 0.94);
-      --surface-subtle: #f7f5f1;
+      --surface-subtle: #f7f5f0;
       --surface-input: #ffffff;
-      --surface-hero: linear-gradient(130deg, #252242, #1b4d6e);
-      --surface-stage: #ebe8e1;
-      --border-panel: rgba(34, 34, 50, 0.10);
-      --border-subtle: rgba(34, 34, 50, 0.09);
+      --surface-stage: #edeae2;
+      --surface-hero: linear-gradient(130deg, #1f1d38, #184a6b);
+      --border-panel: rgba(25, 28, 46, 0.10);
+      --border-subtle: rgba(25, 28, 46, 0.09);
       --border-focus: #5b4bc4;
-      --text-primary: #1a1b26;
-      --text-secondary: #55596e;
-      --text-muted: #7a7e94;
-      --accent-primary: #5b4bc4;
-      --accent-secondary: #0284c7;
-      --accent-gradient: linear-gradient(120deg, #5b4bc4, #0284c7);
-      --accent-glow: 0 6px 20px rgba(91, 75, 196, 0.18);
-      --btn-copy-bg: #ffffff;
-      --btn-copy-fg: #1d1745;
+      --text-primary: #171923;
+      --text-secondary: #52576b;
+      --text-muted: #7c8196;
+      --accent-1: #5b4bc4;
+      --accent-2: #0284c7;
+      --accent-grad: linear-gradient(120deg, #5b4bc4, #0284c7);
+      --accent-glow: 0 6px 20px rgba(91, 75, 196, 0.20);
+      --grid-line: rgba(25, 28, 46, 0.08);
+      --shadow-panel: 0 12px 34px rgba(18, 22, 42, 0.07);
       --danger-bg: rgba(220, 38, 38, 0.08);
-      --danger-border: rgba(220, 38, 38, 0.4);
+      --danger-border: rgba(220, 38, 38, 0.42);
       --danger-text: #b91c1c;
-      --shadow-panel: 0 12px 35px rgba(20, 22, 40, 0.07);
-      --hatch-color: rgba(91, 75, 196, 0.25);
-      --grid-color: rgba(20, 22, 40, 0.09);
-    }
-
-    html {
-      scroll-behavior: smooth;
+      --ok-text: #047857;
+      --warn-text: #b45309;
     }
 
     body {
       font-family: var(--font-sans);
-      background:
-        radial-gradient(ellipse at 16% 10%, var(--bg-nebula-1), transparent 36%),
-        radial-gradient(ellipse at 84% 80%, var(--bg-nebula-2), transparent 38%),
-        radial-gradient(ellipse at 50% 45%, var(--bg-nebula-3), transparent 50%),
-        var(--bg-base);
+      background-color: var(--bg-base);
+      background-image: var(--bg-layer-1), var(--bg-layer-2), var(--bg-layer-3);
       color: var(--text-primary);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Twinkling Starfield Canvas */
+    [data-theme="blueprint"] body {
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+    }
+
     #starfield {
       position: fixed;
       inset: 0;
@@ -113,151 +138,181 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.7;
+      opacity: 0.72;
       transition: opacity 0.3s ease;
     }
-    [data-theme="light"] #starfield {
+    [data-theme="daylight"] #starfield,
+    [data-theme="blueprint"] #starfield {
       opacity: 0;
     }
 
-    /* Main Layout Wrapper */
+    /* ==========================================================================
+       2. APP SHELL, HEADER & NAVIGATION
+       ========================================================================== */
     .app-shell {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1280px;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 20px 18px 60px;
+      padding: 18px 16px 70px;
     }
 
-    /* ============================================
-       HEADER & NAVIGATION
-       ============================================ */
     .top-header {
       background: var(--surface-panel);
       border: 1px solid var(--border-panel);
       border-radius: var(--radius-xl);
-      padding: 20px 24px;
+      padding: 18px 22px;
       box-shadow: var(--shadow-panel);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .header-row {
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
-    .brand-icon {
+    .brand-mark {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: var(--accent-gradient);
+      background: var(--accent-grad);
       display: grid;
       place-items: center;
       color: #fff;
-      font-weight: 800;
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-weight: 800;
+      font-size: 15px;
       box-shadow: var(--accent-glow);
       flex-shrink: 0;
     }
 
     .brand h1 {
-      font-size: clamp(20px, 2.5vw, 26px);
+      font-size: clamp(19px, 2.3vw, 24px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
     }
 
     .brand p {
+      font-size: 12.5px;
       color: var(--text-secondary);
-      font-size: 13px;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    .header-actions {
+    .header-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .status-pill {
+    .cmd-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--trans);
+    }
+    .cmd-trigger:hover {
+      border-color: var(--border-focus);
+      color: var(--text-primary);
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .theme-btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--trans);
+    }
+    .theme-btn:hover { color: var(--text-primary); }
+    .theme-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
       border-radius: 999px;
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text-primary);
-      font-weight: 600;
+      font-weight: 700;
     }
-
-    .status-dot {
+    .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent-secondary);
-      box-shadow: 0 0 8px var(--accent-secondary);
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
     }
 
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .icon-btn:hover {
-      border-color: var(--border-focus);
-      background: rgba(139, 117, 255, 0.14);
-    }
-
-    /* Mode Tabs */
-    .mode-tabs {
+    .nav-tabs {
       display: flex;
-      align-items: center;
       gap: 6px;
-      margin-top: 16px;
-      padding-top: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .mode-tabs::-webkit-scrollbar { display: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: var(--transition);
+      transition: var(--trans);
     }
     .tab-btn:hover {
       color: var(--text-primary);
@@ -265,326 +320,268 @@
     }
     .tab-btn.active {
       color: #fff;
-      background: var(--accent-gradient);
+      background: var(--accent-grad);
       box-shadow: var(--accent-glow);
     }
 
-    /* Recent History Bar */
-    .history-bar {
+    /* ==========================================================================
+       3. HISTORY & SAVED PRESETS DOCK
+       ========================================================================== */
+    .dock-bar {
       background: var(--surface-panel);
       border: 1px solid var(--border-panel);
       border-radius: var(--radius-lg);
       padding: 10px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       backdrop-filter: blur(14px);
     }
-    .history-header {
+    .dock-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .history-toggle {
+    .dock-toggle {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: none;
       border: none;
-      color: var(--text-secondary);
+      color: var(--text-primary);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .history-toggle:hover { color: var(--text-primary); }
-    .history-count {
+    .dock-count {
       font-family: var(--font-mono);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-subtle);
+      font-size: 11px;
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
     }
-    .history-actions {
+    .dock-body {
       display: flex;
-      gap: 8px;
-    }
-    .history-list {
-      display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
       margin-top: 10px;
     }
-    .history-list.collapsed {
-      display: none;
-    }
-    .history-chip {
+    .dock-body.collapsed { display: none; }
+    .dock-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--surface-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: 11.5px;
+      transition: var(--trans);
+    }
+    .dock-chip.pinned {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 12px rgba(139, 117, 255, 0.18);
+    }
+    .dock-chip-restore {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
       cursor: pointer;
-      transition: var(--transition);
+      text-align: left;
     }
-    .history-chip:hover {
-      border-color: var(--border-focus);
-      background: rgba(139, 117, 255, 0.14);
-    }
-    .history-empty {
-      font-size: 12px;
+    .dock-chip-act {
+      background: none;
+      border: none;
       color: var(--text-muted);
-      padding: 4px 0;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0 2px;
     }
+    .dock-chip-act:hover { color: var(--text-primary); }
 
-    /* ============================================
-       TOOL SECTIONS & GRID
-       ============================================ */
-    .tool-section {
+    /* ==========================================================================
+       4. SHARED SECTIONS, CARDS & CONTROLS
+       ========================================================================== */
+    .studio-section {
       background: var(--surface-panel);
       border: 1px solid var(--border-panel);
       border-radius: var(--radius-xl);
-      padding: 26px;
-      margin-bottom: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow-panel);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      animation: fadeUp 0.25s ease;
     }
-    .tool-section.hidden {
-      display: none;
-    }
+    .studio-section.hidden { display: none; }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-head {
+    .sec-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
-    .section-head h2 {
-      font-size: 20px;
-      font-weight: 700;
+    .sec-head h2 {
+      font-size: 19px;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .section-head p {
+    .sec-head p {
+      font-size: 13px;
       color: var(--text-secondary);
-      font-size: 13.5px;
       margin-top: 3px;
     }
 
-    .workspace-grid {
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 22px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
       align-items: start;
     }
-    @media (max-width: 920px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-      .tool-section {
-        padding: 20px 16px;
-      }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .studio-section { padding: 18px 15px; }
     }
 
-    /* Form Controls */
-    .panel-box {
+    .card {
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 13px;
     }
+    .card:last-child { margin-bottom: 0; }
 
-    label.field-label {
+    .field-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 7px;
+      gap: 8px;
     }
 
     input[type="number"],
     input[type="text"],
     select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
       background: var(--surface-input);
       color: var(--text-primary);
       font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       outline: none;
-      transition: var(--transition);
+      transition: var(--trans);
     }
-    input[type="number"]:focus,
-    input[type="text"]:focus,
-    select:focus {
+    input:focus, select:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px rgba(139, 117, 255, 0.18);
     }
 
-    /* Range Slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(159, 151, 255, 0.25);
+      background: rgba(159, 151, 255, 0.28);
       outline: none;
       margin-top: 8px;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #fff;
-      border: 3px solid var(--accent-primary);
+      border: 3px solid var(--accent-1);
       box-shadow: 0 0 10px rgba(139, 117, 255, 0.45);
       cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
     }
 
-    /* Chip Rows */
-    .chip-row {
+    .pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 9px;
     }
-    .chip-btn {
-      padding: 6px 11px;
+    .pill-btn {
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
       background: var(--surface-input);
       color: var(--text-secondary);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: var(--transition);
+      transition: var(--trans);
     }
-    .chip-btn:hover {
-      color: var(--text-primary);
+    .pill-btn:hover {
       border-color: var(--border-focus);
+      color: var(--text-primary);
     }
-    .chip-btn.active {
-      background: var(--accent-gradient);
+    .pill-btn.active {
+      background: var(--accent-grad);
       color: #fff;
       border-color: transparent;
       box-shadow: var(--accent-glow);
     }
 
-    /* Segmented Unit Control */
-    .segmented {
+    .unit-seg {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 4px;
       background: var(--surface-input);
       border: 1px solid var(--border-subtle);
       padding: 4px;
-      border-radius: var(--radius-md);
+      border-radius: 11px;
+    }
+    @media (max-width: 480px) {
+      .unit-seg { grid-template-columns: repeat(3, 1fr); }
     }
     .seg-btn {
-      padding: 8px 4px;
+      padding: 7px 4px;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: var(--transition);
+      transition: var(--trans);
     }
     .seg-btn:hover { color: var(--text-primary); }
     .seg-btn.active {
-      background: var(--accent-gradient);
+      background: var(--accent-grad);
       color: #fff;
     }
 
-    /* Preset Grid */
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 560px) {
-      .preset-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .preset-btn {
-      padding: 10px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-input);
-      color: var(--text-primary);
-      cursor: pointer;
-      text-align: center;
-      transition: var(--transition);
-    }
-    .preset-btn strong {
-      display: block;
-      font-size: 12.5px;
-    }
-    .preset-btn span {
-      display: block;
-      font-size: 10.5px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      margin-top: 2px;
-    }
-    .preset-btn:hover {
-      border-color: var(--border-focus);
-      background: rgba(139, 117, 255, 0.12);
-    }
-    .preset-btn.active {
-      background: var(--accent-gradient);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: var(--accent-glow);
-    }
-    .preset-btn.active span { color: rgba(255, 255, 255, 0.85); }
-
-    /* Dimension Input Row with Stepper */
-    .dim-grid {
+    .dim-row {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       gap: 10px;
-      align-items: end;
+      align-items: start;
     }
-    @media (max-width: 520px) {
-      .dim-grid {
-        grid-template-columns: 1fr;
-      }
-      .dim-actions-mid {
-        justify-content: center;
-      }
+    @media (max-width: 560px) {
+      .dim-row { grid-template-columns: 1fr; }
+      .dim-mid { justify-content: center; padding-top: 0 !important; }
     }
     .stepper {
       display: flex;
       align-items: center;
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      border-radius: 10px;
       background: var(--surface-input);
       overflow: hidden;
     }
@@ -592,37 +589,33 @@
       border: none;
       background: transparent;
       text-align: center;
-      border-radius: 0;
-      padding: 10px 6px;
+      padding: 9px 4px;
     }
-    .stepper input:focus {
-      box-shadow: none;
-    }
+    .stepper input:focus { box-shadow: none; }
     .step-btn {
-      width: 34px;
-      height: 40px;
+      width: 32px;
+      height: 38px;
       border: none;
       background: transparent;
       color: var(--text-secondary);
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      transition: var(--transition);
       flex-shrink: 0;
     }
     .step-btn:hover {
       background: rgba(139, 117, 255, 0.16);
       color: var(--text-primary);
     }
-    .dim-actions-mid {
+    .dim-mid {
       display: flex;
       gap: 6px;
-      padding-bottom: 2px;
+      padding-top: 22px;
     }
-    .mini-tool-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+    .sq-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       border: 1px solid var(--border-subtle);
       background: var(--surface-input);
       color: var(--text-secondary);
@@ -630,344 +623,470 @@
       place-items: center;
       cursor: pointer;
       font-size: 15px;
-      transition: var(--transition);
+      transition: var(--trans);
     }
-    .mini-tool-btn:hover {
-      border-color: var(--border-focus);
-      color: var(--text-primary);
-    }
-    .mini-tool-btn.active {
-      background: var(--accent-gradient);
-      color: #fff;
-      border-color: transparent;
-    }
+    .sq-btn:hover { border-color: var(--border-focus); color: var(--text-primary); }
+    .sq-btn.active { background: var(--accent-grad); color: #fff; border-color: transparent; }
 
-    /* Multi-unit live chips */
-    .multi-unit-grid {
+    /* Presets */
+    .preset-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
     }
-    .unit-readout {
-      background: var(--surface-input);
-      border: 1px solid var(--border-subtle);
+    .preset-btn {
+      padding: 9px 8px;
       border-radius: 10px;
-      padding: 8px 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: center;
+      transition: var(--trans);
     }
-    .unit-readout small {
+    .preset-btn strong { display: block; font-size: 12px; }
+    .preset-btn span {
       display: block;
       font-size: 10.5px;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .unit-readout strong {
-      display: block;
       font-family: var(--font-mono);
-      font-size: 12.5px;
       margin-top: 2px;
-      color: var(--text-primary);
     }
-
-    /* Hero Result Card */
-    .hero-result {
-      background: var(--surface-hero);
-      border: 1px solid rgba(170, 158, 255, 0.32);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+    .preset-btn:hover { border-color: var(--border-focus); }
+    .preset-btn.active {
+      background: var(--accent-grad);
+      border-color: transparent;
       color: #fff;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+      box-shadow: var(--accent-glow);
     }
-    .hero-result-label {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.78);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .hero-result-value {
-      font-family: var(--font-mono);
-      font-size: clamp(26px, 3.6vw, 36px);
-      font-weight: 800;
-      margin-top: 6px;
-      letter-spacing: -0.02em;
-      word-break: break-word;
-    }
-    .hero-result-sub {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.76);
-      margin-top: 4px;
-      font-family: var(--font-mono);
-    }
-    .hero-btns {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .btn-light {
-      padding: 9px 15px;
-      border-radius: 9px;
-      border: none;
-      background: var(--btn-copy-bg);
-      color: var(--btn-copy-fg);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .btn-light:hover {
-      background: #fff;
-      transform: translateY(-1px);
-    }
-    .btn-ghost-light {
-      padding: 9px 15px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .btn-ghost-light:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
+    .preset-btn.active span { color: rgba(255, 255, 255, 0.85); }
 
-    /* Interactive Stage / Visualizers */
-    .stage-box {
+    /* ==========================================================================
+       5. DIRECT-MANIPULATION BLUEPRINT CANVAS & TELEMETRY
+       ========================================================================== */
+    .stage-wrap {
       background: var(--surface-stage);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 13px;
     }
-    .stage-toolbar {
+    .stage-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
     }
-    .stage-badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    .canvas-stage {
+    .blueprint-stage {
       position: relative;
-      height: 260px;
+      height: 300px;
       border-radius: 12px;
       border: 1px dashed var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-      overflow: hidden;
-    }
-    .canvas-stage.show-grid {
       background-image:
-        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 20px 20px;
-    }
-    .preview-frame {
-      position: relative;
-      background: linear-gradient(135deg, rgba(139, 117, 255, 0.25), rgba(56, 189, 248, 0.2));
-      border: 2px solid var(--accent-primary);
-      border-radius: 4px;
-      transition: width 0.25s ease, height 0.25s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 28px rgba(139, 117, 255, 0.22);
+      gap: 24px;
+      padding: 34px 28px 26px 34px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
     }
-    /* Crop marks */
-    .preview-frame::before,
-    .preview-frame::after {
-      content: "";
+
+    .bp-canvas-box {
+      position: relative;
+      background: linear-gradient(135deg, rgba(139, 117, 255, 0.22), rgba(56, 189, 248, 0.18));
+      border: 2px solid var(--accent-1);
+      border-radius: 3px;
+      box-shadow: 0 0 28px rgba(139, 117, 255, 0.20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bp-bleed-ring {
       position: absolute;
-      inset: -6px;
-      border: 1px solid var(--accent-secondary);
-      border-radius: 2px;
-      opacity: 0.45;
+      inset: -8px;
+      border: 1.5px dashed #f43f5e;
+      pointer-events: none;
+      display: none;
+    }
+    .bp-safe-ring {
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed #10b981;
+      pointer-events: none;
+      display: none;
+    }
+    .bp-overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
     }
-    .frame-label-center {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      text-align: center;
-      padding: 4px 8px;
-      background: var(--surface-input);
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      opacity: 0.92;
-    }
-    .ruler-top {
+    .bp-ruler-top {
       position: absolute;
       top: -22px;
       left: 50%;
       transform: translateX(-50%);
       font-family: var(--font-mono);
       font-size: 10.5px;
+      font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
     }
-    .ruler-left {
+    .bp-ruler-left {
       position: absolute;
       left: -26px;
       top: 50%;
       transform: translateY(-50%) rotate(-90deg);
       font-family: var(--font-mono);
       font-size: 10.5px;
+      font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
     }
+    .bp-center-tag {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      pointer-events: none;
+      text-align: center;
+    }
 
-    /* Ratio Overlay Box */
-    .ratio-stats {
+    /* Drag Handles on Blueprint Canvas */
+    .drag-handle {
+      position: absolute;
+      background: var(--accent-2);
+      border: 2px solid #fff;
+      border-radius: 999px;
+      z-index: 5;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+    }
+    .drag-e {
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 28px;
+      cursor: ew-resize;
+    }
+    .drag-s {
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 12px;
+      cursor: ns-resize;
+    }
+    .drag-se {
+      right: -7px;
+      bottom: -7px;
+      width: 15px;
+      height: 15px;
+      cursor: nwse-resize;
+      background: var(--accent-1);
+    }
+
+    /* Real-World Scale Silhouette */
+    .scale-ref-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .scale-ref-box.visible { display: flex; }
+
+    /* Hero Output & Telemetry */
+    .hero-card {
+      background: var(--surface-hero);
+      border: 1px solid rgba(170, 158, 255, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      color: #fff;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.24);
+    }
+    .hero-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .hero-val {
+      font-family: var(--font-mono);
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.80);
+      margin-top: 3px;
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tele-item {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .tele-item small {
+      display: block;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .tele-item strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      margin-top: 2px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-white {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: none;
+      background: #f4f2ff;
+      color: #1c1642;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--trans);
+    }
+    .btn-white:hover { background: #fff; transform: translateY(-1px); }
+    .btn-outline {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--trans);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* ==========================================================================
+       6. RATIO LAB & LOGO ARTBOARD
+       ========================================================================== */
+    .stats-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+    .stats-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 12px;
     }
     @media (max-width: 520px) {
-      .ratio-stats { grid-template-columns: 1fr; }
+      .stats-3, .stats-4 { grid-template-columns: 1fr; }
     }
-    .stat-card {
+    .stat-box {
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       text-align: center;
     }
-    .stat-card small {
+    .stat-box small {
       display: block;
       font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .stat-card strong {
+    .stat-box strong {
       display: block;
       font-family: var(--font-mono);
-      font-size: 19px;
+      font-size: 17px;
       color: var(--text-primary);
     }
 
-    /* Logo SVG Preview */
-    .svg-stage {
-      width: 100%;
+    .svg-box {
       background: var(--surface-stage);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 14px;
     }
-    .svg-stage svg {
+    .svg-box svg {
       width: 100%;
       height: auto;
       display: block;
+      user-select: none;
+      touch-action: none;
     }
-    .logo-warning {
+
+    .upload-zone {
+      border: 1.5px dashed var(--border-focus);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--trans);
       margin-top: 10px;
-      padding: 10px 14px;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      background: rgba(139, 117, 255, 0.12);
+      color: var(--text-primary);
+    }
+
+    .error-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: var(--danger-bg);
       border: 1px solid var(--danger-border);
       color: var(--danger-text);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       display: none;
     }
-    .logo-warning.visible {
-      display: block;
-    }
+    .error-banner.visible { display: block; }
 
-    /* Breakdown stats */
-    .stats-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-    @media (max-width: 480px) {
-      .stats-grid-4 { grid-template-columns: 1fr; }
-    }
-
-    /* Quick Reference Table */
-    .ref-table-wrap {
+    /* ==========================================================================
+       7. REFERENCE TABLES & FORMULA EXPLORER
+       ========================================================================== */
+    .table-wrap {
       overflow-x: auto;
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
     }
-    table.ref-table {
+    table.data-table {
       width: 100%;
       border-collapse: collapse;
     }
-    table.ref-table th,
-    table.ref-table td {
-      padding: 12px 14px;
+    table.data-table th, table.data-table td {
+      padding: 11px 13px;
       text-align: left;
       border-bottom: 1px solid var(--border-subtle);
-      font-size: 13.5px;
+      font-size: 13px;
     }
-    table.ref-table th {
+    table.data-table th {
       background: var(--surface-subtle);
       color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    table.ref-table tbody tr {
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    table.ref-table tbody tr:hover {
-      background: rgba(139, 117, 255, 0.11);
-    }
-    table.ref-table td.mono {
-      font-family: var(--font-mono);
-      font-weight: 700;
-    }
+    table.data-table tbody tr.clickable { cursor: pointer; }
+    table.data-table tbody tr.clickable:hover { background: rgba(139, 117, 255, 0.12); }
+    .mono { font-family: var(--font-mono); font-weight: 700; }
 
-    .formula-box {
+    .formula-card {
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
       font-family: var(--font-mono);
       font-size: 12.5px;
       line-height: 1.75;
       color: var(--text-secondary);
     }
-    .formula-box strong {
+    .formula-card strong { color: var(--text-primary); }
+
+    /* ==========================================================================
+       8. COMMAND PALETTE MODAL & TOASTS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 18, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 9000;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10vh 16px 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .cmd-modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface-panel);
+      border: 1px solid var(--border-focus);
+      border-radius: 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .cmd-input-wrap {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .cmd-input-wrap input {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      padding: 4px 0;
+    }
+    .cmd-input-wrap input:focus { box-shadow: none; }
+    .cmd-list {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
       color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cmd-item:hover { background: rgba(139, 117, 255, 0.16); }
+    .cmd-item span {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
-    /* Toast Notification */
-    .toast-container {
+    .toast-stack {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 20px;
+      right: 20px;
       z-index: 9999;
       display: flex;
       flex-direction: column;
@@ -977,25 +1096,12 @@
     .toast {
       background: var(--surface-hero);
       color: #fff;
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(170, 158, 255, 0.35);
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-      animation: toastIn 0.25s ease;
-    }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-      #starfield { display: none; }
+      padding: 10px 15px;
+      border-radius: 11px;
+      border: 1px solid rgba(170, 158, 255, 0.38);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
     }
   </style>
 </head>
@@ -1003,466 +1109,566 @@
   <canvas id="starfield" aria-hidden="true"></canvas>
 
   <div class="app-shell">
-    <!-- HEADER -->
+    <!-- ====================================================================
+         HEADER & WORKSPACE SWITCHER
+         ==================================================================== -->
     <header class="top-header">
-      <div class="header-row">
+      <div class="header-top">
         <div class="brand">
-          <div class="brand-icon" aria-hidden="true">PX</div>
+          <div class="brand-mark" aria-hidden="true">PP</div>
           <div>
-            <h1>Inch / Feet → Pixel Studio</h1>
-            <p>Convert physical dimensions into pixels using DPI / PPI</p>
+            <h1>PixelPrint Studio Pro</h1>
+            <p>Inch/Feet → Pixel Converter • Ratio Lab • Logo Safe-Box Simulator</p>
           </div>
         </div>
 
-        <div class="header-actions">
-          <div class="status-pill" id="liveDpiPill" aria-live="polite">
-            <span class="status-dot"></span>
-            <span id="liveDpiText">96 DPI</span>
+        <div class="header-controls">
+          <div class="live-pill" aria-live="polite">
+            <span class="live-dot"></span>
+            <span id="headerDpiBadge">96 DPI</span>
           </div>
-          <button type="button" class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle color theme">
-            <span id="themeIcon">☀️</span>
-            <span id="themeLabel">Light</span>
+
+          <button type="button" class="cmd-trigger" onclick="openCmdPalette()" aria-label="Open Command Palette">
+            <span>⌘ Command</span>
+            <span class="kbd">Ctrl+K</span>
           </button>
-          <button type="button" class="icon-btn" onclick="resetDefaults()" aria-label="Reset all values to defaults">
-            ↺ Reset
-          </button>
+
+          <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+            <button type="button" class="theme-btn active" data-theme-val="cosmic" onclick="setTheme('cosmic')">Cosmic</button>
+            <button type="button" class="theme-btn" data-theme-val="blueprint" onclick="setTheme('blueprint')">Blueprint</button>
+            <button type="button" class="theme-btn" data-theme-val="daylight" onclick="setTheme('daylight')">Daylight</button>
+          </div>
         </div>
       </div>
 
-      <nav class="mode-tabs" role="tablist" aria-label="Studio tools">
-        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="all" onclick="switchTab('all', this)">All Tools</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="converter" onclick="switchTab('converter', this)">Converter</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ratio" onclick="switchTab('ratio', this)">Aspect Ratio</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="logo" onclick="switchTab('logo', this)">Logo &amp; Box</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reference" onclick="switchTab('reference', this)">Reference</button>
+      <nav class="nav-tabs" role="tablist" aria-label="Studio Workspace">
+        <button type="button" class="tab-btn active" data-view="all" onclick="switchView('all', this)">Studio All-in-One</button>
+        <button type="button" class="tab-btn" data-view="converter" onclick="switchView('converter', this)">Pixel Converter</button>
+        <button type="button" class="tab-btn" data-view="ratio" onclick="switchView('ratio', this)">Ratio Lab</button>
+        <button type="button" class="tab-btn" data-view="logo" onclick="switchView('logo', this)">Logo Safe-Box</button>
+        <button type="button" class="tab-btn" data-view="batch" onclick="switchView('batch', this)">Batch &amp; Ref</button>
       </nav>
     </header>
 
-    <!-- RECENT HISTORY BAR -->
-    <aside class="history-bar" aria-label="Recent canvas history">
-      <div class="history-header">
-        <button type="button" class="history-toggle" onclick="toggleHistory()">
-          <span>🕘 Recent History</span>
-          <span class="history-count" id="historyCount">0</span>
-          <span id="historyChevron">▾</span>
+    <!-- ====================================================================
+         HISTORY & SAVED PRESETS DOCK
+         ==================================================================== -->
+    <aside class="dock-bar" aria-label="History and Saved Presets">
+      <div class="dock-head">
+        <button type="button" class="dock-toggle" onclick="toggleDock()">
+          <span>📌 History &amp; Saved Presets</span>
+          <span class="dock-count" id="dockCount">0</span>
+          <span id="dockChevron">▾</span>
         </button>
-        <div class="history-actions">
-          <button type="button" class="chip-btn" onclick="saveCurrentToHistory()">+ Save Current</button>
-          <button type="button" class="chip-btn" onclick="clearHistory()">Clear</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn" onclick="saveCurrentPreset()">+ Save Current as Preset</button>
+          <button type="button" class="pill-btn" onclick="clearUnpinnedHistory()">Clear Unpinned</button>
         </div>
       </div>
-      <div class="history-list" id="historyList">
-        <div class="history-empty">Click "+ Save Current" to bookmark a canvas size for quick recall.</div>
-      </div>
+      <div class="dock-body" id="dockBody"></div>
     </aside>
 
-    <!-- ==========================================
-         TOOL 1: INCH / FEET / PIXEL CONVERTER
-         ========================================== -->
-    <section class="tool-section" id="sec-converter" data-tool="converter">
-      <div class="section-head">
+    <!-- ====================================================================
+         SECTION 1: ADVANCED PIXEL CONVERTER + INTERACTIVE BLUEPRINT CANVAS
+         ==================================================================== -->
+    <section class="studio-section" data-section="converter">
+      <div class="sec-head">
         <div>
-          <h2>Inch / Feet / Pixel Converter</h2>
-          <p>Real-time physical-to-pixel conversion with multi-unit sync and live scaled preview</p>
+          <h2>Pixel Converter &amp; Interactive Blueprint Canvas</h2>
+          <p>Drag the canvas handles directly to resize, toggle print bleed &amp; overlays, or export exact-pixel templates</p>
         </div>
       </div>
 
-      <div class="workspace-grid">
-        <!-- Controls Column -->
+      <div class="grid-2">
+        <!-- LEFT: CONTROLS -->
         <div>
-          <!-- DPI + Unit -->
-          <div class="panel-box">
-            <label class="field-label" for="dpi">
+          <!-- DPI -->
+          <div class="card">
+            <label class="field-label" for="dpiInput">
               <span>DPI / PPI Resolution</span>
-              <span style="font-family:var(--font-mono); color:var(--accent-secondary);" id="dpiHint">CSS Standard</span>
+              <span class="mono" style="color:var(--accent-2);" id="dpiQualityLabel">Screen Standard</span>
             </label>
-            <input type="number" id="dpi" value="96" min="1" step="1" oninput="syncDpiInput(this.value)" />
-            <input type="range" id="dpiSlider" min="72" max="600" step="1" value="96" aria-label="DPI slider" oninput="syncDpiInput(this.value)" />
-            <div class="chip-row" aria-label="DPI presets">
-              <button type="button" class="chip-btn" data-dpi="72" onclick="setDpi(72)">72 Web</button>
-              <button type="button" class="chip-btn active" data-dpi="96" onclick="setDpi(96)">96 CSS</button>
-              <button type="button" class="chip-btn" data-dpi="150" onclick="setDpi(150)">150 Draft</button>
-              <button type="button" class="chip-btn" data-dpi="300" onclick="setDpi(300)">300 Print</button>
+            <input type="number" id="dpiInput" value="96" min="1" step="1" oninput="setDpi(this.value)" />
+            <input type="range" id="dpiSlider" min="72" max="600" step="1" value="96" aria-label="DPI Slider" oninput="setDpi(this.value)" />
+            <div class="pill-row">
+              <button type="button" class="pill-btn" data-dpi="72" onclick="setDpi(72)">72 Web</button>
+              <button type="button" class="pill-btn active" data-dpi="96" onclick="setDpi(96)">96 Screen</button>
+              <button type="button" class="pill-btn" data-dpi="150" onclick="setDpi(150)">150 Banner</button>
+              <button type="button" class="pill-btn" data-dpi="300" onclick="setDpi(300)">300 Print</button>
+              <button type="button" class="pill-btn" data-dpi="600" onclick="setDpi(600)">600 Hi-Res</button>
             </div>
           </div>
 
-          <!-- Input Unit Segmented Control -->
-          <div class="panel-box">
+          <!-- Units -->
+          <div class="card">
             <label class="field-label">Input Unit (preserves exact physical dimension)</label>
-            <div class="segmented" role="group" aria-label="Select input unit">
+            <div class="unit-seg" role="group" aria-label="Input Unit">
               <button type="button" class="seg-btn active" data-unit="inch" onclick="changeUnit('inch')">Inches</button>
               <button type="button" class="seg-btn" data-unit="feet" onclick="changeUnit('feet')">Feet</button>
               <button type="button" class="seg-btn" data-unit="pixel" onclick="changeUnit('pixel')">Pixels</button>
               <button type="button" class="seg-btn" data-unit="cm" onclick="changeUnit('cm')">cm</button>
               <button type="button" class="seg-btn" data-unit="mm" onclick="changeUnit('mm')">mm</button>
+              <button type="button" class="seg-btn" data-unit="pt" onclick="changeUnit('pt')">pt</button>
             </div>
           </div>
 
-          <!-- Preset Sizes -->
-          <div class="panel-box">
-            <label class="field-label">Preset Sizes</label>
-            <div class="preset-grid">
-              <button type="button" class="preset-btn" data-width="3" data-height="6" data-unit="feet" onclick="selectPreset(this)">
-                <strong>3 × 6 ft</strong><span>36 × 72 in</span>
-              </button>
-              <button type="button" class="preset-btn" data-width="8.27" data-height="11.69" data-unit="inch" onclick="selectPreset(this)">
-                <strong>A4</strong><span>8.27 × 11.69 in</span>
-              </button>
-              <button type="button" class="preset-btn" data-width="5.83" data-height="8.27" data-unit="inch" onclick="selectPreset(this)">
-                <strong>A5</strong><span>5.83 × 8.27 in</span>
-              </button>
-              <button type="button" class="preset-btn" data-width="11.69" data-height="16.54" data-unit="inch" onclick="selectPreset(this)">
-                <strong>A3</strong><span>11.69 × 16.54 in</span>
-              </button>
-              <button type="button" class="preset-btn" data-width="8.5" data-height="11" data-unit="inch" onclick="selectPreset(this)">
-                <strong>US Letter</strong><span>8.5 × 11 in</span>
-              </button>
-              <button type="button" class="preset-btn" data-width="1920" data-height="1080" data-unit="pixel" onclick="selectPreset(this)">
-                <strong>Full HD</strong><span>1920 × 1080 px</span>
-              </button>
-              <button type="button" class="preset-btn" data-width="1080" data-height="1920" data-unit="pixel" onclick="selectPreset(this)">
-                <strong>IG Story</strong><span>1080 × 1920 px</span>
-              </button>
-              <button type="button" class="preset-btn" data-width="1080" data-height="1080" data-unit="pixel" onclick="selectPreset(this)">
-                <strong>Square</strong><span>1080 × 1080 px</span>
-              </button>
+          <!-- Width & Height -->
+          <div class="card">
+            <div class="dim-row">
+              <div>
+                <label class="field-label" for="widthInput">Width (<span id="unitTagW">in</span>)</label>
+                <div class="stepper">
+                  <button type="button" class="step-btn" onclick="nudgeDim('width', -1)" aria-label="Decrease Width">−</button>
+                  <input type="number" id="widthInput" value="10" step="any" oninput="onDimChange('width')" />
+                  <button type="button" class="step-btn" onclick="nudgeDim('width', 1)" aria-label="Increase Width">+</button>
+                </div>
+                <input type="range" id="widthSlider" min="1" max="100" step="0.5" value="10" aria-label="Width slider" oninput="onDimSlider('width', this.value)" />
+              </div>
+
+              <div class="dim-mid">
+                <button type="button" class="sq-btn" id="lockBtn" title="Lock Aspect Ratio" onclick="toggleAspectLock()">🔓</button>
+                <button type="button" class="sq-btn" title="Swap Portrait / Landscape" onclick="swapOrientation()">⇄</button>
+              </div>
+
+              <div>
+                <label class="field-label" for="heightInput">Height (<span id="unitTagH">in</span>)</label>
+                <div class="stepper">
+                  <button type="button" class="step-btn" onclick="nudgeDim('height', -1)" aria-label="Decrease Height">−</button>
+                  <input type="number" id="heightInput" value="10" step="any" oninput="onDimChange('height')" />
+                  <button type="button" class="step-btn" onclick="nudgeDim('height', 1)" aria-label="Increase Height">+</button>
+                </div>
+                <input type="range" id="heightSlider" min="1" max="100" step="0.5" value="10" aria-label="Height slider" oninput="onDimSlider('height', this.value)" />
+              </div>
             </div>
           </div>
 
-          <!-- Width & Height Inputs -->
-          <div class="panel-box">
-            <div class="dim-grid">
-              <div>
-                <label class="field-label" for="width">Width (<span id="unitLabelW">in</span>)</label>
-                <div class="stepper">
-                  <button type="button" class="step-btn" aria-label="Decrease width" onclick="stepDimension('width', -1)">−</button>
-                  <input type="number" id="width" value="10" step="any" oninput="onDimensionInput('width')" />
-                  <button type="button" class="step-btn" aria-label="Increase width" onclick="stepDimension('width', 1)">+</button>
-                </div>
-              </div>
-
-              <div class="dim-actions-mid">
-                <button type="button" class="mini-tool-btn" id="lockRatioBtn" title="Lock aspect ratio" aria-label="Lock aspect ratio" aria-pressed="false" onclick="toggleLockRatio()">🔓</button>
-                <button type="button" class="mini-tool-btn" title="Swap width and height" aria-label="Swap width and height" onclick="swapDimensions()">⇄</button>
-              </div>
-
-              <div>
-                <label class="field-label" for="height">Height (<span id="unitLabelH">in</span>)</label>
-                <div class="stepper">
-                  <button type="button" class="step-btn" aria-label="Decrease height" onclick="stepDimension('height', -1)">−</button>
-                  <input type="number" id="height" value="10" step="any" oninput="onDimensionInput('height')" />
-                  <button type="button" class="step-btn" aria-label="Increase height" onclick="stepDimension('height', 1)">+</button>
-                </div>
+          <!-- Categorized Presets -->
+          <div class="card">
+            <div class="field-label">
+              <span>Categorized Presets</span>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <button type="button" class="pill-btn active" data-pcat="featured" onclick="setPresetCategory('featured', this)">Featured</button>
+                <button type="button" class="pill-btn" data-pcat="print" onclick="setPresetCategory('print', this)">Print</button>
+                <button type="button" class="pill-btn" data-pcat="signage" onclick="setPresetCategory('signage', this)">Signage</button>
+                <button type="button" class="pill-btn" data-pcat="social" onclick="setPresetCategory('social', this)">Social/Video</button>
               </div>
             </div>
+            <div class="preset-grid" id="presetGrid"></div>
+          </div>
 
-            <!-- Simultaneous Multi-Unit Readout -->
-            <div class="multi-unit-grid" aria-label="Simultaneous multi-unit dimensions">
-              <div class="unit-readout"><small>Pixels</small><strong id="readPx">960 × 960</strong></div>
-              <div class="unit-readout"><small>Inches</small><strong id="readIn">10 × 10</strong></div>
-              <div class="unit-readout"><small>Feet</small><strong id="readFt">0.83 × 0.83</strong></div>
-              <div class="unit-readout"><small>Centimeters</small><strong id="readCm">25.4 × 25.4</strong></div>
-              <div class="unit-readout"><small>Millimeters</small><strong id="readMm">254 × 254</strong></div>
+          <!-- Pre-press Bleed & Safe Zone -->
+          <div class="card">
+            <label class="field-label">
+              <span>Print Pre-Press Bleed (per side)</span>
+              <span class="mono" id="bleedReadout" style="color:var(--accent-2);">No Bleed</span>
+            </label>
+            <div class="pill-row" style="margin-top:0;">
+              <button type="button" class="pill-btn active" data-bleed="0" onclick="setBleed(0, this)">0 (Trim)</button>
+              <button type="button" class="pill-btn" data-bleed="0.125" onclick="setBleed(0.125, this)">0.125 in (3mm)</button>
+              <button type="button" class="pill-btn" data-bleed="0.25" onclick="setBleed(0.25, this)">0.25 in</button>
+              <button type="button" class="pill-btn" data-bleed="1" onclick="setBleed(1, this)">1 in (Banner)</button>
+              <button type="button" class="pill-btn" id="safeMarginToggle" onclick="toggleSafeMargin()">Safe Margin</button>
             </div>
           </div>
         </div>
 
-        <!-- Visualizer & Hero Result Column -->
+        <!-- RIGHT: INTERACTIVE BLUEPRINT STAGE & TELEMETRY -->
         <div>
-          <div class="stage-box">
-            <div class="stage-toolbar">
-              <div class="stage-badges">
-                <span class="badge" id="orientationBadge">Square</span>
-                <span class="badge" id="fileSizeBadge">~2.64 MB RGB</span>
+          <div class="stage-wrap">
+            <div class="stage-bar">
+              <div class="pill-row" style="margin-top:0;">
+                <button type="button" class="pill-btn" id="ovBleedBtn" onclick="toggleOverlay('bleed', this)">Bleed/Safe</button>
+                <button type="button" class="pill-btn active" id="ovThirdsBtn" onclick="toggleOverlay('thirds', this)">Rule of Thirds</button>
+                <button type="button" class="pill-btn" id="ovCrossBtn" onclick="toggleOverlay('cross', this)">Crosshair</button>
+                <button type="button" class="pill-btn" id="ovGoldenBtn" onclick="toggleOverlay('golden', this)">Golden Spiral</button>
+                <button type="button" class="pill-btn active" id="ovScaleBtn" onclick="toggleOverlay('scale', this)">Real Scale</button>
               </div>
-              <button type="button" class="chip-btn active" id="gridToggleBtn" onclick="toggleGrid()">Grid On</button>
             </div>
 
-            <div class="canvas-stage show-grid" id="canvasStage">
-              <div class="preview-frame" id="previewFrame" style="width: 150px; height: 150px;">
-                <span class="ruler-top" id="rulerTop">960 px</span>
-                <span class="ruler-left" id="rulerLeft">960 px</span>
-                <span class="frame-label-center" id="frameCenterLabel">1 : 1</span>
+            <div class="blueprint-stage" id="blueprintStage">
+              <div class="bp-canvas-box" id="bpCanvasBox" style="width:160px; height:160px;">
+                <div class="bp-bleed-ring" id="bpBleedRing"></div>
+                <div class="bp-safe-ring" id="bpSafeRing"></div>
+                <svg class="bp-overlay-svg" id="bpOverlaySvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                <span class="bp-ruler-top" id="bpRulerTop">960 px</span>
+                <span class="bp-ruler-left" id="bpRulerLeft">960 px</span>
+                <span class="bp-center-tag" id="bpCenterTag">1 : 1<br />Drag edges</span>
+                <div class="drag-handle drag-e" data-drag="e" title="Drag to resize width"></div>
+                <div class="drag-handle drag-s" data-drag="s" title="Drag to resize height"></div>
+                <div class="drag-handle drag-se" data-drag="se" title="Drag to resize both"></div>
+              </div>
+
+              <div class="scale-ref-box visible" id="scaleRefBox" aria-label="Real-world scale comparison">
+                <svg id="scaleRefSvg" width="54" height="90" viewBox="0 0 54 90"></svg>
+                <span id="scaleRefLabel">A4 Sheet</span>
               </div>
             </div>
           </div>
 
-          <div class="hero-result">
-            <div class="hero-result-label">Converted Canvas Size</div>
-            <div class="hero-result-value" id="finalResult">960 × 960</div>
-            <div class="hero-result-sub" id="finalResultSub">pixels @ 96 DPI</div>
-            <div class="hero-btns">
-              <button type="button" class="btn-light" onclick="copyText(document.getElementById('finalResult').textContent + ' px', 'Canvas size copied!')">Copy Size</button>
-              <button type="button" class="btn-ghost-light" onclick="copyCssSize()">Copy CSS</button>
+          <div class="hero-card">
+            <div class="hero-label">Converted Canvas Size (Trim)</div>
+            <div class="hero-val" id="finalResult">960 × 960</div>
+            <div class="hero-sub" id="finalResultSub">pixels @ 96 DPI • Bleed: 960 × 960 px</div>
+
+            <div class="telemetry-grid">
+              <div class="tele-item"><small>Megapixels</small><strong id="teleMP">0.92 MP</strong></div>
+              <div class="tele-item"><small>Est. File Size (RGB / CMYK)</small><strong id="teleSize">2.64 / 3.52 MB</strong></div>
+              <div class="tele-item"><small>Diagonal</small><strong id="teleDiag">14.14 in</strong></div>
+              <div class="tele-item"><small>Print / Viewing Distance</small><strong id="teleQuality">Screen / Web</strong></div>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="btn-white" onclick="copyText(document.getElementById('finalResult').textContent + ' px', 'Canvas pixels copied!')">Copy Pixels</button>
+              <button type="button" class="btn-outline" onclick="copyCss()">Copy CSS</button>
+              <button type="button" class="btn-outline" onclick="exportBlueprint('png')">Export PNG</button>
+              <button type="button" class="btn-outline" onclick="exportBlueprint('svg')">Export SVG</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         TOOL 2: ASPECT RATIO CALCULATOR
-         ========================================== -->
-    <section class="tool-section" id="sec-ratio" data-tool="ratio">
-      <div class="section-head">
+    <!-- ====================================================================
+         SECTION 2: INTERACTIVE ASPECT RATIO STUDIO
+         ==================================================================== -->
+    <section class="studio-section" data-section="ratio">
+      <div class="sec-head">
         <div>
-          <h2>Aspect Ratio Calculator</h2>
-          <p>Exact GCD simplification, standard ratio overlay preview, and one-click dimension snapping</p>
+          <h2>Aspect Ratio Lab &amp; Crop/Overlay Visualizer</h2>
+          <p>Exact GCD simplification, Cover/Contain crop loss simulator, and proportional dimension solver</p>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="chip-btn active" id="syncRatioBtn" onclick="toggleRatioSync()">🔗 Synced with Converter</button>
-          <button type="button" class="chip-btn" id="extraRatiosBtn" onclick="toggleExtraRatios()">+ Include 4:3, 3:2, 21:9</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn active" id="ratioSyncBtn" onclick="toggleRatioSync()">🔗 Synced with Converter</button>
+          <button type="button" class="pill-btn active" id="ratioModeCover" onclick="setRatioFitMode('cover')">Cover (Crop)</button>
+          <button type="button" class="pill-btn" id="ratioModeContain" onclick="setRatioFitMode('contain')">Contain (Fit)</button>
         </div>
       </div>
 
-      <div class="workspace-grid">
+      <div class="grid-2">
         <div>
-          <div class="panel-box">
-            <div class="dim-grid" style="grid-template-columns: 1fr auto 1fr;">
+          <div class="card">
+            <div class="dim-row" style="grid-template-columns: 1fr auto 1fr; align-items:end;">
               <div>
-                <label class="field-label" for="ratioValue1">Value 1</label>
-                <input type="number" id="ratioValue1" value="1920" step="any" oninput="onManualRatioInput()" />
+                <label class="field-label" for="ratioVal1">Value 1</label>
+                <input type="number" id="ratioVal1" value="10" step="any" oninput="onManualRatio()" />
               </div>
-              <div style="font-size:22px; font-weight:800; color:var(--accent-primary); padding-bottom:8px; text-align:center;">:</div>
+              <div class="mono" style="font-size:22px; color:var(--accent-1); padding-bottom:8px;">:</div>
               <div>
-                <label class="field-label" for="ratioValue2">Value 2</label>
-                <input type="number" id="ratioValue2" value="1080" step="any" oninput="onManualRatioInput()" />
+                <label class="field-label" for="ratioVal2">Value 2</label>
+                <input type="number" id="ratioVal2" value="10" step="any" oninput="onManualRatio()" />
               </div>
             </div>
           </div>
 
-          <div class="ratio-stats">
-            <div class="stat-card">
-              <small>Simplified Ratio</small>
-              <strong id="ratioResult">1 : 1</strong>
-            </div>
-            <div class="stat-card">
-              <small>Decimal Ratio</small>
-              <strong id="ratioDecimal">1.0000</strong>
-            </div>
-            <div class="stat-card">
-              <small>Closest Standard</small>
-              <strong id="closestRatioResult">1 : 1</strong>
+          <div class="stats-3">
+            <div class="stat-box"><small>Simplified Ratio</small><strong id="ratioSimplified">1 : 1</strong></div>
+            <div class="stat-box"><small>Decimal Ratio</small><strong id="ratioDecimal">1.0000 : 1</strong></div>
+            <div class="stat-box"><small>Closest Standard</small><strong id="ratioClosest">1 : 1</strong></div>
+          </div>
+
+          <div class="card">
+            <label class="field-label">Compare Against Target Standard Ratio</label>
+            <div class="pill-row" id="targetRatioPills" style="margin-top:0;"></div>
+            <div style="margin-top:10px; font-size:12px; color:var(--text-secondary); font-family:var(--font-mono);" id="extendedMatchLine">
+              Extended closest: 1:1 (Square)
             </div>
           </div>
 
-          <div class="panel-box">
-            <label class="field-label">Standard Ratios (Click to Snap Dimensions)</label>
-            <div class="chip-row" id="standardRatioChips"></div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-              <button type="button" class="chip-btn" onclick="snapToRatio('width')">Snap Width to Closest</button>
-              <button type="button" class="chip-btn" onclick="snapToRatio('height')">Snap Height to Closest</button>
-              <button type="button" class="chip-btn" onclick="copyText(document.getElementById('ratioResult').textContent, 'Ratio copied!')">Copy Ratio</button>
+          <!-- Proportional Dimension Solver -->
+          <div class="card">
+            <label class="field-label">Proportional Dimension Solver (for current ratio)</label>
+            <div class="dim-row" style="grid-template-columns: 1fr 1fr;">
+              <div>
+                <label class="field-label" for="solveW">Target Width (px)</label>
+                <input type="number" id="solveW" value="1920" step="any" oninput="solveDimension('w')" />
+              </div>
+              <div>
+                <label class="field-label" for="solveH">Matching Height (px)</label>
+                <input type="number" id="solveH" value="1920" step="any" oninput="solveDimension('h')" />
+              </div>
             </div>
           </div>
         </div>
 
         <div>
-          <div class="stage-box">
-            <div class="stage-toolbar">
-              <div class="stage-badges">
-                <span class="badge" id="ratioOverlayLegend">Purple: Yours • Dashed Cyan: Closest</span>
-              </div>
-              <span class="badge" id="ratioOrientationBadge">Square</span>
+          <div class="svg-box">
+            <div class="stage-bar">
+              <span class="mono" style="font-size:11.5px; color:var(--text-secondary);">Purple: Your Ratio • Cyan: Target Frame</span>
+              <span class="mono" style="font-size:11.5px; color:var(--accent-2);" id="cropMetricBadge">Crop Loss: 0.0%</span>
             </div>
-            <div class="canvas-stage" style="height: 220px;">
-              <svg id="ratioOverlaySvg" viewBox="0 0 320 180" width="100%" height="180" aria-label="Aspect ratio overlay comparison"></svg>
-            </div>
-            <div style="font-size:12px; color:var(--text-secondary); font-family:var(--font-mono);" id="closestRatioDetail">
-              Closest match from 16:9, 9:16, 1:1 and 4:5
-            </div>
+            <svg id="ratioComparatorSvg" viewBox="0 0 360 220" aria-label="Aspect Ratio Comparator"></svg>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         TOOL 3: LOGO + BOUNDING BOX CALCULATOR
-         ========================================== -->
-    <section class="tool-section" id="sec-logo" data-tool="logo">
-      <div class="section-head">
+    <!-- ====================================================================
+         SECTION 3: INTERACTIVE LOGO + BOUNDING BOX ARTBOARD SIMULATOR
+         ==================================================================== -->
+    <section class="studio-section" data-section="logo">
+      <div class="sec-head">
         <div>
-          <h2>Logo + Bounding Box Calculator</h2>
-          <p>Compute the exact logo scale percentage after excluding left and right bounding boxes</p>
+          <h2>Logo + Bounding Box Artboard Simulator</h2>
+          <p>Drag the purple bounding-box dividers or cyan logo edge directly on the artboard, or upload your own logo</p>
         </div>
+        <button type="button" class="pill-btn" onclick="syncArtboardFromConverter()">⇄ Sync Artboard Width from Converter</button>
       </div>
 
-      <div class="workspace-grid">
+      <div class="grid-2">
         <div>
-          <div class="panel-box">
-            <label class="field-label" for="logoArtboardWidth">
+          <div class="card">
+            <label class="field-label" for="logoArtboardInput">
               <span>Artboard Width (px)</span>
-              <span id="logoArtboardReadout" style="font-family:var(--font-mono); color:var(--accent-secondary);">1080 px</span>
+              <span class="mono" style="color:var(--accent-2);" id="logoArtboardTag">1080 px</span>
             </label>
-            <input type="number" id="logoArtboardWidth" min="1" step="any" value="1080" oninput="syncLogoInput('artboard', this.value)" />
-            <input type="range" id="logoArtboardSlider" min="320" max="4000" step="10" value="1080" aria-label="Artboard width slider" oninput="syncLogoInput('artboard', this.value)" />
+            <input type="number" id="logoArtboardInput" value="1080" min="1" step="any" oninput="syncLogoField('artboard', this.value)" />
+            <input type="range" id="logoArtboardRange" min="320" max="4000" step="10" value="1080" oninput="syncLogoField('artboard', this.value)" />
           </div>
 
-          <div class="panel-box">
-            <label class="field-label" for="logoBoxWidth">
+          <div class="card">
+            <label class="field-label" for="logoBoxInput">
               <span>Bounding Box Width (px, each side)</span>
-              <span id="logoBoxReadout" style="font-family:var(--font-mono); color:var(--accent-secondary);">91 px</span>
+              <span class="mono" style="color:var(--accent-2);" id="logoBoxTag">91 px</span>
             </label>
-            <input type="number" id="logoBoxWidth" min="0" step="any" value="91" oninput="syncLogoInput('box', this.value)" />
-            <input type="range" id="logoBoxSlider" min="0" max="800" step="1" value="91" aria-label="Bounding box width slider" oninput="syncLogoInput('box', this.value)" />
+            <input type="number" id="logoBoxInput" value="91" min="0" step="any" oninput="syncLogoField('box', this.value)" />
+            <input type="range" id="logoBoxRange" min="0" max="600" step="1" value="91" oninput="syncLogoField('box', this.value)" />
           </div>
 
-          <div class="panel-box">
-            <label class="field-label" for="logoRequiredScale">
+          <div class="card">
+            <label class="field-label" for="logoPercentInput">
               <span>Desired Logo Width (% of Artboard)</span>
-              <span id="logoScaleReadout" style="font-family:var(--font-mono); color:var(--accent-secondary);">40 %</span>
+              <span class="mono" style="color:var(--accent-2);" id="logoPercentTag">40 %</span>
             </label>
-            <input type="number" id="logoRequiredScale" min="0" step="any" value="40" oninput="syncLogoInput('scale', this.value)" />
-            <input type="range" id="logoScaleSlider" min="5" max="100" step="1" value="40" aria-label="Desired logo width percentage slider" oninput="syncLogoInput('scale', this.value)" />
+            <input type="number" id="logoPercentInput" value="40" min="0" step="any" oninput="syncLogoField('percent', this.value)" />
+            <input type="range" id="logoPercentRange" min="5" max="100" step="0.5" value="40" oninput="syncLogoField('percent', this.value)" />
+          </div>
+
+          <div class="card">
+            <label class="field-label">Preview Logo Style or Upload Custom</label>
+            <div class="pill-row" style="margin-top:0;">
+              <button type="button" class="pill-btn active" data-lstyle="geometric" onclick="setLogoStyle('geometric', this)">Geometric Mark</button>
+              <button type="button" class="pill-btn" data-lstyle="wordmark" onclick="setLogoStyle('wordmark', this)">Wordmark</button>
+              <button type="button" class="pill-btn" data-lstyle="monogram" onclick="setLogoStyle('monogram', this)">Monogram Badge</button>
+            </div>
+            <div class="upload-zone" id="logoUploadZone" onclick="document.getElementById('logoFileInput').click()">
+              📁 Drop PNG / SVG / JPG logo here or click to upload
+              <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(this.files[0])" />
+            </div>
           </div>
         </div>
 
         <div>
-          <div class="svg-stage">
-            <svg id="logoArtboardSvg" viewBox="0 0 600 180" aria-label="Interactive artboard logo and bounding box preview"></svg>
-            <div class="logo-warning" id="logoWarning">Invalid — bounding boxes exceed artboard width (2 × Box ≥ Artboard).</div>
+          <div class="svg-box">
+            <svg id="logoArtboardSvg" viewBox="0 0 600 220" aria-label="Interactive Logo Artboard"></svg>
+            <div class="error-banner" id="logoErrorBanner">Invalid: Left + Right bounding boxes equal or exceed the artboard width.</div>
           </div>
 
-          <div class="hero-result" style="margin-top: 14px;">
-            <div class="hero-result-label">Required Logo Scale</div>
-            <div class="hero-result-value" id="logoAdjustedScale">48.11 %</div>
-            <div class="hero-btns">
-              <button type="button" class="btn-light" onclick="copyText(document.getElementById('logoAdjustedScale').textContent, 'Logo percentage copied!')">Copy Percentage</button>
-              <button type="button" class="btn-ghost-light" onclick="copyLogoSpecs()">Copy Specs</button>
+          <div class="hero-card" style="margin-top:13px;">
+            <div class="hero-label">Required Logo Scale (inside safe box)</div>
+            <div class="hero-val" id="logoAdjustedOut">48.11 %</div>
+            <div class="hero-actions">
+              <button type="button" class="btn-white" onclick="copyText(document.getElementById('logoAdjustedOut').textContent, 'Logo percentage copied!')">Copy Percentage</button>
+              <button type="button" class="btn-outline" onclick="copyLogoSummary()">Copy Spec Summary</button>
             </div>
           </div>
 
-          <div class="stats-grid-4">
-            <div class="stat-card"><small>Target Logo Width</small><strong id="statTargetWidth">432.0 px</strong></div>
-            <div class="stat-card"><small>Available Safe Width</small><strong id="statSafeWidth">898.0 px</strong></div>
-            <div class="stat-card"><small>Total Side Margins</small><strong id="statTotalMargins">182.0 px</strong></div>
-            <div class="stat-card"><small>Remaining Per Side</small><strong id="statRemainingSide">233.0 px</strong></div>
+          <div class="stats-4">
+            <div class="stat-box"><small>Target Logo Width</small><strong id="logoStatTarget">432.0 px</strong></div>
+            <div class="stat-box"><small>Inner Usable Width</small><strong id="logoStatUsable">898.0 px</strong></div>
+            <div class="stat-box"><small>Total Margin (2 × Box)</small><strong id="logoStatMargin">182.0 px</strong></div>
+            <div class="stat-box"><small>Free Space Per Side</small><strong id="logoStatFree">233.0 px</strong></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         TOOL 4: DYNAMIC QUICK REFERENCE & FORMULAS
-         ========================================== -->
-    <section class="tool-section" id="sec-reference" data-tool="reference">
-      <div class="section-head">
+    <!-- ====================================================================
+         SECTION 4: DYNAMIC REFERENCE TABLE, MULTI-UNIT MATRIX & FORMULAS
+         ==================================================================== -->
+    <section class="studio-section" data-section="batch">
+      <div class="sec-head">
         <div>
-          <h2 id="refTableTitle">Quick Reference at 96 DPI</h2>
-          <p>Click any row to load that physical dimension directly into the converter</p>
+          <h2 id="refHeading">Quick Reference at 96 DPI &amp; Batch Unit Matrix</h2>
+          <p>Click any reference row to load it into the converter, or inspect all units simultaneously</p>
         </div>
       </div>
 
-      <div class="workspace-grid">
-        <div class="ref-table-wrap">
-          <table class="ref-table">
-            <thead>
-              <tr>
-                <th>Physical Size</th>
-                <th>Pixels</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="refTableBody"></tbody>
-          </table>
+      <div class="grid-2">
+        <div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Physical Size</th><th>Pixels</th><th>Load</th></tr>
+              </thead>
+              <tbody id="quickRefBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div class="formula-box">
-            <strong>Standard Reference Formulas</strong><br />
-            Inches → Pixels = Inches × DPI<br />
-            Feet → Pixels = Feet × 12 × DPI<br />
-            Pixels → Inches = Pixels ÷ DPI<br />
-            Pixels → Feet = Pixels ÷ DPI ÷ 12
+        <div style="display:flex; flex-direction:column; gap:13px;">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Unit</th><th>Width</th><th>Height</th></tr>
+              </thead>
+              <tbody id="multiUnitBody"></tbody>
+            </table>
           </div>
 
-          <div class="formula-box" id="liveFormulaBreakdown">
-            <strong>Live Calculation Breakdown</strong><br />
-            Loading current dimensions...
-          </div>
+          <div class="formula-card" id="formulaBreakdown"></div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Toast Container -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <!-- COMMAND PALETTE MODAL -->
+  <div class="modal-backdrop" id="cmdBackdrop" onclick="if(event.target===this) closeCmdPalette()">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-input-wrap">
+        <input type="text" id="cmdSearch" placeholder="Type a preset (A4, 3×6 ft, 4K), DPI (300), tool, or theme..." oninput="renderCmdList(this.value)" />
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script>
-    /* ============================================
-       GLOBAL STATE
-       ============================================ */
+    /* ==========================================================================
+       STATE & CONSTANTS
+       ========================================================================== */
+    const PRESETS = {
+      featured: [
+        { name: "3 × 6 ft", w: 3, h: 6, unit: "feet", sub: "36 × 72 in" },
+        { name: "A4", w: 8.27, h: 11.69, unit: "inch", sub: "8.27 × 11.69 in" },
+        { name: "A5", w: 5.83, h: 8.27, unit: "inch", sub: "5.83 × 8.27 in" },
+        { name: "Square 10\"", w: 10, h: 10, unit: "inch", sub: "10 × 10 in" }
+      ],
+      print: [
+        { name: "A3", w: 11.69, h: 16.54, unit: "inch", sub: "11.69 × 16.54 in" },
+        { name: "A4", w: 8.27, h: 11.69, unit: "inch", sub: "8.27 × 11.69 in" },
+        { name: "A5", w: 5.83, h: 8.27, unit: "inch", sub: "5.83 × 8.27 in" },
+        { name: "US Letter", w: 8.5, h: 11, unit: "inch", sub: "8.5 × 11 in" },
+        { name: "Biz Card", w: 3.5, h: 2, unit: "inch", sub: "3.5 × 2 in" }
+      ],
+      signage: [
+        { name: "3 × 6 ft", w: 3, h: 6, unit: "feet", sub: "Banner" },
+        { name: "2 × 4 ft", w: 2, h: 4, unit: "feet", sub: "Small Banner" },
+        { name: "4 × 8 ft", w: 4, h: 8, unit: "feet", sub: "Large Sign" },
+        { name: "Roll-up", w: 33, h: 80, unit: "inch", sub: "33 × 80 in" }
+      ],
+      social: [
+        { name: "IG Post", w: 1080, h: 1080, unit: "pixel", sub: "1080 × 1080 px" },
+        { name: "IG Portrait", w: 1080, h: 1350, unit: "pixel", sub: "1080 × 1350 px" },
+        { name: "Story/Reel", w: 1080, h: 1920, unit: "pixel", sub: "1080 × 1920 px" },
+        { name: "Full HD", w: 1920, h: 1080, unit: "pixel", sub: "1920 × 1080 px" },
+        { name: "4K UHD", w: 3840, h: 2160, unit: "pixel", sub: "3840 × 2160 px" }
+      ]
+    };
+
+    const TARGET_RATIOS = [
+      { name: "16 : 9", val: 16 / 9 },
+      { name: "9 : 16", val: 9 / 16 },
+      { name: "1 : 1", val: 1 },
+      { name: "4 : 5", val: 4 / 5 }
+    ];
+
+    const EXTENDED_RATIOS = [
+      ...TARGET_RATIOS,
+      { name: "3 : 2", val: 3 / 2 },
+      { name: "4 : 3", val: 4 / 3 },
+      { name: "21 : 9", val: 21 / 9 },
+      { name: "A-Series (1:√2)", val: 1 / Math.SQRT2 }
+    ];
+
     const state = {
       dpi: 96,
       unit: "inch",
       width: 10,
       height: 10,
-      lockRatio: false,
-      lockedAspect: 1,
-      showGrid: true,
-      syncRatio: true,
-      includeExtraRatios: false,
-      currentStandardClosest: { name: "1 : 1", w: 1, h: 1, value: 1 }
+      bleedIn: 0,
+      safeMargin: false,
+      lockAspect: false,
+      lockedRatio: 1,
+      presetCat: "featured",
+      overlays: { bleed: false, thirds: true, cross: false, golden: false, scale: true },
+      ratioSync: true,
+      ratioTargetIdx: 2, // 1:1
+      ratioFitMode: "cover",
+      logoStyle: "geometric",
+      customLogoDataUrl: null
     };
 
-    const HISTORY_KEY = "pixel_studio_history_v1";
+    const STORAGE_THEME = "pp_studio_theme_v2";
+    const STORAGE_DOCK = "pp_studio_dock_v2";
 
-    /* ============================================
+    /* ==========================================================================
        STARFIELD BACKGROUND
-       ============================================ */
+       ========================================================================== */
     function initStarfield() {
-      const canvas = document.getElementById("starfield");
-      if (!canvas) return;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const ctx = canvas.getContext("2d");
-      let stars = [];
-      let w = 0;
-      let h = 0;
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-        stars = Array.from({ length: Math.min(130, Math.floor((w * h) / 11000)) }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 1.4 + 0.3,
-          a: Math.random(),
-          da: (Math.random() * 0.01 + 0.003) * (Math.random() > 0.5 ? 1 : -1)
+      const c = document.getElementById("starfield");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      let stars = [], w = 0, h = 0;
+      const resize = () => {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(120, Math.floor((w * h) / 12000)) }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.3, a: Math.random(),
+          da: (Math.random() * 0.008 + 0.003) * (Math.random() > 0.5 ? 1 : -1)
         }));
-      }
-
-      function draw() {
+      };
+      const tick = () => {
         ctx.clearRect(0, 0, w, h);
         for (const s of stars) {
           s.a += s.da;
-          if (s.a <= 0.1 || s.a >= 0.95) s.da *= -1;
-          ctx.fillStyle = `rgba(218, 224, 255, ${s.a.toFixed(2)})`;
+          if (s.a <= 0.1 || s.a >= 0.92) s.da *= -1;
+          ctx.fillStyle = `rgba(218,226,255,${s.a.toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
-        requestAnimationFrame(draw);
-      }
-
+        requestAnimationFrame(tick);
+      };
       resize();
       window.addEventListener("resize", resize);
-      draw();
+      tick();
     }
 
-    /* ============================================
-       UTILITIES: TOAST & CLIPBOARD
-       ============================================ */
-    function showToast(message) {
-      const container = document.getElementById("toastContainer");
+    /* ==========================================================================
+       THEME, VIEW SWITCHER & TOASTS
+       ========================================================================== */
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(STORAGE_THEME, theme);
+      document.querySelectorAll(".theme-btn").forEach((b) =>
+        b.classList.toggle("active", b.dataset.themeVal === theme)
+      );
+    }
+
+    function switchView(view, btn) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      else {
+        const match = document.querySelector(`.tab-btn[data-view="${view}"]`);
+        if (match) match.classList.add("active");
+      }
+      document.querySelectorAll(".studio-section").forEach((sec) => {
+        sec.classList.toggle("hidden", view !== "all" && sec.dataset.section !== view);
+      });
+    }
+
+    function showToast(msg) {
+      const stack = document.getElementById("toastStack");
       const el = document.createElement("div");
       el.className = "toast";
-      el.textContent = message;
-      container.appendChild(el);
+      el.textContent = msg;
+      stack.appendChild(el);
       setTimeout(() => {
         el.style.opacity = "0";
-        el.style.transform = "translateY(8px)";
-        el.style.transition = "all 0.25s ease";
+        el.style.transition = "opacity 0.25s ease";
         setTimeout(() => el.remove(), 260);
       }, 1900);
     }
@@ -1482,207 +1688,64 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(msg);
-      } catch (e) {
-        showToast("Copy failed");
-      }
+      try { document.execCommand("copy"); showToast(msg); } catch { showToast("Copy failed"); }
       ta.remove();
     }
 
-    function formatInput(val) {
-      if (!isFinite(val)) return "0";
-      return parseFloat(val.toFixed(4)).toString();
-    }
-
-    function formatCompact(val) {
-      if (!isFinite(val)) return "0";
-      return parseFloat(val.toFixed(2)).toLocaleString("en-US");
-    }
-
-    /* ============================================
-       THEME, TABS & RESET
-       ============================================ */
-    function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.getAttribute("data-theme") === "dark";
-      html.setAttribute("data-theme", isDark ? "light" : "dark");
-      document.getElementById("themeIcon").textContent = isDark ? "🌙" : "☀️";
-      document.getElementById("themeLabel").textContent = isDark ? "Cosmic" : "Light";
-    }
-
-    function switchTab(tab, btn) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      if (btn) {
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
-      }
-
-      document.querySelectorAll(".tool-section").forEach((sec) => {
-        if (tab === "all" || sec.dataset.tool === tab) {
-          sec.classList.remove("hidden");
-        } else {
-          sec.classList.add("hidden");
-        }
-      });
-    }
-
-    function resetDefaults() {
-      state.dpi = 96;
-      state.unit = "inch";
-      state.width = 10;
-      state.height = 10;
-      state.lockRatio = false;
-      state.lockedAspect = 1;
-      state.syncRatio = true;
-
-      document.getElementById("dpi").value = 96;
-      document.getElementById("dpiSlider").value = 96;
-      document.getElementById("width").value = 10;
-      document.getElementById("height").value = 10;
-      document.getElementById("logoArtboardWidth").value = 1080;
-      document.getElementById("logoArtboardSlider").value = 1080;
-      document.getElementById("logoBoxWidth").value = 91;
-      document.getElementById("logoBoxSlider").value = 91;
-      document.getElementById("logoRequiredScale").value = 40;
-      document.getElementById("logoScaleSlider").value = 40;
-
-      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === "inch"));
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
-      updateLockButton();
-      updateRatioSyncButton();
-      convert();
-      calculateLogoSize();
-      showToast("All tools reset to defaults");
-    }
-
-    /* ============================================
-       HISTORY (localStorage)
-       ============================================ */
-    function loadHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function renderHistory() {
-      const list = loadHistory();
-      const container = document.getElementById("historyList");
-      document.getElementById("historyCount").textContent = list.length;
-
-      if (!list.length) {
-        container.innerHTML = `<div class="history-empty">Click "+ Save Current" to bookmark a canvas size for quick recall.</div>`;
-        return;
-      }
-
-      container.innerHTML = "";
-      list.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "history-chip";
-        btn.textContent = `${item.w}×${item.h} ${item.unit} @ ${item.dpi} DPI (${item.wPx}×${item.hPx} px)`;
-        btn.onclick = () => {
-          state.dpi = item.dpi;
-          state.unit = item.unit;
-          state.width = item.w;
-          state.height = item.h;
-          document.getElementById("dpi").value = item.dpi;
-          document.getElementById("dpiSlider").value = Math.min(600, Math.max(72, item.dpi));
-          document.getElementById("width").value = item.w;
-          document.getElementById("height").value = item.h;
-          document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === item.unit));
-          convert();
-          showToast("Restored from history");
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    function saveCurrentToHistory() {
-      const list = loadHistory();
-      const { widthPx, heightPx } = getPixels();
-      const entry = {
-        w: formatInput(state.width),
-        h: formatInput(state.height),
-        unit: state.unit,
-        dpi: state.dpi,
-        wPx: widthPx.toLocaleString(),
-        hPx: heightPx.toLocaleString()
-      };
-      list.unshift(entry);
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 8)));
-      renderHistory();
-      showToast("Saved to Recent History");
-    }
-
-    function clearHistory() {
-      localStorage.removeItem(HISTORY_KEY);
-      renderHistory();
-      showToast("History cleared");
-    }
-
-    function toggleHistory() {
-      const list = document.getElementById("historyList");
-      const isCollapsed = list.classList.toggle("collapsed");
-      document.getElementById("historyChevron").textContent = isCollapsed ? "▸" : "▾";
-    }
-
-    /* ============================================
-       TOOL 1: CONVERTER
-       ============================================ */
+    /* ==========================================================================
+       UNIT MATH HELPERS
+       ========================================================================== */
     function toInches(val, unit, dpi) {
-      if (unit === "feet") return val * 12;
-      if (unit === "pixel") return val / dpi;
-      if (unit === "cm") return val / 2.54;
-      if (unit === "mm") return val / 25.4;
-      return val;
+      switch (unit) {
+        case "feet": return val * 12;
+        case "pixel": return val / dpi;
+        case "cm": return val / 2.54;
+        case "mm": return val / 25.4;
+        case "pt": return val / 72;
+        default: return val;
+      }
     }
 
     function fromInches(inches, unit, dpi) {
-      if (unit === "feet") return inches / 12;
-      if (unit === "pixel") return inches * dpi;
-      if (unit === "cm") return inches * 2.54;
-      if (unit === "mm") return inches * 25.4;
-      return inches;
+      switch (unit) {
+        case "feet": return inches / 12;
+        case "pixel": return inches * dpi;
+        case "cm": return inches * 2.54;
+        case "mm": return inches * 25.4;
+        case "pt": return inches * 72;
+        default: return inches;
+      }
     }
 
-    function getPixels() {
+    function fmtIn(v) {
+      if (!isFinite(v)) return "0";
+      return parseFloat(v.toFixed(4)).toString();
+    }
+
+    function getCanvasMetrics() {
       const wIn = toInches(state.width, state.unit, state.dpi);
       const hIn = toInches(state.height, state.unit, state.dpi);
-      return {
-        wIn,
-        hIn,
-        widthPx: Math.round(wIn * state.dpi),
-        heightPx: Math.round(hIn * state.dpi)
-      };
+      const wPx = Math.round(wIn * state.dpi);
+      const hPx = Math.round(hIn * state.dpi);
+      const bleedPx = Math.round(state.bleedIn * state.dpi);
+      const fullWPx = wPx + 2 * bleedPx;
+      const fullHPx = hPx + 2 * bleedPx;
+      return { wIn, hIn, wPx, hPx, bleedPx, fullWPx, fullHPx };
     }
 
-    function syncDpiInput(val) {
-      const num = Math.max(1, parseFloat(val) || 96);
-      state.dpi = num;
-      document.getElementById("dpi").value = num;
-      document.getElementById("dpiSlider").value = Math.min(600, Math.max(72, num));
-      updateDpiUI();
-      convert();
-    }
-
+    /* ==========================================================================
+       CONVERTER CONTROLS
+       ========================================================================== */
     function setDpi(val) {
-      syncDpiInput(val);
-    }
-
-    function updateDpiUI() {
-      document.getElementById("liveDpiText").textContent = `${state.dpi} DPI`;
-      const hints = { 72: "Web / Legacy", 96: "CSS Standard", 150: "Draft Print", 300: "High-Res Print" };
-      document.getElementById("dpiHint").textContent = hints[state.dpi] || "Custom Resolution";
-      document.querySelectorAll("[data-dpi]").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.dpi) === state.dpi);
-      });
+      const d = Math.max(1, parseFloat(val) || 96);
+      state.dpi = d;
+      document.getElementById("dpiInput").value = d;
+      document.getElementById("dpiSlider").value = Math.min(600, Math.max(72, d));
+      document.getElementById("headerDpiBadge").textContent = `${d} DPI`;
+      const labels = { 72: "Web / Legacy", 96: "Screen Standard", 150: "Banner / Draft", 300: "Print Standard", 600: "Hi-Res Fine Art" };
+      document.getElementById("dpiQualityLabel").textContent = labels[d] || "Custom Resolution";
+      document.querySelectorAll("[data-dpi]").forEach((b) => b.classList.toggle("active", Number(b.dataset.dpi) === d));
+      updateAll();
     }
 
     function changeUnit(newUnit) {
@@ -1692,416 +1755,615 @@
       state.unit = newUnit;
       state.width = fromInches(wIn, newUnit, state.dpi);
       state.height = fromInches(hIn, newUnit, state.dpi);
-
-      document.getElementById("width").value = formatInput(state.width);
-      document.getElementById("height").value = formatInput(state.height);
-      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === newUnit));
-
-      const labels = { inch: "in", feet: "ft", pixel: "px", cm: "cm", mm: "mm" };
-      document.getElementById("unitLabelW").textContent = labels[newUnit];
-      document.getElementById("unitLabelH").textContent = labels[newUnit];
-
-      convert();
+      syncDimInputsToDom();
+      updateAll();
     }
 
-    function selectPreset(btn) {
-      const w = parseFloat(btn.dataset.width);
-      const h = parseFloat(btn.dataset.height);
-      const unit = btn.dataset.unit;
+    function syncDimInputsToDom() {
+      document.getElementById("widthInput").value = fmtIn(state.width);
+      document.getElementById("heightInput").value = fmtIn(state.height);
+      const maxS = state.unit === "pixel" ? 4000 : state.unit === "mm" ? 1000 : state.unit === "pt" ? 2000 : 100;
+      const wS = document.getElementById("widthSlider");
+      const hS = document.getElementById("heightSlider");
+      wS.max = maxS; hS.max = maxS;
+      wS.value = Math.min(maxS, Math.max(1, state.width));
+      hS.value = Math.min(maxS, Math.max(1, state.height));
 
-      state.unit = unit;
-      state.width = w;
-      state.height = h;
-      state.lockedAspect = h > 0 ? w / h : 1;
-
-      document.getElementById("width").value = formatInput(w);
-      document.getElementById("height").value = formatInput(h);
-      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === unit));
-      const labels = { inch: "in", feet: "ft", pixel: "px", cm: "cm", mm: "mm" };
-      document.getElementById("unitLabelW").textContent = labels[unit];
-      document.getElementById("unitLabelH").textContent = labels[unit];
-
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      convert();
+      const tags = { inch: "in", feet: "ft", pixel: "px", cm: "cm", mm: "mm", pt: "pt" };
+      document.getElementById("unitTagW").textContent = tags[state.unit];
+      document.getElementById("unitTagH").textContent = tags[state.unit];
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === state.unit));
     }
 
-    function onDimensionInput(axis) {
-      const wInput = document.getElementById("width");
-      const hInput = document.getElementById("height");
-      const newW = parseFloat(wInput.value) || 0;
-      const newH = parseFloat(hInput.value) || 0;
-
-      if (state.lockRatio && state.lockedAspect > 0) {
+    function onDimChange(axis) {
+      const w = parseFloat(document.getElementById("widthInput").value) || 0;
+      const h = parseFloat(document.getElementById("heightInput").value) || 0;
+      if (state.lockAspect && state.lockedRatio > 0) {
         if (axis === "width") {
-          state.width = newW;
-          state.height = newW / state.lockedAspect;
-          hInput.value = formatInput(state.height);
+          state.width = w;
+          state.height = w / state.lockedRatio;
         } else {
-          state.height = newH;
-          state.width = newH * state.lockedAspect;
-          wInput.value = formatInput(state.width);
+          state.height = h;
+          state.width = h * state.lockedRatio;
         }
       } else {
-        state.width = newW;
-        state.height = newH;
+        state.width = w;
+        state.height = h;
       }
-
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
-      convert();
+      syncDimInputsToDom();
+      updateAll();
     }
 
-    function stepDimension(axis, dir) {
+    function onDimSlider(axis, val) {
+      document.getElementById(axis === "width" ? "widthInput" : "heightInput").value = val;
+      onDimChange(axis);
+    }
+
+    function nudgeDim(axis, dir) {
       const step = state.unit === "pixel" ? 10 : state.unit === "mm" ? 10 : 1;
-      const input = document.getElementById(axis);
-      const next = Math.max(0, (parseFloat(input.value) || 0) + dir * step);
-      input.value = formatInput(next);
-      onDimensionInput(axis);
+      const cur = axis === "width" ? state.width : state.height;
+      const next = Math.max(0.1, cur + dir * step);
+      document.getElementById(axis === "width" ? "widthInput" : "heightInput").value = fmtIn(next);
+      onDimChange(axis);
     }
 
-    function toggleLockRatio() {
-      state.lockRatio = !state.lockRatio;
-      if (state.lockRatio && state.height > 0) {
-        state.lockedAspect = state.width / state.height;
+    function toggleAspectLock() {
+      state.lockAspect = !state.lockAspect;
+      if (state.lockAspect && state.height > 0) state.lockedRatio = state.width / state.height;
+      const btn = document.getElementById("lockBtn");
+      btn.classList.toggle("active", state.lockAspect);
+      btn.textContent = state.lockAspect ? "🔒" : "🔓";
+    }
+
+    function swapOrientation() {
+      [state.width, state.height] = [state.height, state.width];
+      if (state.height > 0) state.lockedRatio = state.width / state.height;
+      syncDimInputsToDom();
+      updateAll();
+    }
+
+    function setPresetCategory(cat, btn) {
+      state.presetCat = cat;
+      document.querySelectorAll("[data-pcat]").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderPresets();
+    }
+
+    function renderPresets() {
+      const grid = document.getElementById("presetGrid");
+      grid.innerHTML = "";
+      (PRESETS[state.presetCat] || []).forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "preset-btn";
+        b.innerHTML = `<strong>${p.name}</strong><span>${p.sub}</span>`;
+        b.onclick = () => applyPreset(p);
+        grid.appendChild(b);
+      });
+    }
+
+    function applyPreset(p) {
+      state.unit = p.unit;
+      state.width = p.w;
+      state.height = p.h;
+      if (p.h > 0) state.lockedRatio = p.w / p.h;
+      syncDimInputsToDom();
+      updateAll();
+      showToast(`Applied preset: ${p.name}`);
+    }
+
+    function setBleed(inches, btn) {
+      state.bleedIn = inches;
+      document.querySelectorAll("[data-bleed]").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("bleedReadout").textContent = inches === 0 ? "No Bleed" : `+${inches} in / side`;
+      if (inches > 0 && !state.overlays.bleed) {
+        state.overlays.bleed = true;
+        document.getElementById("ovBleedBtn").classList.add("active");
       }
-      updateLockButton();
+      updateAll();
     }
 
-    function updateLockButton() {
-      const btn = document.getElementById("lockRatioBtn");
-      btn.classList.toggle("active", state.lockRatio);
-      btn.textContent = state.lockRatio ? "🔒" : "🔓";
-      btn.setAttribute("aria-pressed", String(state.lockRatio));
+    function toggleSafeMargin() {
+      state.safeMargin = !state.safeMargin;
+      document.getElementById("safeMarginToggle").classList.toggle("active", state.safeMargin);
+      updateAll();
     }
 
-    function swapDimensions() {
-      const tmp = state.width;
-      state.width = state.height;
-      state.height = tmp;
-      if (state.height > 0) state.lockedAspect = state.width / state.height;
-      document.getElementById("width").value = formatInput(state.width);
-      document.getElementById("height").value = formatInput(state.height);
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
-      convert();
+    function toggleOverlay(key, btn) {
+      state.overlays[key] = !state.overlays[key];
+      btn.classList.toggle("active", state.overlays[key]);
+      renderBlueprintStage();
     }
 
-    function toggleGrid() {
-      state.showGrid = !state.showGrid;
-      document.getElementById("canvasStage").classList.toggle("show-grid", state.showGrid);
-      const btn = document.getElementById("gridToggleBtn");
-      btn.classList.toggle("active", state.showGrid);
-      btn.textContent = state.showGrid ? "Grid On" : "Grid Off";
+    /* ==========================================================================
+       DIRECT-MANIPULATION BLUEPRINT CANVAS (DRAG HANDLES + OVERLAYS + SCALE)
+       ========================================================================== */
+    function initBlueprintDrag() {
+      const box = document.getElementById("bpCanvasBox");
+      let dragging = null, startX = 0, startY = 0, startW = 0, startH = 0, boxW = 0, boxH = 0;
+
+      box.querySelectorAll(".drag-handle").forEach((h) => {
+        h.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          dragging = h.dataset.drag;
+          startX = e.clientX;
+          startY = e.clientY;
+          startW = state.width;
+          startH = state.height;
+          boxW = box.offsetWidth || 100;
+          boxH = box.offsetHeight || 100;
+          h.setPointerCapture(e.pointerId);
+        });
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const scaleW = startW / boxW;
+        const scaleH = startH / boxH;
+
+        if (dragging === "e" || dragging === "se") {
+          state.width = Math.max(0.5, startW + dx * scaleW);
+        }
+        if (dragging === "s" || dragging === "se") {
+          state.height = Math.max(0.5, startH + dy * scaleH);
+        }
+        if (state.lockAspect && state.lockedRatio > 0) {
+          if (dragging === "s") state.width = state.height * state.lockedRatio;
+          else state.height = state.width / state.lockedRatio;
+        }
+        syncDimInputsToDom();
+        updateAll();
+      });
+
+      window.addEventListener("pointerup", () => { dragging = null; });
     }
 
-    function copyCssSize() {
-      const { widthPx, heightPx } = getPixels();
-      copyText(`width: ${widthPx}px; height: ${heightPx}px;`, "CSS dimensions copied!");
-    }
+    function renderBlueprintStage() {
+      const { wIn, hIn, wPx, hPx } = getCanvasMetrics();
+      const ratio = hPx > 0 ? wPx / hPx : 1;
+      const maxW = 210, maxH = 200;
+      let bw = maxW, bh = maxW / ratio;
+      if (bh > maxH) { bh = maxH; bw = maxH * ratio; }
+      bw = Math.max(54, Math.round(bw));
+      bh = Math.max(54, Math.round(bh));
 
-    function convert() {
-      updateDpiUI();
-      const { wIn, hIn, widthPx, heightPx } = getPixels();
+      const box = document.getElementById("bpCanvasBox");
+      box.style.width = `${bw}px`;
+      box.style.height = `${bh}px`;
 
-      document.getElementById("finalResult").textContent =
-        `${widthPx.toLocaleString()} × ${heightPx.toLocaleString()}`;
-      document.getElementById("finalResultSub").textContent = `pixels @ ${state.dpi} DPI`;
+      document.getElementById("bpRulerTop").textContent = `${wPx.toLocaleString()} px`;
+      document.getElementById("bpRulerLeft").textContent = `${hPx.toLocaleString()} px`;
+      document.getElementById("bpBleedRing").style.display = (state.overlays.bleed || state.bleedIn > 0) ? "block" : "none";
+      document.getElementById("bpSafeRing").style.display = (state.overlays.bleed || state.safeMargin) ? "block" : "none";
 
-      // Multi-unit readouts
-      document.getElementById("readPx").textContent = `${widthPx.toLocaleString()} × ${heightPx.toLocaleString()}`;
-      document.getElementById("readIn").textContent = `${formatCompact(wIn)} × ${formatCompact(hIn)}`;
-      document.getElementById("readFt").textContent = `${formatCompact(wIn / 12)} × ${formatCompact(hIn / 12)}`;
-      document.getElementById("readCm").textContent = `${formatCompact(wIn * 2.54)} × ${formatCompact(hIn * 2.54)}`;
-      document.getElementById("readMm").textContent = `${formatCompact(wIn * 25.4)} × ${formatCompact(hIn * 25.4)}`;
-
-      // Orientation & Uncompressed RGB 8-bit file size (bytes = W * H * 3)
-      const orient = widthPx === heightPx ? "Square" : widthPx > heightPx ? "Landscape" : "Portrait";
-      const fileSizeMB = ((widthPx * heightPx * 3) / (1024 * 1024)).toFixed(2);
-      document.getElementById("orientationBadge").textContent = orient;
-      document.getElementById("fileSizeBadge").textContent = `~${fileSizeMB} MB RGB`;
-
-      // Scaled Visualizer Frame
-      const maxW = 240;
-      const maxH = 180;
-      const ratio = heightPx > 0 ? widthPx / heightPx : 1;
-      let fw = maxW;
-      let fh = maxW / ratio;
-      if (fh > maxH) {
-        fh = maxH;
-        fw = maxH * ratio;
+      // SVG Overlays
+      let svgHtml = "";
+      if (state.overlays.thirds) {
+        svgHtml += `
+          <line x1="33.33" y1="0" x2="33.33" y2="100" stroke="rgba(255,255,255,0.28)" stroke-width="0.6" stroke-dasharray="2 2"/>
+          <line x1="66.66" y1="0" x2="66.66" y2="100" stroke="rgba(255,255,255,0.28)" stroke-width="0.6" stroke-dasharray="2 2"/>
+          <line x1="0" y1="33.33" x2="100" y2="33.33" stroke="rgba(255,255,255,0.28)" stroke-width="0.6" stroke-dasharray="2 2"/>
+          <line x1="0" y1="66.66" x2="100" y2="66.66" stroke="rgba(255,255,255,0.28)" stroke-width="0.6" stroke-dasharray="2 2"/>
+        `;
       }
-      fw = Math.max(44, Math.round(fw));
-      fh = Math.max(44, Math.round(fh));
-      const frame = document.getElementById("previewFrame");
-      frame.style.width = `${fw}px`;
-      frame.style.height = `${fh}px`;
-      document.getElementById("rulerTop").textContent = `${widthPx.toLocaleString()} px`;
-      document.getElementById("rulerLeft").textContent = `${heightPx.toLocaleString()} px`;
-
-      if (state.syncRatio) {
-        document.getElementById("ratioValue1").value = state.width > 0 ? formatInput(state.width) : "";
-        document.getElementById("ratioValue2").value = state.height > 0 ? formatInput(state.height) : "";
+      if (state.overlays.cross) {
+        svgHtml += `
+          <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(56,189,248,0.65)" stroke-width="0.7"/>
+          <line x1="0" y1="50" x2="100" y2="50" stroke="rgba(56,189,248,0.65)" stroke-width="0.7"/>
+          <circle cx="50" cy="50" r="4" fill="none" stroke="rgba(56,189,248,0.8)" stroke-width="0.8"/>
+        `;
       }
+      if (state.overlays.golden) {
+        svgHtml += `<path d="M 0 100 A 100 100 0 0 1 100 0 A 61.8 61.8 0 0 1 38.2 61.8 A 38.2 38.2 0 0 1 76.4 23.6" fill="none" stroke="rgba(252,211,77,0.75)" stroke-width="1.1"/>`;
+      }
+      document.getElementById("bpOverlaySvg").innerHTML = svgHtml;
 
-      calculateRatio();
-      renderReferenceTable();
+      // Real-World Scale Silhouette
+      const refBox = document.getElementById("scaleRefBox");
+      refBox.classList.toggle("visible", state.overlays.scale);
+      if (state.overlays.scale) {
+        const maxDimIn = Math.max(wIn, hIn);
+        const refSvg = document.getElementById("scaleRefSvg");
+        const refLbl = document.getElementById("scaleRefLabel");
+        if (maxDimIn <= 5) {
+          refLbl.textContent = "Credit Card (3.37\")";
+          refSvg.innerHTML = `<rect x="7" y="40" width="40" height="25" rx="3" fill="rgba(162,174,255,0.22)" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="46" width="8" height="6" rx="1" fill="currentColor"/>`;
+        } else if (maxDimIn <= 10) {
+          refLbl.textContent = "Phone (6\")";
+          refSvg.innerHTML = `<rect x="15" y="18" width="24" height="50" rx="4" fill="rgba(162,174,255,0.22)" stroke="currentColor" stroke-width="1.5"/><circle cx="27" cy="63" r="2" fill="currentColor"/>`;
+        } else if (maxDimIn <= 24) {
+          refLbl.textContent = "A4 Sheet (11.7\")";
+          refSvg.innerHTML = `<rect x="10" y="14" width="34" height="50" rx="2" fill="rgba(162,174,255,0.22)" stroke="currentColor" stroke-width="1.5"/><line x1="16" y1="26" x2="38" y2="26" stroke="currentColor" stroke-width="1.2"/><line x1="16" y1="34" x2="34" y2="34" stroke="currentColor" stroke-width="1.2"/>`;
+        } else {
+          refLbl.textContent = "Human (5'8\")";
+          refSvg.innerHTML = `<circle cx="27" cy="14" r="6" fill="currentColor"/><path d="M18 26 Q27 22 36 26 L34 52 L31 82 L27 82 L27 56 L23 82 L19 82 L20 52 Z" fill="currentColor" opacity="0.8"/>`;
+        }
+      }
     }
 
-    /* ============================================
-       TOOL 2: ASPECT RATIO
-       ============================================ */
-    function toggleRatioSync() {
-      state.syncRatio = !state.syncRatio;
-      updateRatioSyncButton();
-      if (state.syncRatio) {
-        document.getElementById("ratioValue1").value = formatInput(state.width);
-        document.getElementById("ratioValue2").value = formatInput(state.height);
+    function copyCss() {
+      const { wPx, hPx } = getCanvasMetrics();
+      copyText(`width: ${wPx}px; height: ${hPx}px;`, "CSS dimensions copied!");
+    }
+
+    function exportBlueprint(format) {
+      const { wPx, hPx, bleedPx, fullWPx, fullHPx } = getCanvasMetrics();
+      const safeW = Math.min(4096, Math.max(100, fullWPx));
+      const safeH = Math.min(4096, Math.max(100, fullHPx));
+
+      if (format === "svg") {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${fullWPx}" height="${fullHPx}" viewBox="0 0 ${fullWPx} ${fullHPx}">
+          <rect width="100%" height="100%" fill="#0b1528"/>
+          <rect x="${bleedPx}" y="${bleedPx}" width="${wPx}" height="${hPx}" fill="none" stroke="#38bdf8" stroke-width="2"/>
+          ${bleedPx > 0 ? `<rect x="1" y="1" width="${fullWPx - 2}" height="${fullHPx - 2}" fill="none" stroke="#f43f5e" stroke-dasharray="10 6" stroke-width="2"/>` : ""}
+          <text x="50%" y="50%" fill="#e2e8f0" font-family="monospace" font-size="${Math.max(18, Math.round(Math.min(wPx, hPx) * 0.04))}" text-anchor="middle">${wPx} x ${hPx} px @ ${state.dpi} DPI</text>
+        </svg>`;
+        const blob = new Blob([svg], { type: "image/svg+xml" });
+        triggerDownload(blob, `blueprint_${wPx}x${hPx}_${state.dpi}dpi.svg`);
+        showToast("Exported SVG Blueprint!");
       } else {
-        document.getElementById("ratioValue1").value = 1920;
-        document.getElementById("ratioValue2").value = 1080;
+        const c = document.createElement("canvas");
+        c.width = safeW;
+        c.height = safeH;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#0b1528";
+        ctx.fillRect(0, 0, safeW, safeH);
+        const sx = safeW / fullWPx;
+        const sy = safeH / fullHPx;
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(bleedPx * sx, bleedPx * sy, wPx * sx, hPx * sy);
+        if (bleedPx > 0) {
+          ctx.strokeStyle = "#f43f5e";
+          ctx.setLineDash([10, 6]);
+          ctx.strokeRect(2, 2, safeW - 4, safeH - 4);
+        }
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = `bold ${Math.max(18, Math.round(Math.min(safeW, safeH) * 0.045))}px monospace`;
+        ctx.textAlign = "center";
+        ctx.fillText(`${wPx} × ${hPx} px @ ${state.dpi} DPI`, safeW / 2, safeH / 2);
+        c.toBlob((blob) => {
+          triggerDownload(blob, `blueprint_${wPx}x${hPx}_${state.dpi}dpi.png`);
+          showToast("Exported PNG Blueprint!");
+        });
       }
-      calculateRatio();
     }
 
-    function updateRatioSyncButton() {
-      const btn = document.getElementById("syncRatioBtn");
-      btn.classList.toggle("active", state.syncRatio);
-      btn.textContent = state.syncRatio ? "🔗 Synced with Converter" : "🔓 Independent Ratio";
+    function triggerDownload(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }
 
-    function toggleExtraRatios() {
-      state.includeExtraRatios = !state.includeExtraRatios;
-      const btn = document.getElementById("extraRatiosBtn");
-      btn.classList.toggle("active", state.includeExtraRatios);
-      btn.textContent = state.includeExtraRatios ? "✓ Including 4:3, 3:2, 21:9" : "+ Include 4:3, 3:2, 21:9";
-      calculateRatio();
+    /* ==========================================================================
+       ASPECT RATIO LAB & CROP SIMULATOR
+       ========================================================================== */
+    function toggleRatioSync() {
+      state.ratioSync = !state.ratioSync;
+      const btn = document.getElementById("ratioSyncBtn");
+      btn.classList.toggle("active", state.ratioSync);
+      btn.textContent = state.ratioSync ? "🔗 Synced with Converter" : "🔓 Independent Ratio";
+      updateRatioLab();
     }
 
-    function onManualRatioInput() {
-      if (state.syncRatio) {
-        state.syncRatio = false;
-        updateRatioSyncButton();
+    function setRatioFitMode(mode) {
+      state.ratioFitMode = mode;
+      document.getElementById("ratioModeCover").classList.toggle("active", mode === "cover");
+      document.getElementById("ratioModeContain").classList.toggle("active", mode === "contain");
+      updateRatioLab();
+    }
+
+    function onManualRatio() {
+      if (state.ratioSync) {
+        state.ratioSync = false;
+        const btn = document.getElementById("ratioSyncBtn");
+        btn.classList.remove("active");
+        btn.textContent = "🔓 Independent Ratio";
       }
-      calculateRatio();
+      updateRatioLab();
     }
 
     function gcd(a, b) {
       const p = 1000000;
       a = Math.round(a * p);
       b = Math.round(b * p);
-      while (b !== 0) {
-        const t = b;
-        b = a % b;
-        a = t;
-      }
+      while (b !== 0) { const t = b; b = a % b; a = t; }
       return a || 1;
     }
 
-    function calculateRatio() {
-      const v1 = parseFloat(document.getElementById("ratioValue1").value);
-      const v2 = parseFloat(document.getElementById("ratioValue2").value);
-      const ratioEl = document.getElementById("ratioResult");
-      const decEl = document.getElementById("ratioDecimal");
-      const closeEl = document.getElementById("closestRatioResult");
-      const detailEl = document.getElementById("closestRatioDetail");
-
+    function updateRatioLab() {
+      if (state.ratioSync) {
+        document.getElementById("ratioVal1").value = fmtIn(state.width);
+        document.getElementById("ratioVal2").value = fmtIn(state.height);
+      }
+      const v1 = parseFloat(document.getElementById("ratioVal1").value);
+      const v2 = parseFloat(document.getElementById("ratioVal2").value);
       if (!isFinite(v1) || !isFinite(v2) || v1 <= 0 || v2 <= 0) {
-        ratioEl.textContent = "—";
-        decEl.textContent = "—";
-        closeEl.textContent = "—";
-        detailEl.textContent = "Enter two positive values";
+        document.getElementById("ratioSimplified").textContent = "—";
         return;
       }
 
       const p = 1000000;
-      const div = gcd(v1, v2);
-      const r1 = Math.round(v1 * p) / div;
-      const r2 = Math.round(v2 * p) / div;
-      const simpText = `${r1.toLocaleString()} : ${r2.toLocaleString()}`;
-      ratioEl.textContent = simpText;
-      document.getElementById("frameCenterLabel").textContent = simpText;
-
+      const d = gcd(v1, v2);
+      const r1 = Math.round(v1 * p) / d;
+      const r2 = Math.round(v2 * p) / d;
+      const simp = `${r1.toLocaleString()} : ${r2.toLocaleString()}`;
       const dec = v1 / v2;
-      decEl.textContent = dec.toFixed(4);
-      document.getElementById("ratioOrientationBadge").textContent =
-        v1 === v2 ? "Square" : v1 > v2 ? "Landscape" : "Portrait";
 
-      const standards = [
-        { name: "16 : 9", w: 16, h: 9, value: 16 / 9 },
-        { name: "9 : 16", w: 9, h: 16, value: 9 / 16 },
-        { name: "1 : 1", w: 1, h: 1, value: 1 },
-        { name: "4 : 5", w: 4, h: 5, value: 4 / 5 }
-      ];
-      if (state.includeExtraRatios) {
-        standards.push(
-          { name: "4 : 3", w: 4, h: 3, value: 4 / 3 },
-          { name: "3 : 2", w: 3, h: 2, value: 3 / 2 },
-          { name: "21 : 9", w: 21, h: 9, value: 21 / 9 }
-        );
-      }
+      document.getElementById("ratioSimplified").textContent = simp;
+      document.getElementById("ratioDecimal").textContent = `${dec.toFixed(4)} : 1`;
+      document.getElementById("bpCenterTag").innerHTML = `${simp}<br/>Drag edges`;
 
-      let closest = standards[0];
-      let minDiff = Math.abs(dec - closest.value);
-      for (const s of standards) {
-        const d = Math.abs(dec - s.value);
-        if (d < minDiff) {
-          minDiff = d;
-          closest = s;
-        }
-      }
-      state.currentStandardClosest = closest;
-      closeEl.textContent = closest.name;
-      detailEl.textContent = `Your ratio: ${dec.toFixed(4)} — Closest match from ${standards.map((s) => s.name.replace(/ /g, "")).join(", ")}`;
+      // Closest from 16:9, 9:16, 1:1, 4:5
+      let closest = TARGET_RATIOS[0], minDiff = Math.abs(dec - closest.val);
+      TARGET_RATIOS.forEach((t) => {
+        const diff = Math.abs(dec - t.val);
+        if (diff < minDiff) { minDiff = diff; closest = t; }
+      });
+      document.getElementById("ratioClosest").textContent = closest.name;
 
-      // Render Standard Chips
-      const chipWrap = document.getElementById("standardRatioChips");
-      chipWrap.innerHTML = "";
-      standards.forEach((s) => {
+      // Extended closest
+      let ext = EXTENDED_RATIOS[0], extDiff = Math.abs(dec - ext.val);
+      EXTENDED_RATIOS.forEach((t) => {
+        const diff = Math.abs(dec - t.val);
+        if (diff < extDiff) { extDiff = diff; ext = t; }
+      });
+      document.getElementById("extendedMatchLine").textContent = `Extended closest match: ${ext.name}`;
+
+      // Target Pills
+      const pills = document.getElementById("targetRatioPills");
+      pills.innerHTML = "";
+      TARGET_RATIOS.forEach((t, idx) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "chip-btn" + (s.name === closest.name ? " active" : "");
-        b.textContent = s.name;
-        b.onclick = () => {
-          state.currentStandardClosest = s;
-          snapToRatio("height");
-        };
-        chipWrap.appendChild(b);
+        b.className = "pill-btn" + (idx === state.ratioTargetIdx ? " active" : "");
+        b.textContent = t.name;
+        b.onclick = () => { state.ratioTargetIdx = idx; updateRatioLab(); };
+        pills.appendChild(b);
       });
 
-      // Draw Overlay SVG
-      const svg = document.getElementById("ratioOverlaySvg");
-      const fitBox = (r, maxW, maxH) => {
-        let bw = maxW;
-        let bh = maxW / r;
-        if (bh > maxH) {
-          bh = maxH;
-          bw = maxH * r;
-        }
-        return { x: (320 - bw) / 2, y: (180 - bh) / 2, w: bw, h: bh };
+      // Crop Loss & Letterbox Calculation
+      const target = TARGET_RATIOS[state.ratioTargetIdx];
+      const tr = target.val;
+      const cropLoss = state.ratioFitMode === "cover"
+        ? (1 - Math.min(dec / tr, tr / dec)) * 100
+        : (1 - Math.min(dec / tr, tr / dec)) * 100;
+      document.getElementById("cropMetricBadge").textContent =
+        state.ratioFitMode === "cover"
+          ? `Crop Loss: ${cropLoss.toFixed(1)}%`
+          : `Letterbox Space: ${cropLoss.toFixed(1)}%`;
+
+      // SVG Visual Comparator
+      const svg = document.getElementById("ratioComparatorSvg");
+      const fit = (r, mw, mh) => {
+        let w = mw, h = mw / r;
+        if (h > mh) { h = mh; w = mh * r; }
+        return { x: (360 - w) / 2, y: (220 - h) / 2, w, h };
       };
-      const userBox = fitBox(dec, 240, 140);
-      const stdBox = fitBox(closest.value, 240, 140);
-      svg.innerHTML = `
-        <rect x="${userBox.x}" y="${userBox.y}" width="${userBox.w}" height="${userBox.h}" rx="4"
-              fill="rgba(139,117,255,0.22)" stroke="#8b75ff" stroke-width="2.5"/>
-        <rect x="${stdBox.x}" y="${stdBox.y}" width="${stdBox.w}" height="${stdBox.h}" rx="4"
-              fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
-      `;
-    }
-
-    function snapToRatio(target) {
-      const std = state.currentStandardClosest;
-      if (!std) return;
-      if (target === "width") {
-        state.width = state.height * std.value;
-        document.getElementById("width").value = formatInput(state.width);
+      const tBox = fit(tr, 250, 170);
+      let uW, uH;
+      if (state.ratioFitMode === "cover") {
+        if (dec > tr) { uH = tBox.h; uW = uH * dec; }
+        else { uW = tBox.w; uH = uW / dec; }
       } else {
-        state.height = state.width / std.value;
-        document.getElementById("height").value = formatInput(state.height);
+        if (dec > tr) { uW = tBox.w; uH = uW / dec; }
+        else { uH = tBox.h; uW = uH * dec; }
       }
-      convert();
-      showToast(`Snapped ${target} to ${std.name}`);
+      const uX = (360 - uW) / 2;
+      const uY = (220 - uH) / 2;
+
+      svg.innerHTML = `
+        <rect x="${uX}" y="${uY}" width="${uW}" height="${uH}" rx="4" fill="rgba(139,117,255,0.24)" stroke="#8b75ff" stroke-width="2.5"/>
+        <rect x="${tBox.x}" y="${tBox.y}" width="${tBox.w}" height="${tBox.h}" rx="4" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 4"/>
+        <text x="180" y="208" text-anchor="middle" fill="#aab3d1" font-size="11" font-family="monospace">Target: ${target.name} (${state.ratioFitMode.toUpperCase()})</text>
+      `;
+
+      // Update solver height
+      const sw = parseFloat(document.getElementById("solveW").value) || 1920;
+      document.getElementById("solveH").value = Math.round(sw / dec);
     }
 
-    /* ============================================
-       TOOL 3: LOGO + BOUNDING BOX CALCULATOR
-       ============================================ */
-    function syncLogoInput(which, val) {
+    function solveDimension(from) {
+      const v1 = parseFloat(document.getElementById("ratioVal1").value) || 1;
+      const v2 = parseFloat(document.getElementById("ratioVal2").value) || 1;
+      const r = v1 / v2;
+      if (from === "w") {
+        const sw = parseFloat(document.getElementById("solveW").value) || 0;
+        document.getElementById("solveH").value = Math.round(sw / r);
+      } else {
+        const sh = parseFloat(document.getElementById("solveH").value) || 0;
+        document.getElementById("solveW").value = Math.round(sh * r);
+      }
+    }
+
+    /* ==========================================================================
+       LOGO + BOUNDING BOX ARTBOARD SIMULATOR (WITH DRAG HANDLES & UPLOAD)
+       ========================================================================== */
+    function syncArtboardFromConverter() {
+      const { wPx } = getCanvasMetrics();
+      syncLogoField("artboard", Math.max(100, wPx));
+      showToast(`Artboard width synced to ${wPx} px`);
+    }
+
+    function syncLogoField(field, val) {
       const n = parseFloat(val) || 0;
-      if (which === "artboard") {
-        document.getElementById("logoArtboardWidth").value = n;
-        document.getElementById("logoArtboardSlider").value = Math.min(4000, Math.max(320, n));
-      } else if (which === "box") {
-        document.getElementById("logoBoxWidth").value = n;
-        document.getElementById("logoBoxSlider").value = Math.min(800, Math.max(0, n));
-      } else if (which === "scale") {
-        document.getElementById("logoRequiredScale").value = n;
-        document.getElementById("logoScaleSlider").value = Math.min(100, Math.max(5, n));
+      if (field === "artboard") {
+        document.getElementById("logoArtboardInput").value = n;
+        document.getElementById("logoArtboardRange").value = Math.min(4000, Math.max(320, n));
+      } else if (field === "box") {
+        document.getElementById("logoBoxInput").value = n;
+        document.getElementById("logoBoxRange").value = Math.min(600, Math.max(0, n));
+      } else if (field === "percent") {
+        document.getElementById("logoPercentInput").value = n;
+        document.getElementById("logoPercentRange").value = Math.min(100, Math.max(5, n));
       }
-      calculateLogoSize();
+      updateLogoSimulator();
     }
 
-    function calculateLogoSize() {
-      const artboard = parseFloat(document.getElementById("logoArtboardWidth").value);
-      const box = parseFloat(document.getElementById("logoBoxWidth").value);
-      const desired = parseFloat(document.getElementById("logoRequiredScale").value);
+    function setLogoStyle(style, btn) {
+      state.logoStyle = style;
+      state.customLogoDataUrl = null;
+      document.querySelectorAll("[data-lstyle]").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      updateLogoSimulator();
+    }
 
-      document.getElementById("logoArtboardReadout").textContent = `${isFinite(artboard) ? artboard : 0} px`;
-      document.getElementById("logoBoxReadout").textContent = `${isFinite(box) ? box : 0} px`;
-      document.getElementById("logoScaleReadout").textContent = `${isFinite(desired) ? desired : 0} %`;
+    function handleLogoUpload(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        state.customLogoDataUrl = e.target.result;
+        document.querySelectorAll("[data-lstyle]").forEach((b) => b.classList.remove("active"));
+        updateLogoSimulator();
+        showToast(`Loaded custom logo: ${file.name}`);
+      };
+      reader.readAsDataURL(file);
+    }
 
-      const out = document.getElementById("logoAdjustedScale");
-      const warn = document.getElementById("logoWarning");
+    function updateLogoSimulator() {
+      const artboard = parseFloat(document.getElementById("logoArtboardInput").value);
+      const box = parseFloat(document.getElementById("logoBoxInput").value);
+      const pct = parseFloat(document.getElementById("logoPercentInput").value);
+
+      document.getElementById("logoArtboardTag").textContent = `${isFinite(artboard) ? artboard : 0} px`;
+      document.getElementById("logoBoxTag").textContent = `${isFinite(box) ? box : 0} px`;
+      document.getElementById("logoPercentTag").textContent = `${isFinite(pct) ? pct : 0} %`;
+
+      const out = document.getElementById("logoAdjustedOut");
+      const err = document.getElementById("logoErrorBanner");
       const svg = document.getElementById("logoArtboardSvg");
 
-      if (![artboard, box, desired].every(Number.isFinite) || artboard <= 0 || box < 0 || desired < 0) {
+      if (![artboard, box, pct].every(Number.isFinite) || artboard <= 0 || box < 0 || pct < 0) {
         out.textContent = "—";
-        warn.classList.remove("visible");
+        err.classList.remove("visible");
         return;
       }
 
       const available = artboard - 2 * box;
-      const totalMargins = 2 * box;
-      const targetLogoW = (artboard * desired) / 100;
-      const remainingPerSide = (available - targetLogoW) / 2;
+      const targetW = (artboard * pct) / 100;
+      const totalMargin = 2 * box;
+      const freePerSide = (available - targetW) / 2;
 
-      document.getElementById("statTargetWidth").textContent = `${targetLogoW.toFixed(1)} px`;
-      document.getElementById("statSafeWidth").textContent = `${Math.max(0, available).toFixed(1)} px`;
-      document.getElementById("statTotalMargins").textContent = `${totalMargins.toFixed(1)} px`;
-      document.getElementById("statRemainingSide").textContent = available > 0 ? `${remainingPerSide.toFixed(1)} px` : "0.0 px";
+      document.getElementById("logoStatTarget").textContent = `${targetW.toFixed(1)} px`;
+      document.getElementById("logoStatUsable").textContent = `${Math.max(0, available).toFixed(1)} px`;
+      document.getElementById("logoStatMargin").textContent = `${totalMargin.toFixed(1)} px`;
+      document.getElementById("logoStatFree").textContent = available > 0 ? `${freePerSide.toFixed(1)} px` : "0.0 px";
 
       if (available <= 0) {
         out.textContent = "Invalid";
-        warn.classList.add("visible");
-        svg.innerHTML = `<rect x="20" y="45" width="560" height="90" rx="8" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-width="2"/>
-                         <text x="300" y="96" text-anchor="middle" fill="#fca5a5" font-size="15" font-weight="700" font-family="monospace">2 × Box (${totalMargins}px) ≥ Artboard (${artboard}px)</text>`;
+        err.classList.add("visible");
+        svg.innerHTML = `<rect x="20" y="50" width="560" height="110" rx="10" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-width="2"/>
+                         <text x="300" y="110" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="700" font-family="monospace">2 × Box (${totalMargin}px) ≥ Artboard (${artboard}px)</text>`;
         return;
       }
 
-      warn.classList.remove("visible");
-      const adjusted = (targetLogoW * 100) / available;
+      err.classList.remove("visible");
+      const adjusted = (targetW * 100) / available;
       out.textContent = `${adjusted.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
 
-      // Draw Interactive SVG Artboard
-      const W = 560;
-      const X = 20;
-      const Y = 48;
-      const H = 82;
-      const boxPx = Math.min(W / 2, (box / artboard) * W);
-      const safeW = W - 2 * boxPx;
-      const logoDrawW = Math.min(W, (targetLogoW / artboard) * W);
+      // Interactive SVG Artboard
+      const X = 20, Y = 46, W = 560, H = 120;
+      const boxPx = Math.min(W / 2 - 4, (box / artboard) * W);
+      const logoDrawW = Math.min(W, Math.max(24, (targetW / artboard) * W));
       const logoX = X + (W - logoDrawW) / 2;
+
+      let logoGraphic = "";
+      if (state.customLogoDataUrl) {
+        logoGraphic = `<image href="${state.customLogoDataUrl}" x="${logoX + 4}" y="${Y + 18}" width="${Math.max(10, logoDrawW - 8)}" height="${H - 36}" preserveAspectRatio="xMidYMid meet"/>`;
+      } else if (state.logoStyle === "wordmark") {
+        logoGraphic = `<text x="300" y="${Y + H / 2 + 6}" text-anchor="middle" fill="#e0f2fe" font-size="18" font-weight="800" letter-spacing="4" font-family="sans-serif">STUDIO PRO</text>`;
+      } else if (state.logoStyle === "monogram") {
+        logoGraphic = `<circle cx="300" cy="${Y + H / 2}" r="22" fill="none" stroke="#38bdf8" stroke-width="2.5"/><text x="300" y="${Y + H / 2 + 6}" text-anchor="middle" fill="#e0f2fe" font-size="16" font-weight="800" font-family="monospace">PP</text>`;
+      } else {
+        logoGraphic = `<polygon points="300,${Y + 30} 326,${Y + 60} 300,${Y + 90} 274,${Y + 60}" fill="rgba(56,189,248,0.45)" stroke="#38bdf8" stroke-width="2"/>`;
+      }
 
       svg.innerHTML = `
         <defs>
-          <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(167,139,250,0.45)" stroke-width="2" />
+          <pattern id="boxHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(167,139,250,0.45)" stroke-width="2"/>
           </pattern>
         </defs>
-        <text x="300" y="26" text-anchor="middle" fill="#aab3d1" font-size="12" font-family="monospace">Artboard: ${artboard} px</text>
-        <rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(159,151,255,0.45)" stroke-width="1.5"/>
-        <rect x="${X}" y="${Y}" width="${boxPx}" height="${H}" rx="6" fill="url(#hatch)" stroke="#8b75ff" stroke-width="1"/>
-        <rect x="${X + W - boxPx}" y="${Y}" width="${boxPx}" height="${H}" rx="6" fill="url(#hatch)" stroke="#8b75ff" stroke-width="1"/>
-        <rect x="${logoX}" y="${Y + 14}" width="${logoDrawW}" height="${H - 28}" rx="6" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
-        <text x="${logoX + logoDrawW / 2}" y="${Y + H / 2 + 4}" text-anchor="middle" fill="#f4f6ff" font-size="12" font-weight="700" font-family="monospace">LOGO (${targetLogoW.toFixed(0)}px)</text>
-        <text x="300" y="156" text-anchor="middle" fill="#aab3d1" font-size="11.5" font-family="monospace">Safe Width: ${available.toFixed(0)} px • Left/Right Boxes: ${box} px each</text>
+        <text x="300" y="26" text-anchor="middle" fill="#aab3d1" font-size="12" font-family="monospace">Artboard: ${artboard} px • Drag purple box lines or cyan logo edge</text>
+        <rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(162,152,255,0.45)" stroke-width="1.5"/>
+        <rect x="${X}" y="${Y}" width="${boxPx}" height="${H}" rx="4" fill="url(#boxHatch)" stroke="#8b75ff" stroke-width="1.5"/>
+        <rect x="${X + W - boxPx}" y="${Y}" width="${boxPx}" height="${H}" rx="4" fill="url(#boxHatch)" stroke="#8b75ff" stroke-width="1.5"/>
+        <rect x="${logoX}" y="${Y + 14}" width="${logoDrawW}" height="${H - 28}" rx="6" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2"/>
+        ${logoGraphic}
+        <!-- Draggable Handles -->
+        <rect data-ldrag="leftBox" x="${X + boxPx - 5}" y="${Y + 34}" width="10" height="52" rx="5" fill="#8b75ff" stroke="#fff" stroke-width="1.5" style="cursor:ew-resize;"/>
+        <rect data-ldrag="rightBox" x="${X + W - boxPx - 5}" y="${Y + 34}" width="10" height="52" rx="5" fill="#8b75ff" stroke="#fff" stroke-width="1.5" style="cursor:ew-resize;"/>
+        <circle data-ldrag="logoEdge" cx="${logoX + logoDrawW}" cy="${Y + H / 2}" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2" style="cursor:ew-resize;"/>
+        <text x="300" y="196" text-anchor="middle" fill="#aab3d1" font-size="11.5" font-family="monospace">Box: ${box}px × 2 • Safe: ${available.toFixed(0)}px • Logo: ${targetW.toFixed(0)}px (${adjusted.toFixed(2)}% of safe)</text>
       `;
     }
 
-    function copyLogoSpecs() {
-      const pct = document.getElementById("logoAdjustedScale").textContent;
-      const artboard = document.getElementById("logoArtboardWidth").value;
-      const box = document.getElementById("logoBoxWidth").value;
-      const desired = document.getElementById("logoRequiredScale").value;
-      copyText(`Artboard: ${artboard}px | Side Box: ${box}px | Target: ${desired}% | Apply Logo Scale: ${pct}`, "Logo specs copied!");
+    function initLogoArtboardDrag() {
+      const svg = document.getElementById("logoArtboardSvg");
+      let activeDrag = null;
+
+      svg.addEventListener("pointerdown", (e) => {
+        const handle = e.target.closest("[data-ldrag]");
+        if (!handle) return;
+        e.preventDefault();
+        activeDrag = handle.dataset.ldrag;
+        svg.setPointerCapture(e.pointerId);
+      });
+
+      svg.addEventListener("pointermove", (e) => {
+        if (!activeDrag) return;
+        const rect = svg.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * 600;
+        const artboard = parseFloat(document.getElementById("logoArtboardInput").value) || 1080;
+        const X = 20, W = 560;
+
+        if (activeDrag === "leftBox") {
+          const px = Math.max(0, Math.min(W / 2 - 10, svgX - X));
+          syncLogoField("box", Math.round((px / W) * artboard));
+        } else if (activeDrag === "rightBox") {
+          const px = Math.max(0, Math.min(W / 2 - 10, X + W - svgX));
+          syncLogoField("box", Math.round((px / W) * artboard));
+        } else if (activeDrag === "logoEdge") {
+          const halfW = Math.max(12, Math.min(W / 2, Math.abs(svgX - 300)));
+          const pct = ((halfW * 2) / W) * 100;
+          syncLogoField("percent", parseFloat(pct.toFixed(1)));
+        }
+      });
+
+      svg.addEventListener("pointerup", () => { activeDrag = null; });
+
+      // Drag & Drop Logo Upload
+      const uz = document.getElementById("logoUploadZone");
+      uz.addEventListener("dragover", (e) => { e.preventDefault(); uz.classList.add("dragover"); });
+      uz.addEventListener("dragleave", () => uz.classList.remove("dragover"));
+      uz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uz.classList.remove("dragover");
+        if (e.dataTransfer.files[0]) handleLogoUpload(e.dataTransfer.files[0]);
+      });
     }
 
-    /* ============================================
-       TOOL 4: QUICK REFERENCE & LIVE FORMULAS
-       ============================================ */
-    function renderReferenceTable() {
-      const dpi = state.dpi;
-      document.getElementById("refTableTitle").textContent = `Quick Reference at ${dpi} DPI`;
-      const rows = [
+    function copyLogoSummary() {
+      const a = document.getElementById("logoArtboardInput").value;
+      const b = document.getElementById("logoBoxInput").value;
+      const p = document.getElementById("logoPercentInput").value;
+      const adj = document.getElementById("logoAdjustedOut").textContent;
+      copyText(`Artboard: ${a}px | Side Box: ${b}px each | Desired: ${p}% | Apply Logo Scale: ${adj}`, "Spec summary copied!");
+    }
+
+    /* ==========================================================================
+       REFERENCE TABLE, MULTI-UNIT MATRIX & FORMULA EXPLORER
+       ========================================================================== */
+    function updateReferenceAndMatrix() {
+      const { wIn, hIn, wPx, hPx } = getCanvasMetrics();
+      document.getElementById("refHeading").textContent = `Quick Reference at ${state.dpi} DPI & Batch Unit Matrix`;
+
+      const refRows = [
         { label: "1 inch", val: 1, unit: "inch" },
         { label: "2 inches", val: 2, unit: "inch" },
         { label: "5 inches", val: 5, unit: "inch" },
@@ -2109,42 +2371,208 @@
         { label: "1 foot", val: 1, unit: "feet" },
         { label: "2 feet", val: 2, unit: "feet" }
       ];
-
-      const tbody = document.getElementById("refTableBody");
+      const tbody = document.getElementById("quickRefBody");
       tbody.innerHTML = "";
-      rows.forEach((r) => {
-        const px = Math.round((r.unit === "feet" ? r.val * 12 : r.val) * dpi);
+      refRows.forEach((r) => {
+        const px = Math.round((r.unit === "feet" ? r.val * 12 : r.val) * state.dpi);
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${r.label}</td><td class="mono">${px.toLocaleString()} px</td><td style="color:var(--accent-secondary); font-weight:600;">Load →</td>`;
+        tr.className = "clickable";
+        tr.innerHTML = `<td>${r.label}</td><td class="mono">${px.toLocaleString()} px</td><td style="color:var(--accent-2); font-weight:700;">Load →</td>`;
         tr.onclick = () => {
-          state.unit = r.unit;
-          state.width = r.val;
-          state.height = r.val;
-          document.getElementById("width").value = r.val;
-          document.getElementById("height").value = r.val;
-          document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === r.unit));
-          convert();
-          showToast(`Loaded ${r.label} × ${r.label}`);
+          state.unit = r.unit; state.width = r.val; state.height = r.val;
+          syncDimInputsToDom(); updateAll();
+          showToast(`Loaded ${r.label}`);
         };
         tbody.appendChild(tr);
       });
 
-      const { wIn, hIn, widthPx, heightPx } = getPixels();
-      document.getElementById("liveFormulaBreakdown").innerHTML = `
-        <strong>Live Calculation Breakdown</strong><br />
-        Width: ${formatCompact(wIn)} in × ${dpi} DPI = <strong>${widthPx.toLocaleString()} px</strong><br />
-        Height: ${formatCompact(hIn)} in × ${dpi} DPI = <strong>${heightPx.toLocaleString()} px</strong><br />
-        Aspect: ${widthPx.toLocaleString()} ÷ ${Math.max(1, heightPx).toLocaleString()} = <strong>${(widthPx / Math.max(1, heightPx)).toFixed(4)}</strong>
+      const units = [
+        ["Pixels (px)", `${wPx.toLocaleString()} px`, `${hPx.toLocaleString()} px`],
+        ["Inches (in)", `${wIn.toFixed(2)} in`, `${hIn.toFixed(2)} in`],
+        ["Feet (ft)", `${(wIn / 12).toFixed(2)} ft`, `${(hIn / 12).toFixed(2)} ft`],
+        ["Centimeters (cm)", `${(wIn * 2.54).toFixed(2)} cm`, `${(hIn * 2.54).toFixed(2)} cm`],
+        ["Millimeters (mm)", `${(wIn * 25.4).toFixed(1)} mm`, `${(hIn * 25.4).toFixed(1)} mm`],
+        ["Points (pt)", `${(wIn * 72).toFixed(1)} pt`, `${(hIn * 72).toFixed(1)} pt`]
+      ];
+      document.getElementById("multiUnitBody").innerHTML = units
+        .map(([u, w, h]) => `<tr><td>${u}</td><td class="mono">${w}</td><td class="mono">${h}</td></tr>`)
+        .join("");
+
+      document.getElementById("formulaBreakdown").innerHTML = `
+        <strong>Live Formula Breakdown</strong><br/>
+        Width: ${wIn.toFixed(3)} in × ${state.dpi} DPI = <strong>${wPx.toLocaleString()} px</strong><br/>
+        Height: ${hIn.toFixed(3)} in × ${state.dpi} DPI = <strong>${hPx.toLocaleString()} px</strong><br/>
+        Feet → Pixels: Feet × 12 × DPI | Pixels → Inches: Pixels ÷ DPI
       `;
     }
 
-    /* ============================================
-       INITIALIZE
-       ============================================ */
+    /* ==========================================================================
+       HISTORY & SAVED PRESETS DOCK
+       ========================================================================== */
+    function getDockItems() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_DOCK) || "[]"); } catch { return []; }
+    }
+    function setDockItems(items) {
+      localStorage.setItem(STORAGE_DOCK, JSON.stringify(items));
+      renderDock();
+    }
+    function saveCurrentPreset() {
+      const { wPx, hPx } = getCanvasMetrics();
+      const items = getDockItems();
+      items.unshift({
+        id: Date.now(),
+        w: state.width, h: state.height, unit: state.unit, dpi: state.dpi,
+        label: `${fmtIn(state.width)}×${fmtIn(state.height)} ${state.unit} @ ${state.dpi}DPI (${wPx}×${hPx}px)`,
+        pinned: false
+      });
+      setDockItems(items.slice(0, 12));
+      showToast("Saved to Presets Dock");
+    }
+    function clearUnpinnedHistory() {
+      setDockItems(getDockItems().filter((i) => i.pinned));
+      showToast("Cleared unpinned items");
+    }
+    function toggleDock() {
+      const b = document.getElementById("dockBody");
+      const c = b.classList.toggle("collapsed");
+      document.getElementById("dockChevron").textContent = c ? "▸" : "▾";
+    }
+    function renderDock() {
+      const items = getDockItems().sort((a, b) => Number(b.pinned) - Number(a.pinned));
+      document.getElementById("dockCount").textContent = items.length;
+      const body = document.getElementById("dockBody");
+      if (!items.length) {
+        body.innerHTML = `<span style="font-size:12px; color:var(--text-muted);">No saved presets yet. Click "+ Save Current as Preset" to bookmark your canvas.</span>`;
+        return;
+      }
+      body.innerHTML = "";
+      items.forEach((it) => {
+        const div = document.createElement("div");
+        div.className = "dock-chip" + (it.pinned ? " pinned" : "");
+        div.innerHTML = `
+          <button type="button" class="dock-chip-restore">${it.label}</button>
+          <button type="button" class="dock-chip-act" title="Pin">${it.pinned ? "★" : "☆"}</button>
+          <button type="button" class="dock-chip-act" title="Delete">✕</button>
+        `;
+        div.querySelector(".dock-chip-restore").onclick = () => {
+          state.dpi = it.dpi; state.unit = it.unit; state.width = it.w; state.height = it.h;
+          setDpi(it.dpi); syncDimInputsToDom(); updateAll();
+          showToast("Restored canvas preset");
+        };
+        const acts = div.querySelectorAll(".dock-chip-act");
+        acts[0].onclick = () => {
+          const all = getDockItems().map((x) => x.id === it.id ? { ...x, pinned: !x.pinned } : x);
+          setDockItems(all);
+        };
+        acts[1].onclick = () => {
+          setDockItems(getDockItems().filter((x) => x.id !== it.id));
+        };
+        body.appendChild(div);
+      });
+    }
+
+    /* ==========================================================================
+       COMMAND PALETTE (Ctrl+K / Cmd+K)
+       ========================================================================== */
+    function getCommands() {
+      const cmds = [
+        { title: "Theme: Cosmic Nebula", tag: "Theme", run: () => setTheme("cosmic") },
+        { title: "Theme: Blueprint CAD", tag: "Theme", run: () => setTheme("blueprint") },
+        { title: "Theme: Daylight Studio", tag: "Theme", run: () => setTheme("daylight") },
+        { title: "View: Studio All-in-One", tag: "View", run: () => switchView("all") },
+        { title: "View: Pixel Converter", tag: "View", run: () => switchView("converter") },
+        { title: "View: Ratio Lab", tag: "View", run: () => switchView("ratio") },
+        { title: "View: Logo Safe-Box", tag: "View", run: () => switchView("logo") },
+        { title: "View: Batch & Reference", tag: "View", run: () => switchView("batch") },
+        { title: "DPI: 72 Web", tag: "DPI", run: () => setDpi(72) },
+        { title: "DPI: 96 Screen", tag: "DPI", run: () => setDpi(96) },
+        { title: "DPI: 150 Banner", tag: "DPI", run: () => setDpi(150) },
+        { title: "DPI: 300 Print", tag: "DPI", run: () => setDpi(300) },
+        { title: "DPI: 600 Hi-Res", tag: "DPI", run: () => setDpi(600) }
+      ];
+      Object.values(PRESETS).flat().forEach((p) => {
+        cmds.push({ title: `Preset: ${p.name} (${p.sub})`, tag: "Preset", run: () => applyPreset(p) });
+      });
+      return cmds;
+    }
+
+    function openCmdPalette() {
+      const bd = document.getElementById("cmdBackdrop");
+      bd.classList.add("open");
+      const inp = document.getElementById("cmdSearch");
+      inp.value = "";
+      renderCmdList("");
+      setTimeout(() => inp.focus(), 40);
+    }
+
+    function closeCmdPalette() {
+      document.getElementById("cmdBackdrop").classList.remove("open");
+    }
+
+    function renderCmdList(query) {
+      const q = query.trim().toLowerCase();
+      const list = document.getElementById("cmdList");
+      list.innerHTML = "";
+      getCommands()
+        .filter((c) => !q || c.title.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q))
+        .slice(0, 14)
+        .forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cmd-item";
+          b.innerHTML = `${c.title}<span>${c.tag}</span>`;
+          b.onclick = () => { c.run(); closeCmdPalette(); };
+          list.appendChild(b);
+        });
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCmdPalette();
+      } else if (e.key === "Escape") {
+        closeCmdPalette();
+      }
+    });
+
+    /* ==========================================================================
+       MASTER UPDATE LOOP
+       ========================================================================== */
+    function updateAll() {
+      const { wIn, hIn, wPx, hPx, fullWPx, fullHPx } = getCanvasMetrics();
+      document.getElementById("finalResult").textContent = `${wPx.toLocaleString()} × ${hPx.toLocaleString()}`;
+      document.getElementById("finalResultSub").textContent =
+        `pixels @ ${state.dpi} DPI${state.bleedIn > 0 ? ` • Full Bleed: ${fullWPx.toLocaleString()} × ${fullHPx.toLocaleString()} px` : ""}`;
+
+      const mp = (wPx * hPx) / 1000000;
+      const rgbMB = (wPx * hPx * 3) / (1024 * 1024);
+      const cmykMB = (wPx * hPx * 4) / (1024 * 1024);
+      const diag = Math.hypot(wIn, hIn);
+      const qual = state.dpi >= 300 ? "Handheld Crisp" : state.dpi >= 150 ? "Poster / Medium View" : state.dpi >= 96 ? "Screen / Web" : "Billboard / Far View";
+
+      document.getElementById("teleMP").textContent = `${mp.toFixed(2)} MP`;
+      document.getElementById("teleSize").textContent = `${rgbMB.toFixed(2)} / ${cmykMB.toFixed(2)} MB`;
+      document.getElementById("teleDiag").textContent = `${diag.toFixed(2)} in`;
+      document.getElementById("teleQuality").textContent = qual;
+
+      renderBlueprintStage();
+      updateRatioLab();
+      updateReferenceAndMatrix();
+    }
+
+    /* ==========================================================================
+       INIT
+       ========================================================================== */
+    const savedTheme = localStorage.getItem(STORAGE_THEME) || "cosmic";
+    setTheme(savedTheme);
     initStarfield();
-    renderHistory();
-    convert();
-    calculateLogoSize();
+    renderPresets();
+    renderDock();
+    syncDimInputsToDom();
+    initBlueprintDrag();
+    initLogoArtboardDrag();
+    updateAll();
+    updateLogoSimulator();
   </script>
 </body>
 </html>
